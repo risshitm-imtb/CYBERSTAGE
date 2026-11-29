@@ -1,0 +1,706 @@
+{
+ "manifest_version": 1,
+ "model_id": "rf_recency_v1",
+ "created_utc": "2026-11-29T16:32:43+00:00",
+ "status": "verified",
+ "code": {
+  "git_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c",
+  "working_tree_dirty": false,
+  "uncommitted_paths": [],
+  "source_sha256": {
+   "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/data/audit_ait_ads.py": "331fcdb9563017b48acd82cc1e1557e743a5b266a2ad27d627f7332f9f1674ac",
+   "src/data/labels.py": "55ae8127b4b8454d52e6095bf7b17428ede200a94f11b42dae0b441043d855cf",
+   "src/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/evaluation/checkpoints.py": "ab6533e779913fc84ce047e5e5b0f72232ef9c14b1ff5af62393ffcfe839b481",
+   "src/evaluation/metrics.py": "5974683b72536c6772a64151ffe4b41cccfb653a6727261c5e9e35c75531a0c8",
+   "src/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/experiments/phase3b.py": "b1ebbd08ecb075054a6b348b2faea2605b7a6013a3220cb7f43bcff23556640d",
+   "src/experiments/phase3c.py": "b531a04640fe8e6ab1aa2bc038c4e33583ea85d132d5113566b34b9412e8964a",
+   "src/features/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/features/window_features.py": "d6453175c6953f84f4219e360f2febad6a8dd16904d88c2fe6a8f95056456df7",
+   "src/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/models/baselines.py": "21353b3be56b501105d1392cc6064b3cc0c494434f42b628141a8f82fc740a13",
+   "src/models/hmm.py": "46cdaf2cd1e41f458deb61db64d9770415450a2774a7039f8aa0bb4d2d8eee73",
+   "src/models/random_forest.py": "9772f7627205ae388010578769d5be4751fcb4675949121f2561d1b6b020604c",
+   "src/pipeline.py": "f8fca1dde6d3dcd6f499671e2a471efb310f5a3d83eae0021bf2feb2f6a63c64",
+   "src/predict/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/predict/artifacts.py": "5ba140d05b76ec6c9a76054399c7ec5b931ca313392aa724a5ebe188c6c50992",
+   "src/predict/config.py": "2fbc7b9fab63b5fb9d5a27a21927b6d4b71bd183df8d0c2804bf430fc1a4fda6",
+   "src/predict/train.py": "b2fc2f5850f4f880737d804a55ba5c011da7a0d37ca635f321083ab0a3b97a51",
+   "src/preprocessing/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/preprocessing/alert_records.py": "8a4931401968a084ff2bd4ef833995c95207abbc361620b6d8f5c35184146ab9",
+   "src/preprocessing/extract_alerts.py": "f4dfc871d5f9e562bb0d5718e26494b8f2768aacef35a7c22e604e5b8c7b3a28",
+   "src/preprocessing/host_roles.py": "491f0475d748b805b8a9df03a4270b751986bc288e1186f16e0b62bcfae84eb2",
+   "src/sequence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/sequence/bins.py": "f79ff8d5ffd6b9906cf6463ba402452bf66c6fed6b4c45101d6a908153310de0",
+   "src/sequence/samples.py": "745afe2954722c1bf5bded882c14e60b743768d175d55736cffe9d11b37e8279",
+   "src/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/training/folds.py": "bfd66ed5c461b032efbb4b3689c0090020093fa7f5564defe7d4893d81da1b7a",
+   "src/training/run_phase3.py": "35ea0b3b69d641ead0f5174159f6a0c619cfe8fa1fce01e3a7b7c78d645e421f"
+  }
+ },
+ "config": {
+  "model_id": "rf_recency_v1",
+  "model": "random_forest",
+  "candidate": "B_recency",
+  "seed": 20261129,
+  "bin_s": 10,
+  "rf_params": {
+   "n_estimators": 500,
+   "max_features": "sqrt",
+   "min_samples_leaf": 1,
+   "class_weight": "balanced",
+   "n_jobs": -1
+  },
+  "features": {
+   "windows_s": [
+    10,
+    60,
+    300,
+    900
+   ],
+   "secs_since_last_cap_s": 3600,
+   "recency_cap_s": 7200
+  },
+  "vocabulary": {
+   "min_train_scenarios": 2
+  },
+  "targets": [
+   "next_action",
+   "next_stage"
+  ],
+  "classes": {
+   "next_action": [
+    "service_scans",
+    "wpscan",
+    "dirb",
+    "webshell",
+    "cracking",
+    "reverse_shell",
+    "privilege_escalation",
+    "END"
+   ],
+   "next_stage": [
+    "INITIAL_ACCESS",
+    "CREDENTIAL_ACCESS",
+    "EXECUTION",
+    "PRIV_ESC",
+    "END"
+   ]
+  },
+  "scenarios": [
+   "fox",
+   "harrison",
+   "russellmitchell",
+   "santos",
+   "shaw",
+   "wardbeck",
+   "wheeler",
+   "wilson"
+  ],
+  "train_scenarios": [
+   "fox",
+   "harrison",
+   "russellmitchell",
+   "santos",
+   "shaw",
+   "wardbeck",
+   "wheeler",
+   "wilson"
+  ],
+  "fold_models": "loso",
+  "train_on_boundary_samples": true,
+  "sources": {
+   "final_model": {
+    "path": "configs/final_model.yaml",
+    "sha256": "95ec21b730cbf1b3f422e504ef0b4aae9e589713662520741977e8e79e87be5f"
+   },
+   "pipeline": {
+    "path": "configs/pipeline.yaml",
+    "sha256": "6990799ecb69667bdbe5cba8bf9fb0d112519de64169c17177d123067c6887c2"
+   },
+   "models": {
+    "path": "configs/models.yaml",
+    "sha256": "6f25116006570686aabfb22eca5f7a84eb34e9408a94382801e17c690885d887"
+   },
+   "phase3c": {
+    "path": "configs/phase3c.yaml",
+    "sha256": "e5b404556da4f96efbf21a3ef0a74b0452dd03486347042abed95d16a717776d"
+   }
+  }
+ },
+ "data": {
+  "data/raw/ait_ads/labels.csv": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0",
+  "configs/stage_mapping.yaml": "348f9882f342447b89436594dbb13fd99e9617742e6df9ea6e07f34e8f7bc86e",
+  "data/sequences/bins_10s/samples.parquet": "e3c382cc8f589298fee1976247f67418292bf7518de8367e1f2e7e2d062f7c23",
+  "data/processed/alerts/fox.parquet": "499f554f1f3a55ee12a1171eab3c0128015f59d8f571a6966f99f98b8c6d8118",
+  "data/processed/bins/bins_10s/fox_bins.parquet": "65a06cd9badea34066212c750767f8d85cf51ccd2a2cea9b042240d5a723d64a",
+  "data/processed/bins/bins_10s/fox_tokens.parquet": "cf3cacff6751cf542295acc3016633689456f2d6a2d7981f7061729cbdb2f395",
+  "data/processed/alerts/harrison.parquet": "b572b3bf718f4edcfe740a8042357bbf1c4dbaa3922dc0e1124cf0f4dc442f95",
+  "data/processed/bins/bins_10s/harrison_bins.parquet": "131e5a82ad4612b366893eb241698ee309cfe32e8cb73b4098fa1a4ba98c6e54",
+  "data/processed/bins/bins_10s/harrison_tokens.parquet": "5f945e4b9a34e18806e85d6d2daddc705fac8f68a91faa975b00f239452f59a1",
+  "data/processed/alerts/russellmitchell.parquet": "523cb975b516d0241f71d47af2eeabb37c03c122c3e191ff84c4264e11c65eb2",
+  "data/processed/bins/bins_10s/russellmitchell_bins.parquet": "ceabdb1f93476c4fb082a0ebc927cf6d896dd20e2ce9715ccc5775a6ad1f67b8",
+  "data/processed/bins/bins_10s/russellmitchell_tokens.parquet": "a1cd85ebdd2db034fd948b0daddd7940f3c8256da2d262d176bbdd261efd1dde",
+  "data/processed/alerts/santos.parquet": "37f5f90d6754b90abf276178891b657fe348d80be88be6ba51f83ac1e826f414",
+  "data/processed/bins/bins_10s/santos_bins.parquet": "46a0f44626c160c746071eb77021d84a01816fbecb2fcd5d526d8b6036368c30",
+  "data/processed/bins/bins_10s/santos_tokens.parquet": "bc227f106699e70d84cee658daa11ae2e1db05f548eabbfae4ce6fad9cd654e0",
+  "data/processed/alerts/shaw.parquet": "8538d49662ed509cdb70379a55cccaf5b9ad047891cbeeaad518c181a328febc",
+  "data/processed/bins/bins_10s/shaw_bins.parquet": "f7110fc35d07500e01719fe7be88d159ed28b14b3bbbb95912d3a26dc3f69ffc",
+  "data/processed/bins/bins_10s/shaw_tokens.parquet": "50abe691b51699501f22991c7e4124e894ed3006300b10a74040563dc0a9d187",
+  "data/processed/alerts/wardbeck.parquet": "f262d9f3f9726fdb9332be1a70d8fdca5e3ba5090325cefbbcca8160cdb3daaf",
+  "data/processed/bins/bins_10s/wardbeck_bins.parquet": "de20047d9e74978bef6cd0fc44298b3cc2a0ceea0fafd77bbbbc3fc72518f7c1",
+  "data/processed/bins/bins_10s/wardbeck_tokens.parquet": "c3d809f1eab72657ac0dcb355de1c8f3c084c314afd1494c50412152f21f760b",
+  "data/processed/alerts/wheeler.parquet": "31784bd4358276f83249684e5ee33dc1df7b4a53bd2fd284e93bd6c7037971ad",
+  "data/processed/bins/bins_10s/wheeler_bins.parquet": "b0373abc1ab8409066acb0d37dfbed0b02a11708a1f4f5d1af46f32a633747b3",
+  "data/processed/bins/bins_10s/wheeler_tokens.parquet": "dbec1240105f90663c996b659dfc176e922309b633d870885e4ee6a2da751b63",
+  "data/processed/alerts/wilson.parquet": "1ee8bf5ea20940def5aa72b8ec3b0b44135dfe5e61e2c6ea8e0921708d7c31e5",
+  "data/processed/bins/bins_10s/wilson_bins.parquet": "5a228ff2217b6d3935c22540fbdbac61f18f66091de35841558e79543a2b303b",
+  "data/processed/bins/bins_10s/wilson_tokens.parquet": "b31fd4c40bdde2cde890548e273167b1e466427f099023f4265d2dcbc290f9e3"
+ },
+ "training": {
+  "n_samples": 2841,
+  "samples_per_scenario": {
+   "fox": 455,
+   "harrison": 555,
+   "russellmitchell": 584,
+   "santos": 264,
+   "shaw": 265,
+   "wardbeck": 273,
+   "wheeler": 135,
+   "wilson": 310
+  },
+  "boundary_samples": 62,
+  "n_checkpoints": 186,
+  "determinism": {
+   "refit_max_abs_vote_share_diff": 0.0,
+   "refit_labels_identical": true,
+   "feature_columns_identical": true,
+   "passed": true
+  },
+  "timing_seconds": {
+   "context_s": 1.1,
+   "train_s": 6.9,
+   "determinism_s": 1.1,
+   "replay_s": 1.7,
+   "total_s": 11.0
+  },
+  "peak_rss_bytes": 865140736
+ },
+ "packages": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "joblib": "1.6.0",
+  "pyarrow": "26.0.1"
+ },
+ "models": {
+  "final": {
+   "file": "model.joblib",
+   "sha256": "fa032b8569df229154cf8ae1cfd6dbdccd03c5167ceaff4e0cfb0424a7e30a5e",
+   "size_bytes": 11633472,
+   "kind": "final",
+   "held_out": null,
+   "train_scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+   ],
+   "n_train_samples": 2841,
+   "n_features": 315,
+   "feature_columns_sha256": "3ae0b36c5f2fa2aa7af3de2c1ed913b2dbdab1fe7bf5ac18b093c7c6a6eb82d7",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.73
+  },
+  "fold:fox": {
+   "file": "folds/fox.joblib",
+   "sha256": "ea73f8f41da0fcf04331c58f0160577e4ae2c76b135fa72dc74949e3591fdd41",
+   "size_bytes": 9947184,
+   "kind": "fold",
+   "held_out": "fox",
+   "train_scenarios": [
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+   ],
+   "n_train_samples": 2386,
+   "n_features": 311,
+   "feature_columns_sha256": "00a39bd28a514777cd0dff725e8a9a5b447b612a357e964523f66b1b69cbc194",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.66
+  },
+  "fold:harrison": {
+   "file": "folds/harrison.joblib",
+   "sha256": "c29bac4c40526bec319498e8eadaf03697f6aa9b01c78925b4694e6a30791ae9",
+   "size_bytes": 9951680,
+   "kind": "fold",
+   "held_out": "harrison",
+   "train_scenarios": [
+    "fox",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+   ],
+   "n_train_samples": 2286,
+   "n_features": 307,
+   "feature_columns_sha256": "95d5376f6012ddee61bb3417dcf73f9891f6792bef17dc6e1434a1177d4e8b04",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.64
+  },
+  "fold:russellmitchell": {
+   "file": "folds/russellmitchell.joblib",
+   "sha256": "5af154f90cdd4ddd405f8341d110c4a1020f8e238c1eb7c773d39576984dcdac",
+   "size_bytes": 10338640,
+   "kind": "fold",
+   "held_out": "russellmitchell",
+   "train_scenarios": [
+    "fox",
+    "harrison",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+   ],
+   "n_train_samples": 2257,
+   "n_features": 310,
+   "feature_columns_sha256": "14f830d2b6e036743af29795bff34c15e01ffce3eee13692d66543e8f061dc61",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.66
+  },
+  "fold:santos": {
+   "file": "folds/santos.joblib",
+   "sha256": "008be08469ee1572e24cf220a5b9867d8ffacf639db745b0957d4e40837050fb",
+   "size_bytes": 10489440,
+   "kind": "fold",
+   "held_out": "santos",
+   "train_scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+   ],
+   "n_train_samples": 2577,
+   "n_features": 311,
+   "feature_columns_sha256": "88e73740df9a876ffbb41e2892057279741d635c3280e9fc89b90d5f6158f23d",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.68
+  },
+  "fold:shaw": {
+   "file": "folds/shaw.joblib",
+   "sha256": "756aad70f646fecae41b05ebcce9a075a62978d40653149b6bc3f0accde463b7",
+   "size_bytes": 10444288,
+   "kind": "fold",
+   "held_out": "shaw",
+   "train_scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+   ],
+   "n_train_samples": 2576,
+   "n_features": 315,
+   "feature_columns_sha256": "3ae0b36c5f2fa2aa7af3de2c1ed913b2dbdab1fe7bf5ac18b093c7c6a6eb82d7",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.67
+  },
+  "fold:wardbeck": {
+   "file": "folds/wardbeck.joblib",
+   "sha256": "cae7265ac51f47740c29ed8aa56ae73cadb9d04fcd5d000f87cbeb77adc797bc",
+   "size_bytes": 10603376,
+   "kind": "fold",
+   "held_out": "wardbeck",
+   "train_scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wheeler",
+    "wilson"
+   ],
+   "n_train_samples": 2568,
+   "n_features": 315,
+   "feature_columns_sha256": "3ae0b36c5f2fa2aa7af3de2c1ed913b2dbdab1fe7bf5ac18b093c7c6a6eb82d7",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.67
+  },
+  "fold:wheeler": {
+   "file": "folds/wheeler.joblib",
+   "sha256": "df323b8dbf83c870ede8cab688423f5a832bd8d51c33dcb19d787252c6060455",
+   "size_bytes": 10441008,
+   "kind": "fold",
+   "held_out": "wheeler",
+   "train_scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wilson"
+   ],
+   "n_train_samples": 2706,
+   "n_features": 309,
+   "feature_columns_sha256": "0b410262d0dfedc054fb3f9c5c63ad5eff6b2246724b2b18dda327e3784e27dd",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.68
+  },
+  "fold:wilson": {
+   "file": "folds/wilson.joblib",
+   "sha256": "49713268015db1283a721b3ca050681c7cb89da6179e7bd846cbc0b267466bd0",
+   "size_bytes": 10474240,
+   "kind": "fold",
+   "held_out": "wilson",
+   "train_scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler"
+   ],
+   "n_train_samples": 2531,
+   "n_features": 308,
+   "feature_columns_sha256": "3759d7cd95db482f79000a1fd6d3133c48b0d372630a2006ea31c796399a71f6",
+   "classes": {
+    "next_action": [
+     "END",
+     "cracking",
+     "dirb",
+     "privilege_escalation",
+     "reverse_shell",
+     "service_scans",
+     "webshell",
+     "wpscan"
+    ],
+    "next_stage": [
+     "CREDENTIAL_ACCESS",
+     "END",
+     "EXECUTION",
+     "INITIAL_ACCESS",
+     "PRIV_ESC"
+    ]
+   },
+   "fit_seconds": 0.68
+  }
+ },
+ "replay_verification": {
+  "reference": "results/phase3c/fixed_B_recency/predictions.csv",
+  "tolerance": 1e-12,
+  "per_scenario": {
+   "fox": {
+    "rows": 479,
+    "checkpoints": 24,
+    "same_rows": true,
+    "same_truth": true,
+    "label_mismatches_next_action": 0,
+    "max_abs_vote_share_diff_next_action": 0.0,
+    "label_mismatches_next_stage": 0,
+    "max_abs_vote_share_diff_next_stage": 0.0,
+    "passed": true
+   },
+   "harrison": {
+    "rows": 579,
+    "checkpoints": 24,
+    "same_rows": true,
+    "same_truth": true,
+    "label_mismatches_next_action": 0,
+    "max_abs_vote_share_diff_next_action": 0.0,
+    "label_mismatches_next_stage": 0,
+    "max_abs_vote_share_diff_next_stage": 0.0,
+    "passed": true
+   },
+   "russellmitchell": {
+    "rows": 608,
+    "checkpoints": 24,
+    "same_rows": true,
+    "same_truth": true,
+    "label_mismatches_next_action": 0,
+    "max_abs_vote_share_diff_next_action": 0.0,
+    "label_mismatches_next_stage": 0,
+    "max_abs_vote_share_diff_next_stage": 0.0,
+    "passed": true
+   },
+   "santos": {
+    "rows": 288,
+    "checkpoints": 24,
+    "same_rows": true,
+    "same_truth": true,
+    "label_mismatches_next_action": 0,
+    "max_abs_vote_share_diff_next_action": 0.0,
+    "label_mismatches_next_stage": 0,
+    "max_abs_vote_share_diff_next_stage": 0.0,
+    "passed": true
+   },
+   "shaw": {
+    "rows": 289,
+    "checkpoints": 24,
+    "same_rows": true,
+    "same_truth": true,
+    "label_mismatches_next_action": 0,
+    "max_abs_vote_share_diff_next_action": 0.0,
+    "label_mismatches_next_stage": 0,
+    "max_abs_vote_share_diff_next_stage": 0.0,
+    "passed": true
+   },
+   "wardbeck": {
+    "rows": 297,
+    "checkpoints": 24,
+    "same_rows": true,
+    "same_truth": true,
+    "label_mismatches_next_action": 0,
+    "max_abs_vote_share_diff_next_action": 0.0,
+    "label_mismatches_next_stage": 0,
+    "max_abs_vote_share_diff_next_stage": 0.0,
+    "passed": true
+   },
+   "wheeler": {
+    "rows": 153,
+    "checkpoints": 18,
+    "same_rows": true,
+    "same_truth": true,
+    "label_mismatches_next_action": 0,
+    "max_abs_vote_share_diff_next_action": 0.0,
+    "label_mismatches_next_stage": 0,
+    "max_abs_vote_share_diff_next_stage": 0.0,
+    "passed": true
+   },
+   "wilson": {
+    "rows": 334,
+    "checkpoints": 24,
+    "same_rows": true,
+    "same_truth": true,
+    "label_mismatches_next_action": 0,
+    "max_abs_vote_share_diff_next_action": 0.0,
+    "label_mismatches_next_stage": 0,
+    "max_abs_vote_share_diff_next_stage": 0.0,
+    "passed": true
+   }
+  },
+  "rows": 3027,
+  "checkpoints": 186,
+  "passed": true
+ },
+ "expected_performance": {
+  "note": "Nested leave-one-scenario-out estimate of the TRAINING PROCEDURE (Phase 3C, 8 scenarios). The final model itself has no held-out data and no independently measured test performance.",
+  "source": "results/phase3c/summary.csv (result = nested_selected)",
+  "macro_f1": {
+   "next_action/cp_25": {
+    "macro_f1": 0.6228,
+    "ci95": [
+     0.5403,
+     0.6998
+    ],
+    "n": 62
+   },
+   "next_action/cp_50": {
+    "macro_f1": 0.7566,
+    "ci95": [
+     0.6774,
+     0.8121
+    ],
+    "n": 62
+   },
+   "next_action/cp_75": {
+    "macro_f1": 0.7689,
+    "ci95": [
+     0.6843,
+     0.8306
+    ],
+    "n": 62
+   },
+   "next_stage/cp_25": {
+    "macro_f1": 0.7999,
+    "ci95": [
+     0.6685,
+     0.9059
+    ],
+    "n": 62
+   },
+   "next_stage/cp_50": {
+    "macro_f1": 0.8243,
+    "ci95": [
+     0.7273,
+     0.9223
+    ],
+    "n": 62
+   },
+   "next_stage/cp_75": {
+    "macro_f1": 0.8616,
+    "ci95": [
+     0.7783,
+     0.9492
+    ],
+    "n": 62
+   }
+  }
+ }
+}

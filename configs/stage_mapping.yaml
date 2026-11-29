@@ -1,0 +1,62 @@
+# Original attack-action label -> derived semantic stage. Original labels are never overwritten.
+# Rationale and evidence: reports/attack_label_mapping.md
+network_scans:
+  stage: RECON
+  alt_stage: DISCOVERY
+  attack: "T1595 Active Scanning (Reconnaissance) | alt T1046 Network Service Discovery (Discovery)"
+  confidence: medium
+  rationale: nmap host scan. server_configs place attacker_0 in group 'internet', which supports the external Reconnaissance reading.
+service_scans:
+  stage: RECON
+  alt_stage: DISCOVERY
+  attack: "T1595 Active Scanning (Reconnaissance) | alt T1046 (Discovery)"
+  confidence: medium
+  rationale: nmap service scan; same reasoning as network_scans.
+wpscan:
+  stage: RECON
+  alt_stage: RECON
+  attack: "T1595.002 Vulnerability Scanning (Reconnaissance)"
+  confidence: high
+  rationale: WPScan WordPress vulnerability scanner.
+dirb:
+  stage: RECON
+  alt_stage: RECON
+  attack: "T1595.003 Wordlist Scanning (Reconnaissance)"
+  confidence: high
+  rationale: dirb web-content wordlist brute forcing.
+webshell:
+  stage: INITIAL_ACCESS
+  alt_stage: INITIAL_ACCESS
+  attack: "T1190 Exploit Public-Facing Application (Initial Access); T1505.003 Web Shell (Persistence)"
+  confidence: high
+  rationale: PHP upload through CVE-2020-24186 (wpDiscuz unauthenticated file upload).
+cracking:
+  stage: CREDENTIAL_ACCESS
+  alt_stage: CREDENTIAL_ACCESS
+  attack: "T1110.002 Password Cracking (Credential Access)"
+  confidence: high
+  rationale: John the Ripper on obtained hashes; few victim-side traces.
+reverse_shell:
+  stage: EXECUTION
+  alt_stage: EXECUTION
+  attack: "T1059.004 Unix Shell (Execution); C2 reading unverified"
+  confidence: medium
+  rationale: Reverse shell used for remote command execution.
+privilege_escalation:
+  stage: PRIV_ESC
+  alt_stage: PRIV_ESC
+  attack: "T1078 Valid Accounts (tactics include Privilege Escalation)"
+  confidence: high
+  rationale: su with cracked password then sudo to root (Wazuh rules 5304/5402/5403 occur only here).
+service_stop:
+  stage: EXFIL
+  alt_stage: EXFIL
+  attack: "none (T1489 Service Stop is Impact on victim services; not applicable)"
+  confidence: low
+  rationale: Case B. Attacker stops its own DNSteal service. Not part of the case-A chain.
+dnsteal:
+  stage: EXFIL
+  alt_stage: EXFIL
+  attack: "T1048.003 Exfiltration Over Unencrypted Non-C2 Protocol (Exfiltration)"
+  confidence: high
+  rationale: Case B. DNS-tunnel exfiltration; meaning of the labelled interval unresolved.

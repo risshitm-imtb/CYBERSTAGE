@@ -1,0 +1,3086 @@
+[
+ {
+  "path": "fox_wazuh.json",
+  "scenario": "fox",
+  "source": "wazuh",
+  "bytes": 491410473,
+  "scalars": {
+   "lines": 462523,
+   "alerts": 462523,
+   "duplicate_time_rule_host_log": 125
+  },
+  "present": {
+   "@timestamp": 462523,
+   "id": 462523,
+   "location": 462523,
+   "full_log": 451439,
+   "predecoder": 40706,
+   "data": 433359,
+   "decoder": 462523,
+   "rule.id": 462523,
+   "rule.description": 462523,
+   "rule.level": 462523,
+   "rule.groups": 462523,
+   "rule.mitre": 58233,
+   "agent.ip": 462523,
+   "agent.name": 462523,
+   "agent.id": 462523
+  },
+  "branch": {
+   "predecoder.syslog": 29622,
+   "predecoder.fast": 11084,
+   "data.timestamp": 11084,
+   "full_log:/audit.log": 24,
+   "full_log:-access.log": 410033,
+   "full_log:/other_vhosts_access.log": 18,
+   "full_log:-error.log": 658
+  },
+  "diff_bucket": {
+   "predecoder.syslog|eq(<1s)": 29622,
+   "predecoder.fast|eq(<1s)": 11084,
+   "data.timestamp|eq(<1s)": 11084,
+   "full_log:/audit.log|eq(<1s)": 24,
+   "full_log:-access.log|eq(<1s)": 410033,
+   "full_log:/other_vhosts_access.log|eq(<1s)": 18,
+   "full_log:-error.log|eq(<1s)": 658
+  },
+  "tz_offsets": {
+   "+0000": 410051
+  },
+  "training_mode": {},
+  "phase_disagree": {},
+  "tmin": 1642213952.0,
+  "tmax": 1642636536.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "wazuh",
+    39542
+   ],
+   [
+    "__outside_labelled_intervals__",
+    "suricata",
+    10741
+   ],
+   [
+    "dnsteal",
+    "wazuh",
+    364
+   ],
+   [
+    "dnsteal",
+    "suricata",
+    17
+   ],
+   [
+    "network_scans",
+    "wazuh",
+    223
+   ],
+   [
+    "network_scans",
+    "suricata",
+    100
+   ],
+   [
+    "service_scans",
+    "wazuh",
+    108
+   ],
+   [
+    "service_scans",
+    "suricata",
+    32
+   ],
+   [
+    "wpscan",
+    "wazuh",
+    4749
+   ],
+   [
+    "dirb",
+    "wazuh",
+    406079
+   ],
+   [
+    "dirb",
+    "suricata",
+    4
+   ],
+   [
+    "cracking",
+    "wazuh",
+    364
+   ],
+   [
+    "cracking",
+    "suricata",
+    190
+   ],
+   [
+    "privilege_escalation",
+    "wazuh",
+    10
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.35.32.1",
+    "10.35.33.111",
+    "10.35.35.206",
+    "172.17.129.140",
+    "172.17.130.196",
+    "172.17.130.37",
+    "172.17.131.81",
+    "192.168.128.170",
+    "192.168.128.195",
+    "192.168.129.212",
+    "192.168.131.228"
+   ],
+   "dnsteal": [
+    "10.35.32.1",
+    "10.35.35.206",
+    "172.17.130.196",
+    "172.17.131.81",
+    "192.168.128.170",
+    "192.168.128.195",
+    "192.168.129.212",
+    "192.168.131.228"
+   ],
+   "network_scans": [
+    "10.35.32.1",
+    "172.17.130.196",
+    "172.17.131.81",
+    "192.168.128.170",
+    "192.168.128.195"
+   ],
+   "service_scans": [
+    "10.35.32.1",
+    "10.35.33.111",
+    "10.35.35.206",
+    "172.17.129.140",
+    "172.17.130.196",
+    "172.17.130.37",
+    "172.17.131.81",
+    "192.168.128.170"
+   ],
+   "wpscan": [
+    "10.35.35.206",
+    "192.168.128.170"
+   ],
+   "dirb": [
+    "10.35.35.206",
+    "172.17.130.196",
+    "172.17.131.81",
+    "192.168.128.170",
+    "192.168.128.195",
+    "192.168.129.212",
+    "192.168.131.228"
+   ],
+   "cracking": [
+    "10.35.32.1",
+    "10.35.35.206",
+    "172.17.130.196",
+    "172.17.131.81",
+    "192.168.128.170",
+    "192.168.128.195",
+    "192.168.129.212",
+    "192.168.131.228"
+   ],
+   "privilege_escalation": [
+    "10.35.35.206"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1642213952.0,
+   "dnsteal": 1642410444.0,
+   "network_scans": 1642507140.0,
+   "service_scans": 1642508225.0,
+   "wpscan": 1642508270.0,
+   "dirb": 1642508310.0,
+   "cracking": 1642509524.0,
+   "privilege_escalation": 1642511671.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1642636536.0,
+   "dnsteal": 1642413597.0,
+   "network_scans": 1642508207.0,
+   "service_scans": 1642508263.825217,
+   "wpscan": 1642508306.0,
+   "dirb": 1642509475.0,
+   "cracking": 1642511389.481579,
+   "privilege_escalation": 1642511689.0
+  }
+ },
+ {
+  "path": "fox_aminer.json",
+  "scenario": "fox",
+  "source": "aminer",
+  "bytes": 8879125,
+  "scalars": {
+   "lines": 10581,
+   "alerts": 10581,
+   "duplicate_time_rule_host_log": 141,
+   "exact_duplicate_lines": 21
+  },
+  "present": {
+   "AnalysisComponent.AnalysisComponentName": 10581,
+   "AnalysisComponent.AnalysisComponentType": 10581,
+   "AnalysisComponent.AnalysisComponentIdentifier": 10581,
+   "AnalysisComponent.TrainingMode": 10581,
+   "LogData.Timestamps": 10581,
+   "LogData.DetectionTimestamp": 10581,
+   "LogData.RawLogData": 10581,
+   "LogData.LogResources": 10581,
+   "AMiner.ID": 10581
+  },
+  "branch": {
+   "DetectionTimestamp[-1]": 10581
+  },
+  "diff_bucket": {
+   "Timestamps[-1]-Detection|eq(<1s)": 10581
+  },
+  "tz_offsets": {},
+  "training_mode": {
+   "True": 824,
+   "False": 9757
+  },
+  "phase_disagree": {},
+  "tmin": 1642204801.16,
+  "tmax": 1642636516.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "aminer",
+    1168
+   ],
+   [
+    "service_stop",
+    "aminer",
+    2
+   ],
+   [
+    "dnsteal",
+    "aminer",
+    7
+   ],
+   [
+    "service_scans",
+    "aminer",
+    130
+   ],
+   [
+    "wpscan",
+    "aminer",
+    4778
+   ],
+   [
+    "dirb",
+    "aminer",
+    4481
+   ],
+   [
+    "webshell",
+    "aminer",
+    2
+   ],
+   [
+    "cracking",
+    "aminer",
+    5
+   ],
+   [
+    "reverse_shell",
+    "aminer",
+    1
+   ],
+   [
+    "privilege_escalation",
+    "aminer",
+    7
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.35.32.1",
+    "10.35.35.204",
+    "10.35.35.206",
+    "172.17.129.140",
+    "172.17.130.196",
+    "172.17.130.37",
+    "172.17.131.81",
+    "192.168.128.170",
+    "192.168.128.195",
+    "192.168.129.212",
+    "192.168.131.228",
+    "192.168.255.254"
+   ],
+   "service_stop": [
+    "10.35.33.111"
+   ],
+   "dnsteal": [
+    "10.35.32.1",
+    "192.168.255.254"
+   ],
+   "service_scans": [
+    "10.35.32.1",
+    "10.35.33.111",
+    "10.35.35.206",
+    "172.17.129.140",
+    "172.17.130.196",
+    "172.17.130.37",
+    "172.17.131.81",
+    "192.168.128.170"
+   ],
+   "wpscan": [
+    "10.35.35.206"
+   ],
+   "dirb": [
+    "10.35.35.206"
+   ],
+   "webshell": [
+    "10.35.35.206"
+   ],
+   "cracking": [
+    "10.35.35.204",
+    "10.35.35.206",
+    "192.168.128.170",
+    "192.168.255.254"
+   ],
+   "reverse_shell": [
+    "10.35.35.206"
+   ],
+   "privilege_escalation": [
+    "10.35.35.206"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1642204801.16,
+   "service_stop": 1642410287.68,
+   "dnsteal": 1642411593.0,
+   "service_scans": 1642508234.0,
+   "wpscan": 1642508270.0,
+   "dirb": 1642508310.0,
+   "webshell": 1642509505.0,
+   "cracking": 1642509551.0,
+   "reverse_shell": 1642511658.0,
+   "privilege_escalation": 1642511671.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1642636516.0,
+   "service_stop": 1642410287.68,
+   "dnsteal": 1642413589.0,
+   "service_scans": 1642508251.0,
+   "wpscan": 1642508296.0,
+   "dirb": 1642509469.03,
+   "webshell": 1642509509.0,
+   "cracking": 1642511608.0,
+   "reverse_shell": 1642511658.0,
+   "privilege_escalation": 1642511672.4
+  }
+ },
+ {
+  "path": "harrison_wazuh.json",
+  "scenario": "harrison",
+  "source": "wazuh",
+  "bytes": 632912134,
+  "scalars": {
+   "lines": 583754,
+   "alerts": 583754,
+   "duplicate_time_rule_host_log": 197
+  },
+  "present": {
+   "@timestamp": 583754,
+   "id": 583754,
+   "location": 583754,
+   "full_log": 516370,
+   "predecoder": 100852,
+   "data": 550490,
+   "decoder": 583754,
+   "rule.id": 583754,
+   "rule.description": 583754,
+   "rule.level": 583754,
+   "rule.groups": 583754,
+   "rule.mitre": 62749,
+   "agent.ip": 583754,
+   "agent.name": 583754,
+   "agent.id": 583754
+  },
+  "branch": {
+   "data.timestamp": 67384,
+   "predecoder.fast": 67411,
+   "predecoder.syslog": 33441,
+   "full_log:/audit.log": 4,
+   "full_log:-access.log": 414859,
+   "full_log:/other_vhosts_access.log": 2,
+   "full_log:-error.log": 653
+  },
+  "diff_bucket": {
+   "data.timestamp|eq(<1s)": 67384,
+   "predecoder.fast|eq(<1s)": 67411,
+   "predecoder.syslog|eq(<1s)": 33441,
+   "full_log:/audit.log|eq(<1s)": 4,
+   "full_log:-access.log|eq(<1s)": 414859,
+   "full_log:/other_vhosts_access.log|eq(<1s)": 2,
+   "full_log:-error.log|eq(<1s)": 653
+  },
+  "tz_offsets": {
+   "+0000": 414861
+  },
+  "training_mode": {},
+  "phase_disagree": {},
+  "tmin": 1643932807.756748,
+  "tmax": 1644364044.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "suricata",
+    65132
+   ],
+   [
+    "__outside_labelled_intervals__",
+    "wazuh",
+    96642
+   ],
+   [
+    "network_scans",
+    "wazuh",
+    184
+   ],
+   [
+    "network_scans",
+    "suricata",
+    112
+   ],
+   [
+    "service_scans",
+    "suricata",
+    330
+   ],
+   [
+    "service_scans",
+    "wazuh",
+    439
+   ],
+   [
+    "wpscan",
+    "wazuh",
+    4836
+   ],
+   [
+    "wpscan",
+    "suricata",
+    12
+   ],
+   [
+    "dirb",
+    "wazuh",
+    411087
+   ],
+   [
+    "dirb",
+    "suricata",
+    390
+   ],
+   [
+    "webshell",
+    "wazuh",
+    23
+   ],
+   [
+    "webshell",
+    "suricata",
+    8
+   ],
+   [
+    "cracking",
+    "wazuh",
+    800
+   ],
+   [
+    "cracking",
+    "suricata",
+    451
+   ],
+   [
+    "reverse_shell",
+    "suricata",
+    8
+   ],
+   [
+    "reverse_shell",
+    "wazuh",
+    11
+   ],
+   [
+    "privilege_escalation",
+    "wazuh",
+    43
+   ],
+   [
+    "privilege_escalation",
+    "suricata",
+    6
+   ],
+   [
+    "service_stop",
+    "wazuh",
+    2
+   ],
+   [
+    "service_stop",
+    "suricata",
+    2
+   ],
+   [
+    "dnsteal",
+    "suricata",
+    933
+   ],
+   [
+    "dnsteal",
+    "wazuh",
+    2303
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.237.0.166",
+    "10.237.0.4",
+    "10.237.1.238",
+    "10.237.2.255",
+    "172.28.192.7",
+    "172.28.192.97",
+    "192.168.128.1",
+    "192.168.131.109",
+    "192.168.131.215"
+   ],
+   "network_scans": [
+    "10.237.0.166",
+    "10.237.2.255",
+    "192.168.128.1",
+    "192.168.131.109"
+   ],
+   "service_scans": [
+    "10.237.0.166",
+    "10.237.1.238",
+    "10.237.2.255",
+    "172.28.192.7",
+    "172.28.192.97",
+    "192.168.128.1",
+    "192.168.131.109",
+    "192.168.131.215"
+   ],
+   "wpscan": [
+    "10.237.0.166",
+    "10.237.2.255",
+    "192.168.128.1",
+    "192.168.131.109",
+    "192.168.131.215"
+   ],
+   "dirb": [
+    "10.237.0.166",
+    "10.237.1.238",
+    "10.237.2.255",
+    "172.28.192.7",
+    "192.168.128.1",
+    "192.168.131.109",
+    "192.168.131.215"
+   ],
+   "webshell": [
+    "10.237.0.166",
+    "10.237.2.255",
+    "192.168.128.1",
+    "192.168.131.109"
+   ],
+   "cracking": [
+    "10.237.0.166",
+    "10.237.1.238",
+    "10.237.2.255",
+    "172.28.192.7",
+    "172.28.192.97",
+    "192.168.128.1",
+    "192.168.131.109",
+    "192.168.131.215"
+   ],
+   "reverse_shell": [
+    "10.237.0.166",
+    "10.237.2.255",
+    "192.168.128.1",
+    "192.168.131.109"
+   ],
+   "privilege_escalation": [
+    "10.237.2.255",
+    "172.28.192.97",
+    "192.168.128.1",
+    "192.168.131.109",
+    "192.168.131.215"
+   ],
+   "service_stop": [
+    "192.168.128.1",
+    "192.168.131.109"
+   ],
+   "dnsteal": [
+    "10.237.0.166",
+    "10.237.1.238",
+    "10.237.2.255",
+    "172.28.192.7",
+    "172.28.192.97",
+    "192.168.128.1",
+    "192.168.131.215"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1643932807.756748,
+   "network_scans": 1644303900.0,
+   "service_scans": 1644304579.810851,
+   "wpscan": 1644305318.0,
+   "dirb": 1644305381.0,
+   "webshell": 1644306969.871248,
+   "cracking": 1644307001.0,
+   "reverse_shell": 1644309367.655978,
+   "privilege_escalation": 1644309398.0,
+   "service_stop": 1644311700.825484,
+   "dnsteal": 1644311701.657446
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1644364044.0,
+   "network_scans": 1644304570.768408,
+   "service_scans": 1644305294.250343,
+   "wpscan": 1644305377.843598,
+   "dirb": 1644306958.828674,
+   "webshell": 1644306987.926397,
+   "cracking": 1644309346.593343,
+   "reverse_shell": 1644309391.787344,
+   "privilege_escalation": 1644309445.0,
+   "service_stop": 1644311700.826466,
+   "dnsteal": 1644318900.0
+  }
+ },
+ {
+  "path": "harrison_aminer.json",
+  "scenario": "harrison",
+  "source": "aminer",
+  "bytes": 8693273,
+  "scalars": {
+   "lines": 10194,
+   "alerts": 10194,
+   "duplicate_time_rule_host_log": 27,
+   "exact_duplicate_lines": 8
+  },
+  "present": {
+   "AnalysisComponent.AnalysisComponentName": 10194,
+   "AnalysisComponent.AnalysisComponentType": 10194,
+   "AnalysisComponent.AnalysisComponentIdentifier": 10194,
+   "AnalysisComponent.TrainingMode": 10194,
+   "LogData.Timestamps": 10194,
+   "LogData.DetectionTimestamp": 10194,
+   "LogData.RawLogData": 10194,
+   "LogData.LogResources": 10194,
+   "AMiner.ID": 10194
+  },
+  "branch": {
+   "DetectionTimestamp[-1]": 10194
+  },
+  "diff_bucket": {
+   "Timestamps[-1]-Detection|eq(<1s)": 10194
+  },
+  "tz_offsets": {},
+  "training_mode": {
+   "True": 539,
+   "False": 9655
+  },
+  "phase_disagree": {},
+  "tmin": 1643932801.88,
+  "tmax": 1644364786.13,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "aminer",
+    682
+   ],
+   [
+    "service_scans",
+    "aminer",
+    60
+   ],
+   [
+    "wpscan",
+    "aminer",
+    4861
+   ],
+   [
+    "dirb",
+    "aminer",
+    4534
+   ],
+   [
+    "webshell",
+    "aminer",
+    1
+   ],
+   [
+    "cracking",
+    "aminer",
+    5
+   ],
+   [
+    "reverse_shell",
+    "aminer",
+    1
+   ],
+   [
+    "privilege_escalation",
+    "aminer",
+    45
+   ],
+   [
+    "service_stop",
+    "aminer",
+    2
+   ],
+   [
+    "dnsteal",
+    "aminer",
+    3
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.237.0.166",
+    "10.237.0.4",
+    "10.237.1.238",
+    "10.237.2.255",
+    "172.28.192.7",
+    "172.28.192.97",
+    "172.28.255.254",
+    "192.168.128.1",
+    "192.168.130.229",
+    "192.168.131.109",
+    "192.168.131.215"
+   ],
+   "service_scans": [
+    "10.237.0.166",
+    "10.237.2.255",
+    "192.168.128.1",
+    "192.168.131.215"
+   ],
+   "wpscan": [
+    "192.168.131.215"
+   ],
+   "dirb": [
+    "192.168.130.229",
+    "192.168.131.215"
+   ],
+   "webshell": [
+    "192.168.131.215"
+   ],
+   "cracking": [
+    "172.28.192.7",
+    "192.168.130.229",
+    "192.168.131.215"
+   ],
+   "reverse_shell": [
+    "192.168.131.215"
+   ],
+   "privilege_escalation": [
+    "192.168.131.215"
+   ],
+   "service_stop": [
+    "192.168.131.109"
+   ],
+   "dnsteal": [
+    "10.237.0.166",
+    "10.237.0.4",
+    "192.168.130.229"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1643932801.88,
+   "service_scans": 1644304580.0,
+   "wpscan": 1644305321.0,
+   "dirb": 1644305381.0,
+   "webshell": 1644306991.0,
+   "cracking": 1644306997.0,
+   "reverse_shell": 1644309388.0,
+   "privilege_escalation": 1644309398.0,
+   "service_stop": 1644311700.83,
+   "dnsteal": 1644314806.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1644364786.13,
+   "service_scans": 1644304594.96,
+   "wpscan": 1644305373.0,
+   "dirb": 1644306950.83,
+   "webshell": 1644306991.0,
+   "cracking": 1644307237.0,
+   "reverse_shell": 1644309388.0,
+   "privilege_escalation": 1644309428.61,
+   "service_stop": 1644311700.83,
+   "dnsteal": 1644315286.13
+  }
+ },
+ {
+  "path": "russellmitchell_wazuh.json",
+  "scenario": "russellmitchell",
+  "source": "wazuh",
+  "bytes": 45282051,
+  "scalars": {
+   "lines": 41488,
+   "alerts": 41488,
+   "duplicate_time_rule_host_log": 111
+  },
+  "present": {
+   "@timestamp": 41488,
+   "id": 41488,
+   "location": 41488,
+   "full_log": 32302,
+   "predecoder": 24582,
+   "data": 26246,
+   "decoder": 41488,
+   "rule.id": 41488,
+   "rule.description": 41488,
+   "rule.level": 41488,
+   "rule.groups": 41488,
+   "rule.mitre": 15048,
+   "agent.ip": 41488,
+   "agent.name": 41488,
+   "agent.id": 41488
+  },
+  "branch": {
+   "predecoder.syslog": 15396,
+   "data.timestamp": 9186,
+   "predecoder.fast": 9186,
+   "full_log:/audit.log": 24,
+   "full_log:-access.log": 7658,
+   "full_log:-error.log": 32,
+   "full_log:/other_vhosts_access.log": 6
+  },
+  "diff_bucket": {
+   "predecoder.syslog|eq(<1s)": 15396,
+   "data.timestamp|eq(<1s)": 9186,
+   "predecoder.fast|eq(<1s)": 9186,
+   "full_log:/audit.log|eq(<1s)": 24,
+   "full_log:-access.log|eq(<1s)": 7658,
+   "full_log:-error.log|eq(<1s)": 32,
+   "full_log:/other_vhosts_access.log|eq(<1s)": 6
+  },
+  "tz_offsets": {
+   "+0000": 7664
+  },
+  "training_mode": {},
+  "phase_disagree": {},
+  "tmin": 1642723347.0,
+  "tmax": 1643067553.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "wazuh",
+    23978
+   ],
+   [
+    "__outside_labelled_intervals__",
+    "suricata",
+    8973
+   ],
+   [
+    "network_scans",
+    "wazuh",
+    8
+   ],
+   [
+    "service_scans",
+    "wazuh",
+    123
+   ],
+   [
+    "service_scans",
+    "suricata",
+    44
+   ],
+   [
+    "dirb",
+    "wazuh",
+    4459
+   ],
+   [
+    "wpscan",
+    "wazuh",
+    3170
+   ],
+   [
+    "wpscan",
+    "suricata",
+    2
+   ],
+   [
+    "webshell",
+    "suricata",
+    2
+   ],
+   [
+    "webshell",
+    "wazuh",
+    2
+   ],
+   [
+    "cracking",
+    "suricata",
+    1
+   ],
+   [
+    "cracking",
+    "wazuh",
+    9
+   ],
+   [
+    "privilege_escalation",
+    "wazuh",
+    6
+   ],
+   [
+    "dnsteal",
+    "wazuh",
+    547
+   ],
+   [
+    "dnsteal",
+    "suricata",
+    164
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.143.0.103",
+    "10.143.2.4",
+    "172.19.128.1",
+    "172.19.130.106",
+    "172.19.130.4",
+    "172.19.130.68",
+    "172.19.131.174",
+    "192.168.231.164",
+    "192.168.231.56"
+   ],
+   "network_scans": [
+    "172.19.130.4",
+    "192.168.231.164",
+    "192.168.231.56"
+   ],
+   "service_scans": [
+    "10.143.0.103",
+    "10.143.2.4",
+    "172.19.128.1",
+    "172.19.130.106",
+    "172.19.130.4",
+    "172.19.130.68",
+    "172.19.131.174",
+    "192.168.231.164",
+    "192.168.231.254",
+    "192.168.231.56"
+   ],
+   "dirb": [
+    "10.143.2.4"
+   ],
+   "wpscan": [
+    "10.143.2.4",
+    "172.19.131.174"
+   ],
+   "webshell": [
+    "172.19.128.1"
+   ],
+   "cracking": [
+    "172.19.130.4",
+    "172.19.131.174",
+    "192.168.231.164",
+    "192.168.231.56"
+   ],
+   "privilege_escalation": [
+    "10.143.2.4"
+   ],
+   "dnsteal": [
+    "172.19.128.1",
+    "172.19.130.4",
+    "172.19.130.68",
+    "172.19.131.174",
+    "192.168.231.164",
+    "192.168.231.56"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1642723347.0,
+   "network_scans": 1642994714.0,
+   "service_scans": 1642996607.0,
+   "dirb": 1642996646.0,
+   "wpscan": 1642996672.0,
+   "webshell": 1642996735.360008,
+   "cracking": 1642996828.654726,
+   "privilege_escalation": 1642999060.0,
+   "dnsteal": 1643032287.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1643067553.0,
+   "network_scans": 1642995149.0,
+   "service_scans": 1642996638.819493,
+   "dirb": 1642996659.0,
+   "wpscan": 1642996694.536472,
+   "webshell": 1642996735.360008,
+   "cracking": 1642998769.0,
+   "privilege_escalation": 1642999086.0,
+   "dnsteal": 1643035823.0
+  }
+ },
+ {
+  "path": "russellmitchell_aminer.json",
+  "scenario": "russellmitchell",
+  "source": "aminer",
+  "bytes": 3411024,
+  "scalars": {
+   "lines": 4056,
+   "alerts": 4056,
+   "duplicate_time_rule_host_log": 171,
+   "exact_duplicate_lines": 34
+  },
+  "present": {
+   "AnalysisComponent.AnalysisComponentName": 4056,
+   "AnalysisComponent.AnalysisComponentType": 4056,
+   "AnalysisComponent.AnalysisComponentIdentifier": 4056,
+   "AnalysisComponent.TrainingMode": 4056,
+   "LogData.Timestamps": 4056,
+   "LogData.DetectionTimestamp": 4056,
+   "LogData.RawLogData": 4056,
+   "LogData.LogResources": 4056,
+   "AMiner.ID": 4056
+  },
+  "branch": {
+   "DetectionTimestamp[-1]": 4056
+  },
+  "diff_bucket": {
+   "Timestamps[-1]-Detection|eq(<1s)": 4056
+  },
+  "tz_offsets": {},
+  "training_mode": {
+   "True": 400,
+   "False": 3656
+  },
+  "phase_disagree": {},
+  "tmin": 1642723201.0,
+  "tmax": 1643065505.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "aminer",
+    578
+   ],
+   [
+    "service_scans",
+    "aminer",
+    200
+   ],
+   [
+    "dirb",
+    "aminer",
+    63
+   ],
+   [
+    "wpscan",
+    "aminer",
+    3187
+   ],
+   [
+    "webshell",
+    "aminer",
+    1
+   ],
+   [
+    "cracking",
+    "aminer",
+    4
+   ],
+   [
+    "reverse_shell",
+    "aminer",
+    3
+   ],
+   [
+    "privilege_escalation",
+    "aminer",
+    18
+   ],
+   [
+    "service_stop",
+    "aminer",
+    2
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.143.0.103",
+    "10.143.0.35",
+    "10.143.2.4",
+    "172.19.128.1",
+    "172.19.130.106",
+    "172.19.130.4",
+    "172.19.130.68",
+    "172.19.131.174",
+    "192.168.231.164",
+    "192.168.231.254",
+    "192.168.231.56"
+   ],
+   "service_scans": [
+    "10.143.0.103",
+    "10.143.2.4",
+    "172.19.128.1",
+    "172.19.130.106",
+    "172.19.130.4",
+    "172.19.130.68",
+    "172.19.131.174",
+    "192.168.231.164",
+    "192.168.231.254",
+    "192.168.231.56"
+   ],
+   "dirb": [
+    "10.143.2.4"
+   ],
+   "wpscan": [
+    "10.143.2.4"
+   ],
+   "webshell": [
+    "10.143.2.4"
+   ],
+   "cracking": [
+    "10.143.0.35",
+    "10.143.2.4"
+   ],
+   "reverse_shell": [
+    "10.143.2.4"
+   ],
+   "privilege_escalation": [
+    "10.143.2.4"
+   ],
+   "service_stop": [
+    "10.143.0.103"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1642723201.0,
+   "service_scans": 1642996607.0,
+   "dirb": 1642996646.0,
+   "wpscan": 1642996672.0,
+   "webshell": 1642996754.0,
+   "cracking": 1642996762.0,
+   "reverse_shell": 1642999045.0,
+   "privilege_escalation": 1642999060.0,
+   "service_stop": 1643032239.3
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1643065505.0,
+   "service_scans": 1642996638.57,
+   "dirb": 1642996659.46,
+   "wpscan": 1642996692.0,
+   "webshell": 1642996754.0,
+   "cracking": 1642997677.28,
+   "reverse_shell": 1642999045.0,
+   "privilege_escalation": 1642999086.25,
+   "service_stop": 1643032239.3
+  }
+ },
+ {
+  "path": "santos_wazuh.json",
+  "scenario": "santos",
+  "source": "wazuh",
+  "bytes": 145438925,
+  "scalars": {
+   "lines": 126513,
+   "alerts": 126513,
+   "duplicate_time_rule_host_log": 113
+  },
+  "present": {
+   "@timestamp": 126513,
+   "id": 126513,
+   "location": 126513,
+   "full_log": 82401,
+   "predecoder": 74641,
+   "data": 96146,
+   "decoder": 126513,
+   "rule.id": 126513,
+   "rule.description": 126513,
+   "rule.level": 126513,
+   "rule.groups": 126513,
+   "rule.mitre": 30188,
+   "agent.ip": 126513,
+   "agent.name": 126513,
+   "agent.id": 126513
+  },
+  "branch": {
+   "data.timestamp": 44112,
+   "predecoder.fast": 44112,
+   "predecoder.syslog": 30529,
+   "full_log:/audit.log": 4,
+   "full_log:-access.log": 7741,
+   "full_log:/other_vhosts_access.log": 7,
+   "full_log:-error.log": 8
+  },
+  "diff_bucket": {
+   "data.timestamp|eq(<1s)": 44112,
+   "predecoder.fast|eq(<1s)": 44112,
+   "predecoder.syslog|eq(<1s)": 30529,
+   "full_log:/audit.log|eq(<1s)": 4,
+   "full_log:-access.log|eq(<1s)": 7741,
+   "full_log:/other_vhosts_access.log|eq(<1s)": 7,
+   "full_log:-error.log|eq(<1s)": 8
+  },
+  "tz_offsets": {
+   "+0000": 7748
+  },
+  "training_mode": {},
+  "phase_disagree": {},
+  "tmin": 1642118409.728242,
+  "tmax": 1642459133.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "suricata",
+    43697
+   ],
+   [
+    "__outside_labelled_intervals__",
+    "wazuh",
+    73247
+   ],
+   [
+    "dnsteal",
+    "wazuh",
+    687
+   ],
+   [
+    "dnsteal",
+    "suricata",
+    144
+   ],
+   [
+    "network_scans",
+    "wazuh",
+    64
+   ],
+   [
+    "network_scans",
+    "suricata",
+    40
+   ],
+   [
+    "service_scans",
+    "wazuh",
+    55
+   ],
+   [
+    "service_scans",
+    "suricata",
+    35
+   ],
+   [
+    "dirb",
+    "wazuh",
+    4459
+   ],
+   [
+    "wpscan",
+    "wazuh",
+    3272
+   ],
+   [
+    "wpscan",
+    "suricata",
+    2
+   ],
+   [
+    "webshell",
+    "wazuh",
+    11
+   ],
+   [
+    "webshell",
+    "suricata",
+    2
+   ],
+   [
+    "cracking",
+    "wazuh",
+    581
+   ],
+   [
+    "cracking",
+    "suricata",
+    192
+   ],
+   [
+    "reverse_shell",
+    "wazuh",
+    3
+   ],
+   [
+    "privilege_escalation",
+    "wazuh",
+    22
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.229.0.32",
+    "10.229.0.4",
+    "10.229.2.25",
+    "172.21.128.119",
+    "172.21.128.54",
+    "172.21.129.224",
+    "172.21.131.50",
+    "192.168.104.155",
+    "192.168.104.218"
+   ],
+   "dnsteal": [
+    "10.229.0.32",
+    "10.229.0.4",
+    "10.229.2.25",
+    "172.21.129.224",
+    "172.21.131.50",
+    "192.168.104.155"
+   ],
+   "network_scans": [
+    "10.229.0.32",
+    "10.229.0.4",
+    "172.21.131.50"
+   ],
+   "service_scans": [
+    "10.229.0.4",
+    "10.229.255.254",
+    "172.21.128.119",
+    "172.21.128.54",
+    "172.21.131.50",
+    "192.168.104.155",
+    "192.168.104.218"
+   ],
+   "dirb": [
+    "192.168.104.155"
+   ],
+   "wpscan": [
+    "172.21.128.119",
+    "172.21.131.50",
+    "192.168.104.155"
+   ],
+   "webshell": [
+    "10.229.0.32",
+    "172.21.128.119",
+    "172.21.131.50"
+   ],
+   "cracking": [
+    "10.229.0.32",
+    "10.229.0.4",
+    "10.229.2.25",
+    "172.21.128.119",
+    "172.21.129.224",
+    "172.21.131.50",
+    "192.168.104.155",
+    "192.168.104.218"
+   ],
+   "reverse_shell": [
+    "10.229.0.32"
+   ],
+   "privilege_escalation": [
+    "10.229.0.32",
+    "172.21.131.50",
+    "192.168.104.155"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1642118409.728242,
+   "dnsteal": 1642317447.579864,
+   "network_scans": 1642418163.0,
+   "service_scans": 1642418492.0,
+   "dirb": 1642418522.0,
+   "wpscan": 1642418543.0,
+   "webshell": 1642418587.0,
+   "cracking": 1642418665.0,
+   "reverse_shell": 1642420691.0,
+   "privilege_escalation": 1642420697.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1642459133.0,
+   "dnsteal": 1642320939.0,
+   "network_scans": 1642418489.0,
+   "service_scans": 1642418516.763497,
+   "dirb": 1642418533.0,
+   "wpscan": 1642418576.688774,
+   "webshell": 1642418605.0,
+   "cracking": 1642420647.0,
+   "reverse_shell": 1642420691.0,
+   "privilege_escalation": 1642420737.0
+  }
+ },
+ {
+  "path": "santos_aminer.json",
+  "scenario": "santos",
+  "source": "aminer",
+  "bytes": 3634879,
+  "scalars": {
+   "lines": 4266,
+   "alerts": 4266,
+   "duplicate_time_rule_host_log": 39,
+   "exact_duplicate_lines": 10
+  },
+  "present": {
+   "AnalysisComponent.AnalysisComponentName": 4266,
+   "AnalysisComponent.AnalysisComponentType": 4266,
+   "AnalysisComponent.AnalysisComponentIdentifier": 4266,
+   "AnalysisComponent.TrainingMode": 4266,
+   "LogData.Timestamps": 4266,
+   "LogData.DetectionTimestamp": 4266,
+   "LogData.RawLogData": 4266,
+   "LogData.LogResources": 4266,
+   "AMiner.ID": 4266
+  },
+  "branch": {
+   "DetectionTimestamp[-1]": 4266
+  },
+  "diff_bucket": {
+   "Timestamps[-1]-Detection|eq(<1s)": 4266
+  },
+  "tz_offsets": {},
+  "training_mode": {
+   "True": 524,
+   "False": 3742
+  },
+  "phase_disagree": {},
+  "tmin": 1642118401.75,
+  "tmax": 1642463502.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "aminer",
+    831
+   ],
+   [
+    "service_stop",
+    "aminer",
+    3
+   ],
+   [
+    "dnsteal",
+    "aminer",
+    1
+   ],
+   [
+    "service_scans",
+    "aminer",
+    33
+   ],
+   [
+    "dirb",
+    "aminer",
+    63
+   ],
+   [
+    "wpscan",
+    "aminer",
+    3293
+   ],
+   [
+    "webshell",
+    "aminer",
+    2
+   ],
+   [
+    "cracking",
+    "aminer",
+    4
+   ],
+   [
+    "reverse_shell",
+    "aminer",
+    1
+   ],
+   [
+    "privilege_escalation",
+    "aminer",
+    35
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.229.0.32",
+    "10.229.0.4",
+    "10.229.2.25",
+    "10.229.255.254",
+    "172.21.128.119",
+    "172.21.128.54",
+    "172.21.129.224",
+    "172.21.131.50",
+    "192.168.104.155",
+    "192.168.104.214",
+    "192.168.104.218"
+   ],
+   "service_stop": [
+    "192.168.104.218"
+   ],
+   "dnsteal": [
+    "10.229.255.254"
+   ],
+   "service_scans": [
+    "10.229.255.254",
+    "172.21.128.54",
+    "172.21.131.50",
+    "192.168.104.155",
+    "192.168.104.218"
+   ],
+   "dirb": [
+    "192.168.104.155"
+   ],
+   "wpscan": [
+    "192.168.104.155"
+   ],
+   "webshell": [
+    "192.168.104.155"
+   ],
+   "cracking": [
+    "192.168.104.155",
+    "192.168.104.214"
+   ],
+   "reverse_shell": [
+    "192.168.104.155"
+   ],
+   "privilege_escalation": [
+    "192.168.104.155"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1642118401.75,
+   "service_stop": 1642317378.0,
+   "dnsteal": 1642320027.0,
+   "service_scans": 1642418492.0,
+   "dirb": 1642418522.0,
+   "wpscan": 1642418543.0,
+   "webshell": 1642418654.0,
+   "cracking": 1642418656.0,
+   "reverse_shell": 1642420684.0,
+   "privilege_escalation": 1642420697.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1642463502.0,
+   "service_stop": 1642317378.02,
+   "dnsteal": 1642320027.0,
+   "service_scans": 1642418506.0,
+   "dirb": 1642418533.01,
+   "wpscan": 1642418566.0,
+   "webshell": 1642418654.0,
+   "cracking": 1642419868.5,
+   "reverse_shell": 1642420684.0,
+   "privilege_escalation": 1642420734.68
+  }
+ },
+ {
+  "path": "shaw_wazuh.json",
+  "scenario": "shaw",
+  "source": "wazuh",
+  "bytes": 74755213,
+  "scalars": {
+   "lines": 68539,
+   "alerts": 68539,
+   "duplicate_time_rule_host_log": 186
+  },
+  "present": {
+   "@timestamp": 68539,
+   "id": 68539,
+   "location": 68539,
+   "full_log": 51847,
+   "predecoder": 46588,
+   "data": 39110,
+   "decoder": 68539,
+   "rule.id": 68539,
+   "rule.description": 68539,
+   "rule.level": 68539,
+   "rule.groups": 68539,
+   "rule.mitre": 28687,
+   "agent.ip": 68539,
+   "agent.name": 68539,
+   "agent.id": 68539
+  },
+  "branch": {
+   "predecoder.syslog": 29880,
+   "data.timestamp": 16692,
+   "predecoder.fast": 16708,
+   "full_log:/audit.log": 4,
+   "full_log:-access.log": 5215,
+   "full_log:/other_vhosts_access.log": 32,
+   "full_log:-error.log": 8
+  },
+  "diff_bucket": {
+   "predecoder.syslog|eq(<1s)": 29880,
+   "data.timestamp|eq(<1s)": 16692,
+   "predecoder.fast|eq(<1s)": 16708,
+   "full_log:/audit.log|eq(<1s)": 4,
+   "full_log:-access.log|eq(<1s)": 5215,
+   "full_log:/other_vhosts_access.log|eq(<1s)": 32,
+   "full_log:-error.log|eq(<1s)": 8
+  },
+  "tz_offsets": {
+   "+0000": 5247
+  },
+  "training_mode": {},
+  "phase_disagree": {},
+  "tmin": 1643069179.0,
+  "tmax": 1643585466.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "wazuh",
+    46085
+   ],
+   [
+    "__outside_labelled_intervals__",
+    "suricata",
+    16488
+   ],
+   [
+    "dnsteal",
+    "wazuh",
+    105
+   ],
+   [
+    "network_scans",
+    "wazuh",
+    3
+   ],
+   [
+    "service_scans",
+    "wazuh",
+    1
+   ],
+   [
+    "wpscan",
+    "wazuh",
+    729
+   ],
+   [
+    "dirb",
+    "wazuh",
+    4459
+   ],
+   [
+    "cracking",
+    "wazuh",
+    443
+   ],
+   [
+    "cracking",
+    "suricata",
+    204
+   ],
+   [
+    "reverse_shell",
+    "wazuh",
+    3
+   ],
+   [
+    "privilege_escalation",
+    "wazuh",
+    19
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.38.242.195",
+    "10.38.242.230",
+    "10.38.243.24",
+    "10.70.32.243",
+    "10.70.33.128",
+    "10.70.34.215",
+    "172.24.249.224",
+    "172.27.180.4",
+    "192.168.188.179",
+    "192.168.3.116"
+   ],
+   "dnsteal": [
+    "10.38.242.195",
+    "10.70.32.243",
+    "10.70.33.128",
+    "10.70.34.215"
+   ],
+   "network_scans": [
+    "10.38.242.195"
+   ],
+   "service_scans": [
+    "172.27.183.254"
+   ],
+   "wpscan": [
+    "192.168.188.179"
+   ],
+   "dirb": [
+    "192.168.188.179"
+   ],
+   "cracking": [
+    "10.38.242.195",
+    "10.38.242.230",
+    "10.38.243.24",
+    "10.70.32.243",
+    "10.70.33.128",
+    "10.70.34.215",
+    "172.27.180.4"
+   ],
+   "reverse_shell": [
+    "10.38.242.195"
+   ],
+   "privilege_escalation": [
+    "10.38.242.195",
+    "192.168.188.179"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1643069179.0,
+   "dnsteal": 1643404333.0,
+   "network_scans": 1643467029.0,
+   "service_scans": 1643467118.0,
+   "wpscan": 1643467132.0,
+   "dirb": 1643467154.0,
+   "cracking": 1643467406.0,
+   "reverse_shell": 1643469637.0,
+   "privilege_escalation": 1643469651.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1643585466.0,
+   "dnsteal": 1643407638.0,
+   "network_scans": 1643467029.0,
+   "service_scans": 1643467118.0,
+   "wpscan": 1643467144.0,
+   "dirb": 1643467166.0,
+   "cracking": 1643469586.0,
+   "reverse_shell": 1643469637.0,
+   "privilege_escalation": 1643469669.0
+  }
+ },
+ {
+  "path": "shaw_aminer.json",
+  "scenario": "shaw",
+  "source": "aminer",
+  "bytes": 1944470,
+  "scalars": {
+   "lines": 2243,
+   "alerts": 2243,
+   "exact_duplicate_lines": 211,
+   "duplicate_time_rule_host_log": 211
+  },
+  "present": {
+   "AnalysisComponent.AnalysisComponentName": 2243,
+   "AnalysisComponent.AnalysisComponentType": 2243,
+   "AnalysisComponent.AnalysisComponentIdentifier": 2243,
+   "AnalysisComponent.TrainingMode": 2243,
+   "LogData.Timestamps": 2243,
+   "LogData.DetectionTimestamp": 2243,
+   "LogData.RawLogData": 2243,
+   "LogData.LogResources": 2243,
+   "AMiner.ID": 2243
+  },
+  "branch": {
+   "DetectionTimestamp[-1]": 2243
+  },
+  "diff_bucket": {
+   "Timestamps[-1]-Detection|eq(<1s)": 2243
+  },
+  "tz_offsets": {},
+  "training_mode": {
+   "True": 408,
+   "False": 1835
+  },
+  "phase_disagree": {},
+  "tmin": 1643068801.0,
+  "tmax": 1643581247.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "aminer",
+    1274
+   ],
+   [
+    "service_stop",
+    "aminer",
+    2
+   ],
+   [
+    "network_scans",
+    "aminer",
+    9
+   ],
+   [
+    "service_scans",
+    "aminer",
+    2
+   ],
+   [
+    "wpscan",
+    "aminer",
+    749
+   ],
+   [
+    "dirb",
+    "aminer",
+    63
+   ],
+   [
+    "webshell",
+    "aminer",
+    1
+   ],
+   [
+    "cracking",
+    "aminer",
+    106
+   ],
+   [
+    "reverse_shell",
+    "aminer",
+    2
+   ],
+   [
+    "privilege_escalation",
+    "aminer",
+    35
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.38.242.195",
+    "10.38.242.230",
+    "10.38.243.24",
+    "10.70.32.243",
+    "10.70.33.128",
+    "172.24.249.224",
+    "172.27.180.4",
+    "172.27.183.254",
+    "192.168.1.116",
+    "192.168.188.179",
+    "192.168.3.116"
+   ],
+   "service_stop": [
+    "192.168.3.116"
+   ],
+   "network_scans": [
+    "172.27.180.4"
+   ],
+   "service_scans": [
+    "172.27.183.254"
+   ],
+   "wpscan": [
+    "192.168.188.179"
+   ],
+   "dirb": [
+    "192.168.188.179"
+   ],
+   "webshell": [
+    "192.168.188.179"
+   ],
+   "cracking": [
+    "10.38.242.195",
+    "10.38.243.24",
+    "172.27.183.254",
+    "192.168.1.116",
+    "192.168.188.179"
+   ],
+   "reverse_shell": [
+    "10.38.243.24",
+    "192.168.188.179"
+   ],
+   "privilege_escalation": [
+    "192.168.188.179"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1643068801.0,
+   "service_stop": 1643404081.49,
+   "network_scans": 1643467034.0,
+   "service_scans": 1643467118.0,
+   "wpscan": 1643467132.0,
+   "dirb": 1643467154.0,
+   "webshell": 1643467196.0,
+   "cracking": 1643467201.0,
+   "reverse_shell": 1643469615.0,
+   "privilege_escalation": 1643469651.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1643581247.0,
+   "service_stop": 1643404081.49,
+   "network_scans": 1643467034.0,
+   "service_scans": 1643467124.0,
+   "wpscan": 1643467144.0,
+   "dirb": 1643467166.55,
+   "webshell": 1643467196.0,
+   "cracking": 1643469605.0,
+   "reverse_shell": 1643469639.0,
+   "privilege_escalation": 1643469669.48
+  }
+ },
+ {
+  "path": "wardbeck_wazuh.json",
+  "scenario": "wardbeck",
+  "source": "wazuh",
+  "bytes": 96564119,
+  "scalars": {
+   "lines": 88204,
+   "alerts": 88204,
+   "duplicate_time_rule_host_log": 156
+  },
+  "present": {
+   "@timestamp": 88204,
+   "id": 88204,
+   "location": 88204,
+   "full_log": 63694,
+   "predecoder": 58236,
+   "data": 54643,
+   "decoder": 88204,
+   "rule.id": 88204,
+   "rule.description": 88204,
+   "rule.level": 88204,
+   "rule.groups": 88204,
+   "rule.mitre": 33000,
+   "agent.ip": 88204,
+   "agent.name": 88204,
+   "agent.id": 88204
+  },
+  "branch": {
+   "predecoder.syslog": 33726,
+   "data.timestamp": 24510,
+   "predecoder.fast": 24510,
+   "full_log:/audit.log": 4,
+   "full_log:-access.log": 5379,
+   "full_log:/other_vhosts_access.log": 67,
+   "full_log:-error.log": 8
+  },
+  "diff_bucket": {
+   "predecoder.syslog|eq(<1s)": 33726,
+   "data.timestamp|eq(<1s)": 24510,
+   "predecoder.fast|eq(<1s)": 24510,
+   "full_log:/audit.log|eq(<1s)": 4,
+   "full_log:-access.log|eq(<1s)": 5379,
+   "full_log:/other_vhosts_access.log|eq(<1s)": 67,
+   "full_log:-error.log|eq(<1s)": 8
+  },
+  "tz_offsets": {
+   "+0000": 5446
+  },
+  "training_mode": {},
+  "phase_disagree": {},
+  "tmin": 1642552682.0,
+  "tmax": 1642980673.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "wazuh",
+    57832
+   ],
+   [
+    "__outside_labelled_intervals__",
+    "suricata",
+    24303
+   ],
+   [
+    "dnsteal",
+    "wazuh",
+    13
+   ],
+   [
+    "dnsteal",
+    "suricata",
+    4
+   ],
+   [
+    "network_scans",
+    "wazuh",
+    3
+   ],
+   [
+    "service_scans",
+    "wazuh",
+    39
+   ],
+   [
+    "service_scans",
+    "suricata",
+    17
+   ],
+   [
+    "wpscan",
+    "wazuh",
+    750
+   ],
+   [
+    "dirb",
+    "wazuh",
+    4459
+   ],
+   [
+    "webshell",
+    "wazuh",
+    11
+   ],
+   [
+    "webshell",
+    "suricata",
+    2
+   ],
+   [
+    "cracking",
+    "wazuh",
+    568
+   ],
+   [
+    "cracking",
+    "suricata",
+    184
+   ],
+   [
+    "reverse_shell",
+    "wazuh",
+    6
+   ],
+   [
+    "privilege_escalation",
+    "wazuh",
+    13
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.132.56.1",
+    "10.132.56.171",
+    "10.132.56.204",
+    "10.132.56.81",
+    "10.132.57.136",
+    "172.21.240.214",
+    "172.21.241.88",
+    "192.168.96.99",
+    "192.168.98.239",
+    "192.168.99.0"
+   ],
+   "dnsteal": [
+    "10.132.56.1",
+    "10.132.56.171",
+    "192.168.96.99",
+    "192.168.98.239",
+    "192.168.99.0"
+   ],
+   "network_scans": [
+    "10.132.56.171"
+   ],
+   "service_scans": [
+    "10.132.56.171",
+    "10.132.56.81",
+    "172.21.241.88",
+    "192.168.96.99",
+    "192.168.98.239"
+   ],
+   "wpscan": [
+    "10.132.56.171",
+    "172.21.241.88"
+   ],
+   "dirb": [
+    "172.21.241.88"
+   ],
+   "webshell": [
+    "10.132.56.171",
+    "10.132.56.81"
+   ],
+   "cracking": [
+    "10.132.56.1",
+    "10.132.56.171",
+    "10.132.56.81",
+    "10.132.57.136",
+    "172.21.240.214",
+    "192.168.96.99",
+    "192.168.98.239",
+    "192.168.99.0"
+   ],
+   "reverse_shell": [
+    "192.168.96.99"
+   ],
+   "privilege_escalation": [
+    "10.132.56.171",
+    "172.21.241.88"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1642552682.0,
+   "dnsteal": 1642718417.0,
+   "network_scans": 1642939804.0,
+   "service_scans": 1642939861.0,
+   "wpscan": 1642939888.0,
+   "dirb": 1642939909.0,
+   "webshell": 1642939947.0,
+   "cracking": 1642940028.0,
+   "reverse_shell": 1642942458.0,
+   "privilege_escalation": 1642942501.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1642980673.0,
+   "dnsteal": 1642719474.115945,
+   "network_scans": 1642939804.0,
+   "service_scans": 1642939876.0,
+   "wpscan": 1642939901.0,
+   "dirb": 1642939922.0,
+   "webshell": 1642939977.0,
+   "cracking": 1642942450.0,
+   "reverse_shell": 1642942491.0,
+   "privilege_escalation": 1642942519.0
+  }
+ },
+ {
+  "path": "wardbeck_aminer.json",
+  "scenario": "wardbeck",
+  "source": "aminer",
+  "bytes": 2583498,
+  "scalars": {
+   "lines": 3053,
+   "alerts": 3053,
+   "duplicate_time_rule_host_log": 340,
+   "exact_duplicate_lines": 267
+  },
+  "present": {
+   "AnalysisComponent.AnalysisComponentName": 3053,
+   "AnalysisComponent.AnalysisComponentType": 3053,
+   "AnalysisComponent.AnalysisComponentIdentifier": 3053,
+   "AnalysisComponent.TrainingMode": 3053,
+   "LogData.Timestamps": 3053,
+   "LogData.DetectionTimestamp": 3053,
+   "LogData.RawLogData": 3053,
+   "LogData.LogResources": 3053,
+   "AMiner.ID": 3053
+  },
+  "branch": {
+   "DetectionTimestamp[-1]": 3053
+  },
+  "diff_bucket": {
+   "Timestamps[-1]-Detection|eq(<1s)": 3053
+  },
+  "tz_offsets": {},
+  "training_mode": {
+   "True": 750,
+   "False": 2303
+  },
+  "phase_disagree": {},
+  "tmin": 1642550401.0,
+  "tmax": 1642982359.17,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "aminer",
+    2082
+   ],
+   [
+    "service_stop",
+    "aminer",
+    2
+   ],
+   [
+    "dnsteal",
+    "aminer",
+    6
+   ],
+   [
+    "service_scans",
+    "aminer",
+    107
+   ],
+   [
+    "wpscan",
+    "aminer",
+    759
+   ],
+   [
+    "dirb",
+    "aminer",
+    63
+   ],
+   [
+    "webshell",
+    "aminer",
+    2
+   ],
+   [
+    "cracking",
+    "aminer",
+    4
+   ],
+   [
+    "privilege_escalation",
+    "aminer",
+    28
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.132.56.1",
+    "10.132.56.171",
+    "10.132.56.204",
+    "10.132.56.81",
+    "10.132.57.136",
+    "172.21.240.106",
+    "172.21.240.214",
+    "172.21.241.88",
+    "192.168.127.254",
+    "192.168.96.99",
+    "192.168.98.239",
+    "192.168.99.0"
+   ],
+   "service_stop": [
+    "172.21.240.214"
+   ],
+   "dnsteal": [
+    "10.132.56.1",
+    "192.168.127.254"
+   ],
+   "service_scans": [
+    "10.132.56.171",
+    "172.21.241.88",
+    "192.168.96.99",
+    "192.168.98.239"
+   ],
+   "wpscan": [
+    "172.21.241.88"
+   ],
+   "dirb": [
+    "172.21.241.88"
+   ],
+   "webshell": [
+    "172.21.241.88"
+   ],
+   "cracking": [
+    "172.21.240.106",
+    "172.21.241.88"
+   ],
+   "privilege_escalation": [
+    "172.21.241.88"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1642550401.0,
+   "service_stop": 1642716748.49,
+   "dnsteal": 1642717872.0,
+   "service_scans": 1642939861.0,
+   "wpscan": 1642939889.0,
+   "dirb": 1642939909.0,
+   "webshell": 1642939956.0,
+   "cracking": 1642940025.0,
+   "privilege_escalation": 1642942501.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1642982359.17,
+   "service_stop": 1642716748.5,
+   "dnsteal": 1642720272.0,
+   "service_scans": 1642939875.0,
+   "wpscan": 1642939900.0,
+   "dirb": 1642939922.52,
+   "webshell": 1642940023.0,
+   "cracking": 1642941859.17,
+   "privilege_escalation": 1642942519.5
+  }
+ },
+ {
+  "path": "wheeler_wazuh.json",
+  "scenario": "wheeler",
+  "source": "wazuh",
+  "bytes": 650679741,
+  "scalars": {
+   "lines": 603939,
+   "alerts": 603939,
+   "duplicate_time_rule_host_log": 173
+  },
+  "present": {
+   "@timestamp": 603939,
+   "id": 603939,
+   "location": 603939,
+   "full_log": 535310,
+   "predecoder": 115938,
+   "data": 556956,
+   "decoder": 603939,
+   "rule.id": 603939,
+   "rule.description": 603939,
+   "rule.level": 603939,
+   "rule.groups": 603939,
+   "rule.mitre": 77042,
+   "agent.ip": 603939,
+   "agent.name": 603939,
+   "agent.id": 603939
+  },
+  "branch": {
+   "predecoder.syslog": 47264,
+   "data.timestamp": 68629,
+   "predecoder.fast": 68674,
+   "full_log:/audit.log": 24,
+   "full_log:-access.log": 418677,
+   "full_log:/other_vhosts_access.log": 8,
+   "full_log:-error.log": 663
+  },
+  "diff_bucket": {
+   "predecoder.syslog|eq(<1s)": 47264,
+   "data.timestamp|eq(<1s)": 68629,
+   "predecoder.fast|eq(<1s)": 68674,
+   "full_log:/audit.log|eq(<1s)": 24,
+   "full_log:-access.log|eq(<1s)": 418677,
+   "full_log:/other_vhosts_access.log|eq(<1s)": 8,
+   "full_log:-error.log|eq(<1s)": 663
+  },
+  "tz_offsets": {
+   "+0000": 418685
+  },
+  "training_mode": {},
+  "phase_disagree": {},
+  "tmin": 1643156730.0,
+  "tmax": 1643585466.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "wazuh",
+    115018
+   ],
+   [
+    "__outside_labelled_intervals__",
+    "suricata",
+    67940
+   ],
+   [
+    "dnsteal",
+    "wazuh",
+    318
+   ],
+   [
+    "dnsteal",
+    "suricata",
+    143
+   ],
+   [
+    "network_scans",
+    "wazuh",
+    329
+   ],
+   [
+    "network_scans",
+    "suricata",
+    314
+   ],
+   [
+    "service_scans",
+    "wazuh",
+    105
+   ],
+   [
+    "service_scans",
+    "suricata",
+    36
+   ],
+   [
+    "dirb",
+    "wazuh",
+    412853
+   ],
+   [
+    "dirb",
+    "suricata",
+    156
+   ],
+   [
+    "wpscan",
+    "wazuh",
+    6654
+   ],
+   [
+    "wpscan",
+    "suricata",
+    16
+   ],
+   [
+    "webshell",
+    "suricata",
+    4
+   ],
+   [
+    "webshell",
+    "wazuh",
+    4
+   ],
+   [
+    "reverse_shell",
+    "wazuh",
+    12
+   ],
+   [
+    "reverse_shell",
+    "suricata",
+    12
+   ],
+   [
+    "privilege_escalation",
+    "wazuh",
+    17
+   ],
+   [
+    "privilege_escalation",
+    "suricata",
+    8
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.38.242.195",
+    "10.38.242.230",
+    "10.38.243.125",
+    "10.38.243.24",
+    "172.27.180.4",
+    "172.27.181.174",
+    "172.27.181.253",
+    "172.27.182.4",
+    "172.27.183.191",
+    "192.168.2.114",
+    "192.168.3.116"
+   ],
+   "dnsteal": [
+    "10.38.242.195",
+    "10.38.243.125",
+    "10.38.243.24",
+    "172.27.180.4",
+    "172.27.181.174",
+    "172.27.181.253",
+    "172.27.182.4",
+    "172.27.183.191",
+    "192.168.2.114"
+   ],
+   "network_scans": [
+    "10.38.242.195",
+    "10.38.243.125",
+    "10.38.243.24",
+    "172.27.180.4",
+    "172.27.182.4",
+    "192.168.2.114"
+   ],
+   "service_scans": [
+    "10.38.242.195",
+    "10.38.242.230",
+    "10.38.243.125",
+    "10.38.243.24",
+    "172.27.180.4",
+    "172.27.182.4",
+    "192.168.2.114",
+    "192.168.3.116"
+   ],
+   "dirb": [
+    "10.38.242.195",
+    "10.38.243.125",
+    "10.38.243.24",
+    "172.27.180.4",
+    "172.27.182.4",
+    "192.168.2.114"
+   ],
+   "wpscan": [
+    "10.38.243.24",
+    "192.168.2.114"
+   ],
+   "webshell": [
+    "172.27.180.4"
+   ],
+   "reverse_shell": [
+    "10.38.243.125",
+    "10.38.243.24"
+   ],
+   "privilege_escalation": [
+    "10.38.243.24",
+    "192.168.2.114"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1643156730.0,
+   "dnsteal": 1643434104.0,
+   "network_scans": 1643528116.938835,
+   "service_scans": 1643528344.0,
+   "dirb": 1643528369.0,
+   "wpscan": 1643529367.0,
+   "webshell": 1643529408.674242,
+   "reverse_shell": 1643565075.066797,
+   "privilege_escalation": 1643565112.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1643585466.0,
+   "dnsteal": 1643437634.0,
+   "network_scans": 1643528296.683469,
+   "service_scans": 1643528359.334891,
+   "dirb": 1643529361.048226,
+   "wpscan": 1643529405.665517,
+   "webshell": 1643529408.679521,
+   "reverse_shell": 1643565079.74379,
+   "privilege_escalation": 1643565135.012049
+  }
+ },
+ {
+  "path": "wheeler_aminer.json",
+  "scenario": "wheeler",
+  "source": "aminer",
+  "bytes": 10220678,
+  "scalars": {
+   "lines": 12222,
+   "alerts": 12222,
+   "duplicate_time_rule_host_log": 147,
+   "exact_duplicate_lines": 17
+  },
+  "present": {
+   "AnalysisComponent.AnalysisComponentName": 12222,
+   "AnalysisComponent.AnalysisComponentType": 12222,
+   "AnalysisComponent.AnalysisComponentIdentifier": 12222,
+   "AnalysisComponent.TrainingMode": 12222,
+   "LogData.Timestamps": 12222,
+   "LogData.DetectionTimestamp": 12222,
+   "LogData.RawLogData": 12222,
+   "LogData.LogResources": 12222,
+   "AMiner.ID": 12222
+  },
+  "branch": {
+   "DetectionTimestamp[-1]": 12222
+  },
+  "diff_bucket": {
+   "Timestamps[-1]-Detection|eq(<1s)": 12222
+  },
+  "tz_offsets": {},
+  "training_mode": {
+   "True": 563,
+   "False": 11659
+  },
+  "phase_disagree": {},
+  "tmin": 1643155201.0,
+  "tmax": 1643586855.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "aminer",
+    869
+   ],
+   [
+    "service_stop",
+    "aminer",
+    2
+   ],
+   [
+    "dnsteal",
+    "aminer",
+    5
+   ],
+   [
+    "service_scans",
+    "aminer",
+    129
+   ],
+   [
+    "dirb",
+    "aminer",
+    4533
+   ],
+   [
+    "wpscan",
+    "aminer",
+    6653
+   ],
+   [
+    "webshell",
+    "aminer",
+    2
+   ],
+   [
+    "reverse_shell",
+    "aminer",
+    1
+   ],
+   [
+    "privilege_escalation",
+    "aminer",
+    28
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.38.242.195",
+    "10.38.242.230",
+    "10.38.243.125",
+    "10.38.243.24",
+    "172.27.180.4",
+    "172.27.181.174",
+    "172.27.181.253",
+    "172.27.182.4",
+    "172.27.183.191",
+    "172.27.183.254",
+    "192.168.1.116",
+    "192.168.2.114"
+   ],
+   "service_stop": [
+    "192.168.3.116"
+   ],
+   "dnsteal": [
+    "172.27.181.174",
+    "172.27.183.254"
+   ],
+   "service_scans": [
+    "10.38.242.195",
+    "10.38.242.230",
+    "10.38.243.24",
+    "172.27.180.4",
+    "172.27.182.4",
+    "192.168.2.114",
+    "192.168.3.116"
+   ],
+   "dirb": [
+    "192.168.1.116",
+    "192.168.2.114"
+   ],
+   "wpscan": [
+    "192.168.2.114"
+   ],
+   "webshell": [
+    "192.168.2.114"
+   ],
+   "reverse_shell": [
+    "192.168.2.114"
+   ],
+   "privilege_escalation": [
+    "192.168.2.114"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1643155201.0,
+   "service_stop": 1643434045.22,
+   "dnsteal": 1643434097.0,
+   "service_scans": 1643528343.0,
+   "dirb": 1643528369.0,
+   "wpscan": 1643529367.0,
+   "webshell": 1643529412.0,
+   "reverse_shell": 1643565101.0,
+   "privilege_escalation": 1643565112.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1643586855.0,
+   "service_stop": 1643434045.22,
+   "dnsteal": 1643436122.0,
+   "service_scans": 1643528359.33,
+   "dirb": 1643529350.65,
+   "wpscan": 1643529396.0,
+   "webshell": 1643529417.0,
+   "reverse_shell": 1643565101.0,
+   "privilege_escalation": 1643565133.77
+  }
+ },
+ {
+  "path": "wilson_wazuh.json",
+  "scenario": "wilson",
+  "source": "wazuh",
+  "bytes": 673722526,
+  "scalars": {
+   "lines": 625303,
+   "alerts": 625303,
+   "duplicate_time_rule_host_log": 280
+  },
+  "present": {
+   "@timestamp": 625303,
+   "id": 625303,
+   "location": 625303,
+   "full_log": 560265,
+   "predecoder": 133091,
+   "data": 557625,
+   "decoder": 625303,
+   "rule.id": 625303,
+   "rule.description": 625303,
+   "rule.level": 625303,
+   "rule.groups": 625303,
+   "rule.mitre": 98079,
+   "agent.ip": 625303,
+   "agent.name": 625303,
+   "agent.id": 625303
+  },
+  "branch": {
+   "predecoder.syslog": 68053,
+   "data.timestamp": 65038,
+   "predecoder.fast": 65038,
+   "full_log:/audit.log": 24,
+   "full_log:-access.log": 426461,
+   "full_log:/other_vhosts_access.log": 28,
+   "full_log:-error.log": 661
+  },
+  "diff_bucket": {
+   "predecoder.syslog|eq(<1s)": 68053,
+   "data.timestamp|eq(<1s)": 65038,
+   "predecoder.fast|eq(<1s)": 65038,
+   "full_log:/audit.log|eq(<1s)": 24,
+   "full_log:-access.log|eq(<1s)": 426461,
+   "full_log:/other_vhosts_access.log|eq(<1s)": 28,
+   "full_log:-error.log|eq(<1s)": 661
+  },
+  "tz_offsets": {
+   "+0000": 426489
+  },
+  "training_mode": {},
+  "phase_disagree": {},
+  "tmin": 1643849106.0,
+  "tmax": 1644364042.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "wazuh",
+    129778
+   ],
+   [
+    "__outside_labelled_intervals__",
+    "suricata",
+    63343
+   ],
+   [
+    "dnsteal",
+    "wazuh",
+    1981
+   ],
+   [
+    "dnsteal",
+    "suricata",
+    880
+   ],
+   [
+    "network_scans",
+    "wazuh",
+    98
+   ],
+   [
+    "network_scans",
+    "suricata",
+    92
+   ],
+   [
+    "service_scans",
+    "wazuh",
+    123
+   ],
+   [
+    "service_scans",
+    "suricata",
+    48
+   ],
+   [
+    "dirb",
+    "wazuh",
+    424122
+   ],
+   [
+    "dirb",
+    "suricata",
+    228
+   ],
+   [
+    "wpscan",
+    "wazuh",
+    3223
+   ],
+   [
+    "wpscan",
+    "suricata",
+    24
+   ],
+   [
+    "webshell",
+    "suricata",
+    20
+   ],
+   [
+    "webshell",
+    "wazuh",
+    20
+   ],
+   [
+    "cracking",
+    "wazuh",
+    885
+   ],
+   [
+    "cracking",
+    "suricata",
+    399
+   ],
+   [
+    "reverse_shell",
+    "suricata",
+    4
+   ],
+   [
+    "reverse_shell",
+    "wazuh",
+    13
+   ],
+   [
+    "privilege_escalation",
+    "wazuh",
+    22
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.182.192.1",
+    "10.182.193.181",
+    "10.182.193.78",
+    "10.182.194.196",
+    "10.182.194.5",
+    "172.26.240.200",
+    "172.26.243.167",
+    "192.168.224.185",
+    "192.168.226.198"
+   ],
+   "dnsteal": [
+    "10.182.192.1",
+    "10.182.193.181",
+    "10.182.193.78",
+    "10.182.194.5",
+    "172.26.243.167",
+    "192.168.224.185",
+    "192.168.226.198"
+   ],
+   "network_scans": [
+    "10.182.192.1",
+    "10.182.193.181",
+    "10.182.193.78",
+    "10.182.194.5",
+    "192.168.226.198"
+   ],
+   "service_scans": [
+    "10.182.192.1",
+    "10.182.193.181",
+    "10.182.193.78",
+    "10.182.194.196",
+    "10.182.194.5",
+    "172.26.240.200",
+    "172.26.243.167",
+    "192.168.224.185",
+    "192.168.239.254"
+   ],
+   "dirb": [
+    "10.182.192.1",
+    "10.182.193.181",
+    "10.182.193.78",
+    "10.182.194.5",
+    "172.26.243.167",
+    "192.168.224.185",
+    "192.168.226.198"
+   ],
+   "wpscan": [
+    "10.182.193.181",
+    "10.182.194.5",
+    "172.26.243.167"
+   ],
+   "webshell": [
+    "10.182.194.5"
+   ],
+   "cracking": [
+    "10.182.192.1",
+    "10.182.193.181",
+    "10.182.194.5",
+    "172.26.243.167",
+    "192.168.224.185",
+    "192.168.226.198"
+   ],
+   "reverse_shell": [
+    "10.182.193.181",
+    "10.182.194.5",
+    "192.168.224.185",
+    "192.168.226.198"
+   ],
+   "privilege_escalation": [
+    "10.182.193.181",
+    "172.26.243.167",
+    "192.168.226.198"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1643849106.0,
+   "dnsteal": 1644144451.0,
+   "network_scans": 1644231469.120278,
+   "service_scans": 1644231555.0,
+   "dirb": 1644231584.0,
+   "wpscan": 1644232793.0,
+   "webshell": 1644232828.627087,
+   "cracking": 1644232844.88158,
+   "reverse_shell": 1644234479.463046,
+   "privilege_escalation": 1644234498.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1644364042.0,
+   "dnsteal": 1644148026.0,
+   "network_scans": 1644231518.0,
+   "service_scans": 1644231582.506777,
+   "dirb": 1644232792.719299,
+   "wpscan": 1644232820.576058,
+   "webshell": 1644232836.945437,
+   "cracking": 1644234450.0,
+   "reverse_shell": 1644234492.0,
+   "privilege_escalation": 1644234531.0
+  }
+ },
+ {
+  "path": "wilson_aminer.json",
+  "scenario": "wilson",
+  "source": "aminer",
+  "bytes": 7570675,
+  "scalars": {
+   "lines": 8943,
+   "alerts": 8943,
+   "duplicate_time_rule_host_log": 68,
+   "exact_duplicate_lines": 17
+  },
+  "present": {
+   "AnalysisComponent.AnalysisComponentName": 8943,
+   "AnalysisComponent.AnalysisComponentType": 8943,
+   "AnalysisComponent.AnalysisComponentIdentifier": 8943,
+   "AnalysisComponent.TrainingMode": 8943,
+   "LogData.Timestamps": 8943,
+   "LogData.DetectionTimestamp": 8943,
+   "LogData.RawLogData": 8943,
+   "LogData.LogResources": 8943,
+   "AMiner.ID": 8943
+  },
+  "branch": {
+   "DetectionTimestamp[-1]": 8943
+  },
+  "diff_bucket": {
+   "Timestamps[-1]-Detection|eq(<1s)": 8943
+  },
+  "tz_offsets": {},
+  "training_mode": {
+   "True": 731,
+   "False": 8212
+  },
+  "phase_disagree": {},
+  "tmin": 1643846401.0,
+  "tmax": 1644364214.0,
+  "step_counts": [
+   [
+    "__outside_labelled_intervals__",
+    "aminer",
+    1017
+   ],
+   [
+    "service_stop",
+    "aminer",
+    2
+   ],
+   [
+    "dnsteal",
+    "aminer",
+    5
+   ],
+   [
+    "service_scans",
+    "aminer",
+    158
+   ],
+   [
+    "dirb",
+    "aminer",
+    4535
+   ],
+   [
+    "wpscan",
+    "aminer",
+    3212
+   ],
+   [
+    "webshell",
+    "aminer",
+    1
+   ],
+   [
+    "cracking",
+    "aminer",
+    3
+   ],
+   [
+    "reverse_shell",
+    "aminer",
+    1
+   ],
+   [
+    "privilege_escalation",
+    "aminer",
+    9
+   ]
+  ],
+  "step_hosts": {
+   "__outside_labelled_intervals__": [
+    "10.182.192.1",
+    "10.182.193.181",
+    "10.182.193.78",
+    "10.182.194.196",
+    "10.182.194.5",
+    "172.26.240.200",
+    "172.26.242.35",
+    "172.26.243.167",
+    "192.168.224.185",
+    "192.168.226.198",
+    "192.168.239.254"
+   ],
+   "service_stop": [
+    "172.26.240.200"
+   ],
+   "dnsteal": [
+    "10.182.193.78"
+   ],
+   "service_scans": [
+    "10.182.192.1",
+    "10.182.193.181",
+    "10.182.193.78",
+    "10.182.194.196",
+    "10.182.194.5",
+    "172.26.240.200",
+    "172.26.243.167",
+    "192.168.224.185",
+    "192.168.239.254"
+   ],
+   "dirb": [
+    "10.182.194.196",
+    "172.26.243.167",
+    "192.168.239.254"
+   ],
+   "wpscan": [
+    "10.182.194.196",
+    "172.26.243.167"
+   ],
+   "webshell": [
+    "172.26.243.167"
+   ],
+   "cracking": [
+    "172.26.242.35",
+    "172.26.243.167"
+   ],
+   "reverse_shell": [
+    "172.26.243.167"
+   ],
+   "privilege_escalation": [
+    "172.26.243.167"
+   ]
+  },
+  "step_first": {
+   "__outside_labelled_intervals__": 1643846401.0,
+   "service_stop": 1644144436.81,
+   "dnsteal": 1644145976.0,
+   "service_scans": 1644231553.0,
+   "dirb": 1644231584.0,
+   "wpscan": 1644232796.0,
+   "webshell": 1644232837.0,
+   "cracking": 1644232839.0,
+   "reverse_shell": 1644234488.0,
+   "privilege_escalation": 1644234498.0
+  },
+  "step_last": {
+   "__outside_labelled_intervals__": 1644364214.0,
+   "service_stop": 1644144436.81,
+   "dnsteal": 1644146052.0,
+   "service_scans": 1644231574.44,
+   "dirb": 1644232785.05,
+   "wpscan": 1644232818.0,
+   "webshell": 1644232837.0,
+   "cracking": 1644233389.09,
+   "reverse_shell": 1644234488.0,
+   "privilege_escalation": 1644234531.05
+  }
+ }
+]

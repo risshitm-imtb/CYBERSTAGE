@@ -1,0 +1,9 @@
+outer_test,selected,inner_score_A_original,inner_score_B_recency,inner_margin_B_minus_A
+fox,B_recency,0.5998,0.7877,0.1879
+harrison,B_recency,0.5351,0.6816,0.1465
+russellmitchell,B_recency,0.4841,0.6357,0.1516
+santos,B_recency,0.5142,0.6845,0.1704
+shaw,B_recency,0.5498,0.6764,0.1266
+wardbeck,B_recency,0.5443,0.699,0.1548
+wheeler,B_recency,0.4866,0.6913,0.2047
+wilson,B_recency,0.4749,0.6886,0.2137

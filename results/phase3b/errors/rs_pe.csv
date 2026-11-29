@@ -1,0 +1,4 @@
+current_action,END,privilege_escalation,reverse_shell,service_scans
+cracking,0,0,17,4
+privilege_escalation,22,2,0,0
+reverse_shell,0,3,21,0

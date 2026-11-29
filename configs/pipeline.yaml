@@ -1,0 +1,39 @@
+# Phase 2 data pipeline configuration. All paths relative to the project root.
+paths:
+  raw_dir: data/raw/ait_ads
+  server_configs_dir: data/raw/server_configs      # official, unmodified (see server_configs_manifest.csv)
+  alerts_dir: data/processed/alerts
+  bins_dir: data/processed/bins                     # bins_<size>s/ subfolders
+  sequences_dir: data/sequences                     # bins_<size>s/ subfolders
+
+scenarios: [fox, harrison, russellmitchell, santos, shaw, wardbeck, wheeler, wilson]
+
+# Case A = multi-step intrusion (primary). Case B = exfiltration (kept, excluded from primary sequences).
+case_a_actions: [network_scans, service_scans, wpscan, dirb, webshell, cracking, reverse_shell, privilege_escalation]
+case_b_actions: [service_stop, dnsteal]
+
+dedup:
+  # Wazuh re-reports every Suricata eve alert via its own rules on fast.log. A fast.log alert is dropped only when
+  # it pairs 1:1 with a Suricata eve alert on (agent ip, microsecond timestamp, signature id); unpaired ones are kept.
+  mirror_location: /var/log/suricata/fast.log
+  drop_content_duplicates: false                    # <=0.1 % of records; flagged, not dropped
+
+bins:
+  primary_s: 10
+  sensitivity_s: [1, 30, 60]
+  grid_phase_seed: 20261129     # per-scenario grid phase ~ U[0,1) * bin size, drawn independently of labels
+  min_label_fraction: 0.5       # a bin takes an action label only if that action covers >= 50 % of the bin
+
+segments:
+  max_gap_s: 300                # an unlabelled stretch longer than this splits a case-A episode into segments
+
+features:
+  windows_s: [10, 60, 300, 900] # causal look-back windows, converted to whole bins (min 1 bin)
+  secs_since_last_cap_s: 3600
+
+targets:
+  end_token: END                # next action after the final case-A action of the chain
+  include_cross_gap_targets: false
+
+folds:
+  min_train_scenarios: 2        # alert-type column only if seen in >= 2 training scenarios, else UNK

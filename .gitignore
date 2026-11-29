@@ -1,0 +1,61 @@
+# --- Data (raw AIT-ADS is ~2.9 GB and redistributable only from Zenodo) ---
+data/raw/
+data/processed/*
+data/sequences/*
+!data/**/.gitkeep
+
+# --- Generated model binaries (only small manifest / model card / reliability files are tracked) ---
+models/**
+!models/.gitkeep
+!models/*/
+!models/*/manifest.json
+!models/*/MODEL_CARD.md
+!models/*/reliability.json
+*.pkl
+*.pickle
+*.joblib
+*.npz
+*.npy
+*.h5
+*.pt
+*.onnx
+
+# --- Large generated experiment outputs (keep lightweight reports) ---
+results/**/*.parquet
+results/**/*.feather
+experiments/**/runs/
+experiments/**/checkpoints/
+
+# --- Python caches / builds ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+.conda/
+
+# --- Temporary / OS / editor files ---
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/
+.antigravity/
+
+# --- Secrets and local Claude settings ---
+.env
+.env.*
+.claude/settings.local.json

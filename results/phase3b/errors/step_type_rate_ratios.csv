@@ -1,0 +1,540 @@
+scenario,action,alert_type,n_in,dur_in,rate_out,rate_in,ratio,indicative
+fox,network_scans,W:9701,123,1080.0,0.06390435282847948,0.11388888888888889,1.7821773298380608,False
+fox,network_scans,S:2230010,50,1080.0,0.012116984388343877,0.046296296296296294,3.8207770854959375,False
+fox,network_scans,S:2230003,50,1080.0,0.012116984388343877,0.046296296296296294,3.8207770854959375,False
+fox,service_scans,A:NewMatchPathDetector:AMiner: New event type.,106,47.0,0.00029962169340336296,2.25531914893617,7527.22248952771,True
+fox,service_scans,W:31101,37,47.0,1.887380745847956e-05,0.7872340425531915,41710.399148927725,True
+fox,service_scans,W:30305,24,47.0,0.0,0.5106382978723404,,True
+fox,service_scans,S:2024364,24,47.0,0.0,0.5106382978723404,,True
+fox,service_scans,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,24,47.0,3.538838898464917e-05,0.5106382978723404,14429.543489358779,True
+fox,service_scans,W:5706,7,47.0,0.0,0.14893617021276595,,True
+fox,service_scans,W:9701,6,47.0,0.06390435282847948,0.1276595744680851,1.997666337545517,False
+fox,service_scans,S:2220006,2,47.0,0.0,0.0425531914893617,,True
+fox,service_scans,S:2220000,2,47.0,0.0,0.0425531914893617,,True
+fox,service_scans,W:31151,2,47.0,0.0,0.0425531914893617,,True
+fox,service_scans,S:2230000,2,47.0,0.0,0.0425531914893617,,True
+fox,service_scans,S:2230010,2,47.0,0.012116984388343877,0.0425531914893617,3.5118631934771174,False
+fox,wpscan,A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.,4736,43.0,1.887380745847956e-05,110.13953488372093,5835575.843719748,True
+fox,wpscan,W:31101,4380,43.0,1.887380745847956e-05,101.86046511627907,5396921.916277977,True
+fox,wpscan,W:31151,337,43.0,0.0,7.837209302325581,,True
+fox,wpscan,A:NewMatchPathDetector:AMiner: New event type.,30,43.0,0.00029962169340336296,0.6976744186046512,2328.5177073791297,True
+fox,wpscan,W:9701,12,43.0,0.06390435282847948,0.27906976744186046,4.366991528587874,False
+fox,wpscan,W:31122,9,43.0,3.774761491695912e-05,0.20930232558139536,5544.782790696551,True
+fox,wpscan,W:31516,6,43.0,0.0,0.13953488372093023,,True
+fox,wpscan,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,6,43.0,3.538838898464917e-05,0.13953488372093023,3942.956651161992,True
+fox,wpscan,A:CharsetDetector:AMiner: New characters in Apache Access request.,6,43.0,0.00018873807458479557,0.13953488372093023,739.3043720928736,True
+fox,wpscan,W:30305,4,43.0,0.0,0.09302325581395349,,True
+fox,wpscan,W:30306,1,43.0,0.0,0.023255813953488372,,True
+fox,dirb,W:31101,375637,1170.0,1.887380745847956e-05,321.057264957265,17010731.176714506,True
+fox,dirb,W:31151,28946,1170.0,0.0,24.74017094017094,,True
+fox,dirb,A:CharsetDetector:AMiner: New characters in Apache Access request.,2457,1170.0,0.00018873807458479557,2.1,11126.530799997749,True
+fox,dirb,A:NewMatchPathDetector:AMiner: New event type.,1300,1170.0,0.00029962169340336296,1.1111111111111112,3708.380052492688,True
+fox,dirb,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,721,1170.0,3.538838898464917e-05,0.6162393162393163,17413.601859825532,True
+fox,dirb,W:30305,547,1170.0,0.0,0.4675213675213675,,True
+fox,dirb,W:31516,456,1170.0,0.0,0.38974358974358975,,True
+fox,dirb,W:9701,216,1170.0,0.06390435282847948,0.18461538461538463,2.888932857373517,False
+fox,dirb,W:31104,182,1170.0,0.0,0.15555555555555556,,True
+fox,dirb,W:30306,82,1170.0,0.0,0.07008547008547009,,True
+fox,dirb,W:31122,5,1170.0,3.774761491695912e-05,0.004273504273504274,113.21256410254118,True
+fox,dirb,W:52507,4,1170.0,0.002736702081479536,0.003418803418803419,1.2492420866487302,False
+fox,dirb,S:2230003,2,1170.0,0.012116984388343877,0.0017094017094017094,0.14107484623369618,False
+fox,dirb,S:2230010,2,1170.0,0.012116984388343877,0.0017094017094017094,0.14107484623369618,False
+fox,dirb,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,2,1170.0,9.200981136008785e-05,0.0017094017094017094,18.57847205785291,True
+fox,dirb,A:EventFrequencyDetector:AMiner: Unusual occurrence frequencies of Apache Access logs.,1,1170.0,4.71845186461989e-06,0.0008547008547008547,181.14010256406587,True
+fox,webshell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,2,30.0,1.6514581526169614e-05,0.06666666666666667,4036.836571427754,True
+fox,cracking,W:9701,162,2120.0,0.06390435282847948,0.07641509433962264,1.1957729162005948,False
+fox,cracking,S:2230003,94,2120.0,0.012116984388343877,0.04433962264150943,3.659295186033468,False
+fox,cracking,S:2230010,94,2120.0,0.012116984388343877,0.04433962264150943,3.659295186033468,False
+fox,cracking,W:52507,6,2120.0,0.002736702081479536,0.002830188679245283,1.0341603122964724,False
+fox,cracking,W:9705,3,2120.0,0.00044589370120657956,0.0014150943396226414,3.1736136567828255,False
+fox,cracking,S:2221010,2,2120.0,7.313600390160828e-05,0.0009433962264150943,12.89920389531084,True
+fox,cracking,W:2501,2,2120.0,9.436903729239778e-05,0.0009433962264150943,9.996883018865901,False
+fox,cracking,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,2,2120.0,9.200981136008785e-05,0.0009433962264150943,10.253213352682975,True
+fox,cracking,W:5503,1,2120.0,0.00041758299001886024,0.0004716981132075472,1.1295913015667682,False
+fox,cracking,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,2120.0,1.6514581526169614e-05,0.0004716981132075472,28.56252291104543,True
+fox,cracking,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,1,2120.0,3.774761491695912e-05,0.0004716981132075472,12.496103773582375,True
+fox,cracking,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.,1,2120.0,0.00013447587814166686,0.0004716981132075472,3.507678252233649,False
+fox,reverse_shell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,40.0,1.6514581526169614e-05,0.025,1513.8137142854077,True
+fox,privilege_escalation,W:5501,4,23.0,4.4825292713888954e-05,0.17391304347826086,3879.7971624706097,True
+fox,privilege_escalation,W:5402,3,23.0,2.359225932309945e-06,0.13043478260869565,55287.10956520619,True
+fox,privilege_escalation,A:NewMatchPathDetector:AMiner: New event type.,3,23.0,0.00029962169340336296,0.13043478260869565,435.33157137957636,True
+fox,privilege_escalation,W:5502,2,23.0,3.538838898464917e-05,0.08695652173913043,2457.2048695647195,True
+fox,privilege_escalation,W:5304,1,23.0,0.0,0.043478260869565216,,True
+fox,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,1,23.0,3.302916305233923e-05,0.043478260869565216,1316.3597515525285,True
+fox,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,1,23.0,4.718451864619889e-05,0.043478260869565216,921.45182608677,True
+fox,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_acq parameter combination in Audit logs.,1,23.0,1.6514581526169614e-05,0.043478260869565216,2632.719503105057,True
+fox,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_start parameter combination in Audit logs.,1,23.0,1.887380745847956e-05,0.043478260869565216,2303.6295652169247,True
+harrison,network_scans,S:2027863,80,679.0,0.11086111947619033,0.11782032400589101,1.0627740777161763,False
+harrison,network_scans,W:9701,72,679.0,0.07212401122278907,0.10603829160530191,1.4702217722992774,False
+harrison,network_scans,S:2230003,16,679.0,0.021403206425971037,0.023564064801178203,1.100959563357065,False
+harrison,network_scans,S:2230010,16,679.0,0.021403206425971037,0.023564064801178203,1.100959563357065,False
+harrison,service_scans,S:2230010,109,737.0,0.021403206425971037,0.14789687924016282,6.9100337723558125,False
+harrison,service_scans,S:2230003,106,737.0,0.021403206425971037,0.14382632293080055,6.719849356602901,False
+harrison,service_scans,S:2027863,96,737.0,0.11086111947619033,0.13025780189959293,1.1749637971820088,False
+harrison,service_scans,W:9701,75,737.0,0.07212401122278907,0.10176390773405698,1.4109574052906055,False
+harrison,service_scans,A:NewMatchPathDetector:AMiner: New event type.,48,737.0,0.00025284073121062406,0.06512890094979647,257.5886434039067,True
+harrison,service_scans,W:31101,18,737.0,9.541159668325437e-06,0.024423337856173677,2559.787143826323,True
+harrison,service_scans,W:30305,12,737.0,0.0,0.016282225237449117,,True
+harrison,service_scans,S:2024364,12,737.0,0.0,0.016282225237449117,,True
+harrison,service_scans,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,12,737.0,3.100876892205767e-05,0.016282225237449117,525.0845423233483,True
+harrison,service_scans,W:5706,2,737.0,0.0,0.0027137042062415195,,True
+harrison,service_scans,S:2220006,2,737.0,0.0,0.0027137042062415195,,True
+harrison,service_scans,S:2220000,2,737.0,0.0,0.0027137042062415195,,True
+harrison,service_scans,S:2230000,2,737.0,0.0,0.0027137042062415195,,True
+harrison,service_scans,W:52507,2,737.0,0.0022469431018906404,0.0027137042062415195,1.2077316083162646,False
+harrison,service_scans,S:2230002,1,737.0,0.0,0.0013568521031207597,,True
+harrison,wpscan,A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.,4814,64.0,4.054992859038311e-05,75.21875,1854966.2752757352,True
+harrison,wpscan,W:31101,4454,64.0,9.541159668325437e-06,69.59375,7294055.693359375,True
+harrison,wpscan,W:31151,343,64.0,0.0,5.359375,,True
+harrison,wpscan,A:NewMatchPathDetector:AMiner: New event type.,28,64.0,0.00025284073121062406,0.4375,1730.3382959905662,True
+harrison,wpscan,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,13,64.0,3.100876892205767e-05,0.203125,6550.56640625,True
+harrison,wpscan,W:9701,9,64.0,0.07212401122278907,0.140625,1.9497667644359558,False
+harrison,wpscan,S:2027863,8,64.0,0.11086111947619033,0.125,1.127536873077006,False
+harrison,wpscan,W:31122,7,64.0,0.0,0.109375,,True
+harrison,wpscan,W:31516,6,64.0,0.0,0.09375,,True
+harrison,wpscan,A:CharsetDetector:AMiner: New characters in Apache Access request.,6,64.0,7.871456726368486e-05,0.09375,1191.0120738636363,True
+harrison,wpscan,W:30305,4,64.0,0.0,0.0625,,True
+harrison,wpscan,S:2230003,2,64.0,0.021403206425971037,0.03125,1.4600616084364204,False
+harrison,wpscan,S:2230010,2,64.0,0.021403206425971037,0.03125,1.4600616084364204,False
+harrison,wpscan,W:30306,1,64.0,0.0,0.015625,,True
+harrison,dirb,W:31101,380013,1579.0,9.541159668325437e-06,240.66687777074097,25224069.83395345,True
+harrison,dirb,W:31151,29276,1579.0,0.0,18.54084863837872,,True
+harrison,dirb,A:CharsetDetector:AMiner: New characters in Apache Access request.,2484,1579.0,7.871456726368486e-05,1.5731475617479418,19985.46922678335,True
+harrison,dirb,A:NewMatchPathDetector:AMiner: New event type.,1313,1579.0,0.00025284073121062406,0.83153894870171,3288.7855715344085,True
+harrison,dirb,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,734,1579.0,3.100876892205767e-05,0.4648511716276124,14990.958615482048,True
+harrison,dirb,W:30305,553,1579.0,0.0,0.35022165927802407,,True
+harrison,dirb,W:31516,461,1579.0,0.0,0.29195693476884105,,True
+harrison,dirb,S:2027863,206,1579.0,0.11086111947619033,0.1304623179227359,1.176808592039839,False
+harrison,dirb,W:31104,184,1579.0,0.0,0.11652944901836605,,True
+harrison,dirb,W:9701,114,1579.0,0.07212401122278907,0.07219759341355288,1.0010202176711513,False
+harrison,dirb,S:2230003,92,1579.0,0.021403206425971037,0.058264724509183026,2.722242796223446,False
+harrison,dirb,S:2230010,92,1579.0,0.021403206425971037,0.058264724509183026,2.722242796223446,False
+harrison,dirb,W:30306,83,1579.0,0.0,0.052564914502849905,,True
+harrison,dirb,W:52507,6,1579.0,0.0022469431018906404,0.0037998733375554147,1.6911302001185948,False
+harrison,dirb,W:31122,5,1579.0,0.0,0.0031665611146295125,,True
+harrison,dirb,W:31509,2,1579.0,0.00019559377320067147,0.001266624445851805,6.475791254112668,False
+harrison,dirb,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,2,1579.0,4.2935218507464463e-05,0.001266624445851805,29.500826824291046,True
+harrison,dirb,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,1,1579.0,0.0001693555841127765,0.0006333122229259025,3.739541428431259,False
+harrison,webshell,W:9701,15,38.0,0.07212401122278907,0.39473684210526316,5.473029514206192,False
+harrison,webshell,S:2027863,4,38.0,0.11086111947619033,0.10526315789473684,0.9495047352227417,False
+harrison,webshell,S:2230003,2,38.0,0.021403206425971037,0.05263157894736842,2.4590511299981817,False
+harrison,webshell,S:2230010,2,38.0,0.021403206425971037,0.05263157894736842,2.4590511299981817,False
+harrison,webshell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,38.0,4.7705798341627184e-06,0.02631578947368421,5516.266447368421,True
+harrison,cracking,W:9701,345,2362.0,0.07212401122278907,0.1460626587637595,2.025159947254958,False
+harrison,cracking,S:2027863,300,2362.0,0.11086111947619033,0.12701100762066045,1.145676755031674,False
+harrison,cracking,S:2230003,72,2362.0,0.021403206425971037,0.03048264182895851,1.424209121861775,False
+harrison,cracking,S:2230010,72,2362.0,0.021403206425971037,0.03048264182895851,1.424209121861775,False
+harrison,cracking,S:2027865,7,2362.0,0.0002218319622885664,0.0029635901778154107,13.359617555743721,True
+harrison,cracking,W:31509,2,2362.0,0.00019559377320067147,0.000846740050804403,4.3290746783420415,False
+harrison,cracking,W:52507,2,2362.0,0.0022469431018906404,0.000846740050804403,0.3768408955669293,False
+harrison,cracking,A:EntropyDetector:AMiner: High entropy in Apache Access request.,2,2362.0,4.7705798341627184e-06,0.000846740050804403,177.4920618120237,True
+harrison,cracking,A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.,1,2362.0,7.394398742952213e-05,0.0004233700254022015,5.725550381033023,False
+harrison,cracking,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,2362.0,4.2935218507464463e-05,0.0004233700254022015,9.860670100667985,False
+harrison,cracking,A:EventFrequencyDetector:AMiner: Unusual occurrence frequencies of Apache Access logs.,1,2362.0,2.3852899170813592e-06,0.0004233700254022015,177.4920618120237,True
+harrison,reverse_shell,S:2027863,4,38.0,0.11086111947619033,0.10526315789473684,0.9495047352227417,False
+harrison,reverse_shell,W:9701,3,38.0,0.07212401122278907,0.07894736842105263,1.0946059028412383,False
+harrison,reverse_shell,S:2230003,2,38.0,0.021403206425971037,0.05263157894736842,2.4590511299981817,False
+harrison,reverse_shell,S:2230010,2,38.0,0.021403206425971037,0.05263157894736842,2.4590511299981817,False
+harrison,reverse_shell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,38.0,4.7705798341627184e-06,0.02631578947368421,5516.266447368421,True
+harrison,privilege_escalation,W:9701,24,49.0,0.07212401122278907,0.4897959183673469,6.791024376810948,False
+harrison,privilege_escalation,A:NewMatchPathDetector:AMiner: New event type.,21,49.0,0.00025284073121062406,0.42857142857142855,1695.0252695417792,True
+harrison,privilege_escalation,S:2027863,6,49.0,0.11086111947619033,0.12244897959183673,1.1045259164835977,False
+harrison,privilege_escalation,W:5501,5,49.0,0.0,0.10204081632653061,,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_start parameter combination in Audit logs.,5,49.0,7.155869751244078e-06,0.10204081632653061,14259.736394557824,True
+harrison,privilege_escalation,W:5502,3,49.0,0.0,0.061224489795918366,,True
+harrison,privilege_escalation,W:5402,3,49.0,0.0,0.061224489795918366,,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_cmd parameter combination in Audit logs.,3,49.0,2.3852899170813592e-06,0.061224489795918366,25667.525510204083,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_refr parameter combination in Audit logs.,3,49.0,2.3852899170813592e-06,0.061224489795918366,25667.525510204083,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_end parameter combination in Audit logs.,3,49.0,7.155869751244078e-06,0.061224489795918366,8555.841836734693,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_disp parameter combination in Audit logs.,3,49.0,7.155869751244078e-06,0.061224489795918366,8555.841836734693,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,2,49.0,2.623818908789495e-05,0.04081632653061224,1555.6076066790351,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_acq parameter combination in Audit logs.,2,49.0,7.155869751244078e-06,0.04081632653061224,5703.894557823129,True
+harrison,privilege_escalation,W:5304,1,49.0,0.0,0.02040816326530612,,True
+harrison,privilege_escalation,W:5403,1,49.0,0.0,0.02040816326530612,,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,1,49.0,2.1467609253732232e-05,0.02040816326530612,950.6490929705216,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New login parameter combination in Audit logs.,1,49.0,7.155869751244078e-06,0.02040816326530612,2851.9472789115644,True
+harrison,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New service_start parameter combination in Audit logs.,1,49.0,5.7246958009952625e-05,0.02040816326530612,356.49340986394554,True
+russellmitchell,network_scans,W:52507,8,3346.0,0.002245332425645757,0.002390914524805738,1.0648376594472917,False
+russellmitchell,service_scans,A:NewMatchPathDetector:AMiner: New event type.,174,39.0,0.0007703401141178262,4.461538461538462,5791.647584973167,True
+russellmitchell,service_scans,W:31101,43,39.0,0.0,1.1025641025641026,,True
+russellmitchell,service_scans,S:2024364,27,39.0,0.0,0.6923076923076923,,True
+russellmitchell,service_scans,W:30305,24,39.0,0.0,0.6153846153846154,,True
+russellmitchell,service_scans,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,24,39.0,2.985814395805528e-05,0.6153846153846154,20610.276923076923,True
+russellmitchell,service_scans,W:5706,10,39.0,0.0,0.2564102564102564,,True
+russellmitchell,service_scans,S:2220006,4,39.0,0.0,0.10256410256410256,,True
+russellmitchell,service_scans,S:2220000,4,39.0,0.0,0.10256410256410256,,True
+russellmitchell,service_scans,S:2230000,4,39.0,0.0,0.10256410256410256,,True
+russellmitchell,service_scans,S:2230010,4,39.0,0.012880803303505047,0.10256410256410256,7.962554830426875,False
+russellmitchell,service_scans,W:31151,2,39.0,0.0,0.05128205128205128,,True
+russellmitchell,service_scans,S:2221004,1,39.0,0.0,0.02564102564102564,,True
+russellmitchell,service_scans,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,39.0,4.478721593708292e-05,0.02564102564102564,572.5076923076922,True
+russellmitchell,service_scans,A:EventFrequencyDetector:AMiner: Unusual occurrence frequencies of query records in DNS logs.,1,39.0,8.65886174783603e-05,0.02564102564102564,296.1246684350133,True
+russellmitchell,dirb,W:31101,4123,23.0,0.0,179.2608695652174,,True
+russellmitchell,dirb,W:31151,321,23.0,0.0,13.956521739130435,,True
+russellmitchell,dirb,A:CharsetDetector:AMiner: New characters in Apache Access request.,27,23.0,6.867373110352714e-05,1.173913043478261,17094.062381852556,True
+russellmitchell,dirb,A:NewMatchPathDetector:AMiner: New event type.,23,23.0,0.0007703401141178262,1.0,1298.1279069767443,True
+russellmitchell,dirb,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,13,23.0,2.985814395805528e-05,0.5652173913043478,18930.091304347825,True
+russellmitchell,dirb,W:30305,7,23.0,0.0,0.30434782608695654,,True
+russellmitchell,dirb,W:31516,6,23.0,0.0,0.2608695652173913,,True
+russellmitchell,dirb,W:31104,2,23.0,0.0,0.08695652173913043,,True
+russellmitchell,wpscan,A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.,3169,31.0,2.3886515166444224e-05,102.2258064516129,4279645.052419354,True
+russellmitchell,wpscan,W:31101,2939,31.0,0.0,94.80645161290323,,True
+russellmitchell,wpscan,W:31151,227,31.0,0.0,7.32258064516129,,True
+russellmitchell,wpscan,A:NewMatchPathDetector:AMiner: New event type.,13,31.0,0.0007703401141178262,0.41935483870967744,544.3762190547637,True
+russellmitchell,wpscan,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,3,31.0,2.985814395805528e-05,0.0967741935483871,3241.132258064516,True
+russellmitchell,wpscan,A:CharsetDetector:AMiner: New characters in Apache Access request.,2,31.0,6.867373110352714e-05,0.06451612903225806,939.4586255259468,True
+russellmitchell,wpscan,W:30306,1,31.0,0.0,0.03225806451612903,,True
+russellmitchell,wpscan,W:31122,1,31.0,0.0,0.03225806451612903,,True
+russellmitchell,wpscan,S:2230010,1,31.0,0.012880803303505047,0.03225806451612903,2.504351922472969,False
+russellmitchell,wpscan,S:2230002,1,31.0,0.0,0.03225806451612903,,True
+russellmitchell,webshell,S:2230010,1,63.0,0.012880803303505047,0.015873015873015872,1.2323001523279686,False
+russellmitchell,webshell,S:2230002,1,63.0,0.0,0.015873015873015872,,True
+russellmitchell,webshell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,63.0,8.957443187416584e-06,0.015873015873015872,1772.0476190476188,True
+russellmitchell,cracking,W:52507,8,2254.0,0.002245332425645757,0.00354924578527063,1.5807217429062284,False
+russellmitchell,cracking,A:EntropyDetector:AMiner: High entropy in Apache Access request.,2,2254.0,8.957443187416584e-06,0.0008873114463176575,99.05856255545696,True
+russellmitchell,cracking,S:2221010,1,2254.0,4.478721593708292e-05,0.00044365572315882877,9.905856255545697,False
+russellmitchell,cracking,A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.,1,2254.0,5.0758844728693974e-05,0.00044365572315882877,8.740461401952086,False
+russellmitchell,cracking,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,1,2254.0,2.0900700770638695e-05,0.00044365572315882877,21.226834833312207,True
+russellmitchell,reverse_shell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,43.0,8.957443187416584e-06,0.023255813953488372,2596.255813953488,True
+russellmitchell,reverse_shell,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,43.0,4.478721593708292e-05,0.023255813953488372,519.2511627906977,True
+russellmitchell,reverse_shell,A:EventFrequencyDetector:AMiner: Unusual occurrence frequencies of Apache Access logs.,1,43.0,2.985814395805528e-06,0.023255813953488372,7788.767441860465,True
+russellmitchell,privilege_escalation,A:NewMatchPathDetector:AMiner: New event type.,9,34.0,0.0007703401141178262,0.2647058823529412,343.62209302325584,True
+russellmitchell,privilege_escalation,W:5501,2,34.0,3.582977274966634e-05,0.058823529411764705,1641.7499999999998,True
+russellmitchell,privilege_escalation,W:5402,2,34.0,0.0,0.058823529411764705,,True
+russellmitchell,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_start parameter combination in Audit logs.,2,34.0,1.492907197902764e-05,0.058823529411764705,3940.2,True
+russellmitchell,privilege_escalation,W:5304,1,34.0,0.0,0.029411764705882353,,True
+russellmitchell,privilege_escalation,W:5502,1,34.0,2.687232956224975e-05,0.029411764705882353,1094.5,True
+russellmitchell,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,1,34.0,1.791488637483317e-05,0.029411764705882353,1641.7499999999998,True
+russellmitchell,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,1,34.0,2.985814395805528e-05,0.029411764705882353,985.05,True
+russellmitchell,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_acq parameter combination in Audit logs.,1,34.0,1.492907197902764e-05,0.029411764705882353,1970.1,True
+russellmitchell,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_cmd parameter combination in Audit logs.,1,34.0,2.985814395805528e-06,0.029411764705882353,9850.5,True
+russellmitchell,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_refr parameter combination in Audit logs.,1,34.0,2.985814395805528e-06,0.029411764705882353,9850.5,True
+russellmitchell,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_end parameter combination in Audit logs.,1,34.0,1.1943257583222112e-05,0.029411764705882353,2462.625,True
+russellmitchell,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_disp parameter combination in Audit logs.,1,34.0,1.1943257583222112e-05,0.029411764705882353,2462.625,True
+santos,network_scans,W:9701,24,390.0,0.0843713134583164,0.06153846153846154,0.7293765975193047,False
+santos,network_scans,S:2230003,20,390.0,0.02578061540300287,0.05128205128205128,1.9891709519113363,False
+santos,network_scans,S:2230010,20,390.0,0.02578061540300287,0.05128205128205128,1.9891709519113363,False
+santos,service_scans,A:NewMatchPathDetector:AMiner: New event type.,33,30.0,0.00043085735449157724,1.1,2553.0491438356166,True
+santos,service_scans,S:2024364,15,30.0,0.0,0.5,,True
+santos,service_scans,W:31101,14,30.0,0.0,0.4666666666666667,,True
+santos,service_scans,S:2230010,8,30.0,0.02578061540300287,0.26666666666666666,10.343688949938949,True
+santos,service_scans,S:2230003,6,30.0,0.02578061540300287,0.2,7.757766712454212,False
+santos,service_scans,W:5706,5,30.0,0.0,0.16666666666666666,,True
+santos,service_scans,S:2220006,2,30.0,0.0,0.06666666666666667,,True
+santos,service_scans,S:2220000,2,30.0,0.0,0.06666666666666667,,True
+santos,service_scans,S:2230000,2,30.0,0.0,0.06666666666666667,,True
+santos,service_scans,W:31151,1,30.0,0.0,0.03333333333333333,,True
+santos,dirb,W:31101,4127,21.0,0.0,196.52380952380952,,True
+santos,dirb,W:31151,317,21.0,0.0,15.095238095238095,,True
+santos,dirb,A:CharsetDetector:AMiner: New characters in Apache Access request.,27,21.0,0.00026559699934412297,1.2857142857142858,4840.846428571429,True
+santos,dirb,A:NewMatchPathDetector:AMiner: New event type.,23,21.0,0.00043085735449157724,1.0952380952380953,2541.9969830397918,True
+santos,dirb,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,13,21.0,3.5412933245883064e-05,0.6190476190476191,17480.834325396823,True
+santos,dirb,W:30305,7,21.0,0.0,0.3333333333333333,,True
+santos,dirb,W:31516,6,21.0,0.0,0.2857142857142857,,True
+santos,dirb,W:31104,2,21.0,0.0,0.09523809523809523,,True
+santos,wpscan,A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.,3266,37.0,2.360862216392204e-05,88.27027027027027,3738899.6976351356,True
+santos,wpscan,W:31101,3022,37.0,0.0,81.67567567567568,,True
+santos,wpscan,W:31151,233,37.0,0.0,6.297297297297297,,True
+santos,wpscan,A:NewMatchPathDetector:AMiner: New event type.,19,37.0,0.00043085735449157724,0.5135135135135135,1191.8411236579045,True
+santos,wpscan,W:9701,6,37.0,0.0843713134583164,0.16216216216216217,1.922005898868438,False
+santos,wpscan,W:31516,6,37.0,0.0,0.16216216216216217,,True
+santos,wpscan,A:CharsetDetector:AMiner: New characters in Apache Access request.,6,37.0,0.00026559699934412297,0.16216216216216217,610.5572072072073,True
+santos,wpscan,W:31122,2,37.0,5.90215554098051e-06,0.05405405405405406,9158.358108108108,True
+santos,wpscan,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,2,37.0,3.5412933245883064e-05,0.05405405405405406,1526.393018018018,True
+santos,wpscan,W:30306,1,37.0,0.0,0.02702702702702703,,True
+santos,wpscan,S:2230002,1,37.0,0.0,0.02702702702702703,,True
+santos,wpscan,S:2230010,1,37.0,0.02578061540300287,0.02702702702702703,1.048346853034353,False
+santos,webshell,W:9701,9,78.0,0.0843713134583164,0.11538461538461539,1.3675811203486965,False
+santos,webshell,S:2230002,1,78.0,0.0,0.01282051282051282,,True
+santos,webshell,S:2230010,1,78.0,0.02578061540300287,0.01282051282051282,0.4972927379778341,False
+santos,webshell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,78.0,1.180431108196102e-05,0.01282051282051282,1086.0873397435898,True
+santos,webshell,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,78.0,4.131508878686357e-05,0.01282051282051282,310.3106684981685,True
+santos,cracking,W:9701,381,1999.0,0.0843713134583164,0.1905952976488244,2.2590059326620286,False
+santos,cracking,S:2230003,88,1999.0,0.02578061540300287,0.04402201100550275,1.707562457968911,False
+santos,cracking,S:2230010,88,1999.0,0.02578061540300287,0.04402201100550275,1.707562457968911,False
+santos,cracking,S:2013504,10,1999.0,0.0009000787199995278,0.0050025012506253125,5.557848596429363,False
+santos,cracking,W:52507,8,1999.0,0.0021956018612447497,0.00400200100050025,1.8227352923773714,False
+santos,cracking,S:2221010,4,1999.0,0.00014755388852451276,0.002001000500250125,13.561150575287643,True
+santos,cracking,S:2027865,2,1999.0,6.197263318029535e-05,0.0010005002501250625,16.144226875342433,True
+santos,cracking,A:EntropyDetector:AMiner: High entropy in Apache Access request.,2,1999.0,1.180431108196102e-05,0.0010005002501250625,84.75719109554777,True
+santos,cracking,A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.,1,1999.0,5.311939986882459e-05,0.0005002501250625312,9.417465677283085,False
+santos,cracking,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,1,1999.0,1.7706466622941532e-05,0.0005002501250625312,28.252397031849252,True
+santos,reverse_shell,W:9701,3,42.0,0.0843713134583164,0.07142857142857142,0.8465978364063358,False
+santos,reverse_shell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,42.0,1.180431108196102e-05,0.023809523809523808,2017.0193452380952,True
+santos,privilege_escalation,A:NewMatchPathDetector:AMiner: New event type.,16,42.0,0.00043085735449157724,0.38095238095238093,884.1728636660143,True
+santos,privilege_escalation,W:9701,12,42.0,0.0843713134583164,0.2857142857142857,3.386391345625343,False
+santos,privilege_escalation,W:5501,4,42.0,1.4755388852451276e-05,0.09523809523809523,6454.461904761904,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_start parameter combination in Audit logs.,4,42.0,2.360862216392204e-05,0.09523809523809523,4034.0386904761904,True
+santos,privilege_escalation,W:5402,2,42.0,0.0,0.047619047619047616,,True
+santos,privilege_escalation,W:5502,2,42.0,1.4755388852451276e-05,0.047619047619047616,3227.230952380952,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,2,42.0,5.016832209833434e-05,0.047619047619047616,949.1855742296918,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_acq parameter combination in Audit logs.,2,42.0,2.0657544393431785e-05,0.047619047619047616,2305.1649659863947,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_cmd parameter combination in Audit logs.,2,42.0,5.90215554098051e-06,0.047619047619047616,8068.077380952381,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_refr parameter combination in Audit logs.,2,42.0,5.90215554098051e-06,0.047619047619047616,8068.077380952381,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_end parameter combination in Audit logs.,2,42.0,1.7706466622941532e-05,0.047619047619047616,2689.3591269841268,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_disp parameter combination in Audit logs.,2,42.0,1.7706466622941532e-05,0.047619047619047616,2689.3591269841268,True
+santos,privilege_escalation,W:5304,1,42.0,0.0,0.023809523809523808,,True
+santos,privilege_escalation,W:5403,1,42.0,2.951077770490255e-06,0.023809523809523808,8068.077380952381,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,1,42.0,3.246185547539281e-05,0.023809523809523808,733.46158008658,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New login parameter combination in Audit logs.,1,42.0,2.0657544393431785e-05,0.023809523809523808,1152.5824829931973,True
+santos,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New service_start parameter combination in Audit logs.,1,42.0,7.377694426225638e-05,0.023809523809523808,322.7230952380952,True
+shaw,network_scans,A:CharsetDetector:AMiner: New characters in DNS domain.,9,97.0,0.0002233494184098697,0.09278350515463918,415.41861096039065,True
+shaw,network_scans,W:9701,3,97.0,0.05433856245261172,0.030927835051546393,0.569169180331525,False
+shaw,service_scans,A:NewMatchPathDetector:AMiner: New event type.,2,13.0,0.000289962402847901,0.15384615384615385,530.5727650727652,True
+shaw,service_scans,W:5706,1,13.0,0.0,0.07692307692307693,,True
+shaw,wpscan,A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.,731,24.0,1.5673643397183838e-05,30.458333333333332,1943283.546875,True
+shaw,wpscan,W:31101,669,24.0,0.00012147073632817474,27.875,229479.13911290324,True
+shaw,wpscan,W:31151,51,24.0,0.0,2.125,,True
+shaw,wpscan,A:NewMatchPathDetector:AMiner: New event type.,10,24.0,0.000289962402847901,0.4166666666666667,1436.9679054054056,True
+shaw,wpscan,W:31516,6,24.0,0.0,0.25,,True
+shaw,wpscan,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,4,24.0,1.9592054246479797e-05,0.16666666666666666,8506.85,True
+shaw,wpscan,A:CharsetDetector:AMiner: New characters in Apache Access request.,4,24.0,4.702093019155151e-05,0.16666666666666666,3544.5208333333335,True
+shaw,wpscan,W:31122,2,24.0,0.0,0.08333333333333333,,True
+shaw,wpscan,W:30306,1,24.0,0.0,0.041666666666666664,,True
+shaw,dirb,W:31101,4127,26.0,0.00012147073632817474,158.73076923076923,1306740.8169975185,True
+shaw,dirb,W:31151,317,26.0,0.0,12.192307692307692,,True
+shaw,dirb,A:CharsetDetector:AMiner: New characters in Apache Access request.,27,26.0,4.702093019155151e-05,1.0384615384615385,22085.091346153848,True
+shaw,dirb,A:NewMatchPathDetector:AMiner: New event type.,23,26.0,0.000289962402847901,0.8846153846153846,3050.7933991683994,True
+shaw,dirb,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,13,26.0,1.9592054246479797e-05,0.5,25520.55,True
+shaw,dirb,W:30305,7,26.0,0.0,0.2692307692307692,,True
+shaw,dirb,W:31516,6,26.0,0.0,0.23076923076923078,,True
+shaw,dirb,W:31104,2,26.0,0.0,0.07692307692307693,,True
+shaw,webshell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,21.0,1.3714437972535859e-05,0.047619047619047616,3472.1836734693875,True
+shaw,cracking,W:9701,234,2409.0,0.05433856245261172,0.09713574097135741,1.787602332249198,False
+shaw,cracking,S:2230010,102,2409.0,0.015524743784910592,0.04234122042341221,2.7273377912082593,False
+shaw,cracking,S:2230003,102,2409.0,0.015524743784910592,0.04234122042341221,2.7273377912082593,False
+shaw,cracking,A:NewMatchPathValueDetector:AMiner: New ip address in DNS logs.,93,2409.0,0.000977643506899342,0.038605230386052306,39.48804458231531,True
+shaw,cracking,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,4,2409.0,0.00017241007736902222,0.0016604400166044002,9.630759651307596,False
+shaw,cracking,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,4,2409.0,0.00018220610449226212,0.0016604400166044002,9.112976874355574,False
+shaw,cracking,W:52507,3,2409.0,0.002505823738124766,0.0012453300124533001,0.4969743056968736,False
+shaw,cracking,W:31101,2,2409.0,0.00012147073632817474,0.0008302200083022001,6.834732655766682,False
+shaw,cracking,A:EntropyDetector:AMiner: High entropy in Apache Access request.,2,2409.0,1.3714437972535859e-05,0.0008302200083022001,60.53620352250489,True
+shaw,cracking,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,2409.0,4.1143313917607575e-05,0.00041511000415110004,10.089367253750815,True
+shaw,cracking,A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.,1,2409.0,2.9388081369719695e-05,0.00041511000415110004,14.125114155251142,True
+shaw,cracking,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,1,2409.0,7.249060071197524e-05,0.00041511000415110004,5.72639763050722,False
+shaw,reverse_shell,W:9701,3,40.0,0.05433856245261172,0.075,1.380235262303948,False
+shaw,reverse_shell,A:EventFrequencyDetector:AMiner: Unusual occurrence frequencies of Apache Access logs.,1,40.0,0.0,0.025,,True
+shaw,reverse_shell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,40.0,1.3714437972535859e-05,0.025,1822.8964285714285,True
+shaw,privilege_escalation,A:NewMatchPathDetector:AMiner: New event type.,16,22.0,0.000289962402847901,0.7272727272727273,2508.1621621621625,True
+shaw,privilege_escalation,W:9701,9,22.0,0.05433856245261172,0.4090909090909091,7.528555976203354,False
+shaw,privilege_escalation,W:5501,4,22.0,7.836821698591919e-06,0.18181818181818182,23200.5,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_start parameter combination in Audit logs.,4,22.0,1.3714437972535859e-05,0.18181818181818182,13257.42857142857,True
+shaw,privilege_escalation,W:5402,2,22.0,0.0,0.09090909090909091,,True
+shaw,privilege_escalation,W:5502,2,22.0,7.836821698591919e-06,0.09090909090909091,11600.25,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,2,22.0,0.00018220610449226212,0.09090909090909091,498.93548387096774,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_acq parameter combination in Audit logs.,2,22.0,1.763284882183182e-05,0.09090909090909091,5155.666666666666,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_cmd parameter combination in Audit logs.,2,22.0,1.9592054246479798e-06,0.09090909090909091,46401.0,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_refr parameter combination in Audit logs.,2,22.0,1.9592054246479798e-06,0.09090909090909091,46401.0,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_end parameter combination in Audit logs.,2,22.0,1.1755232547887878e-05,0.09090909090909091,7733.500000000001,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_disp parameter combination in Audit logs.,2,22.0,1.1755232547887878e-05,0.09090909090909091,7733.500000000001,True
+shaw,privilege_escalation,W:5304,1,22.0,0.0,0.045454545454545456,,True
+shaw,privilege_escalation,W:5403,1,22.0,0.0,0.045454545454545456,,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,1,22.0,0.00017241007736902222,0.045454545454545456,263.64204545454544,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New login parameter combination in Audit logs.,1,22.0,1.3714437972535859e-05,0.045454545454545456,3314.3571428571427,True
+shaw,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New service_start parameter combination in Audit logs.,1,22.0,3.9184108492959594e-05,0.045454545454545456,1160.025,True
+wardbeck,network_scans,W:9701,3,60.0,0.07525635760684514,0.05,0.6643956947957859,False
+wardbeck,service_scans,A:NewMatchPathDetector:AMiner: New event type.,107,27.0,0.0003007340942735531,3.962962962962963,13177.631131368102,True
+wardbeck,service_scans,W:31101,15,27.0,0.0003148310049426259,0.5555555555555556,1764.6151326702995,True
+wardbeck,service_scans,S:2024364,9,27.0,0.0,0.3333333333333333,,True
+wardbeck,service_scans,W:5706,4,27.0,0.0,0.14814814814814814,,True
+wardbeck,service_scans,W:9701,3,27.0,0.07525635760684514,0.1111111111111111,1.4764348773239684,False
+wardbeck,service_scans,S:2220006,2,27.0,0.0,0.07407407407407407,,True
+wardbeck,service_scans,S:2220000,2,27.0,0.0,0.07407407407407407,,True
+wardbeck,service_scans,S:2230000,2,27.0,0.0,0.07407407407407407,,True
+wardbeck,service_scans,S:2230010,2,27.0,0.027942426431213804,0.07407407407407407,2.6509535332023897,False
+wardbeck,wpscan,A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.,741,22.0,1.8795880892097068e-05,33.68181818181818,1791978.698693503,True
+wardbeck,wpscan,W:31101,676,22.0,0.0003148310049426259,30.727272727272727,97599.25879241912,True
+wardbeck,wpscan,W:31151,52,22.0,0.0,2.3636363636363638,,True
+wardbeck,wpscan,A:NewMatchPathDetector:AMiner: New event type.,10,22.0,0.0003007340942735531,0.45454545454545453,1511.4530184661799,True
+wardbeck,wpscan,W:31509,9,22.0,0.0002325990260397012,0.4090909090909091,1758.7816942151915,True
+wardbeck,wpscan,W:31516,6,22.0,0.0,0.2727272727272727,,True
+wardbeck,wpscan,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,4,22.0,2.3494851115121336e-05,0.18181818181818182,7738.639454546841,True
+wardbeck,wpscan,A:CharsetDetector:AMiner: New characters in Apache Access request.,4,22.0,4.9339187341754804e-05,0.18181818181818182,3685.0664069270674,True
+wardbeck,wpscan,W:9701,3,22.0,0.07525635760684514,0.13636363636363635,1.8119882585339613,False
+wardbeck,wpscan,W:31122,2,22.0,0.0,0.09090909090909091,,True
+wardbeck,wpscan,W:30306,1,22.0,0.0,0.045454545454545456,,True
+wardbeck,wpscan,W:31510,1,22.0,0.0,0.045454545454545456,,True
+wardbeck,dirb,W:31101,4126,28.0,0.0003148310049426259,147.35714285714286,468051.5595469922,True
+wardbeck,dirb,W:31151,318,28.0,0.0,11.357142857142858,,True
+wardbeck,dirb,A:CharsetDetector:AMiner: New characters in Apache Access request.,27,28.0,4.9339187341754804e-05,0.9642857142857143,19544.01290816677,True
+wardbeck,dirb,A:NewMatchPathDetector:AMiner: New event type.,23,28.0,0.0003007340942735531,0.8214285714285714,2731.411526228168,True
+wardbeck,dirb,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,13,28.0,2.3494851115121336e-05,0.4642857142857143,19761.1686071464,True
+wardbeck,dirb,W:30305,7,28.0,0.0,0.25,,True
+wardbeck,dirb,W:31516,6,28.0,0.0,0.21428571428571427,,True
+wardbeck,dirb,W:31104,2,28.0,0.0,0.07142857142857142,,True
+wardbeck,webshell,W:9701,9,88.0,0.07525635760684514,0.10227272727272728,1.358991193900471,False
+wardbeck,webshell,S:2230010,1,88.0,0.027942426431213804,0.011363636363636364,0.40668037157082115,False
+wardbeck,webshell,S:2230002,1,88.0,0.0,0.011363636363636364,,True
+wardbeck,webshell,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,88.0,2.81938213381456e-05,0.011363636363636364,403.05413825764805,True
+wardbeck,webshell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,88.0,1.1747425557560668e-05,0.011363636363636364,967.3299318183551,True
+wardbeck,cracking,W:9701,375,2432.0,0.07525635760684514,0.15419407894736842,2.0489176443126618,False
+wardbeck,cracking,S:2230010,87,2432.0,0.027942426431213804,0.03577302631578947,1.2802405118199862,False
+wardbeck,cracking,S:2230003,86,2432.0,0.027942426431213804,0.03536184210526316,1.2655251036381474,False
+wardbeck,cracking,S:2013504,10,2432.0,0.0009374445594933413,0.004111842105263158,4.386224298411286,False
+wardbeck,cracking,W:52507,9,2432.0,0.0024951531884258855,0.003700657894736842,1.4831385551407654,False
+wardbeck,cracking,A:EntropyDetector:AMiner: High entropy in Apache Access request.,2,2432.0,1.1747425557560668e-05,0.0008223684210526315,70.00413980264412,True
+wardbeck,cracking,S:2230002,1,2432.0,0.0,0.00041118421052631577,,True
+wardbeck,cracking,A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.,1,2432.0,4.698970223024267e-05,0.00041118421052631577,8.750517475330515,False
+wardbeck,cracking,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,1,2432.0,3.5242276672682004e-05,0.00041118421052631577,11.66735663377402,True
+wardbeck,reverse_shell,W:9701,6,43.0,0.07525635760684514,0.13953488372093023,1.8541275203603327,False
+wardbeck,privilege_escalation,A:NewMatchPathDetector:AMiner: New event type.,14,31.0,0.0003007340942735531,0.45161290322580644,1501.701708669624,True
+wardbeck,privilege_escalation,W:5501,4,31.0,5.63876426762912e-05,0.12903225806451613,2288.307365591808,True
+wardbeck,privilege_escalation,W:9701,3,31.0,0.07525635760684514,0.0967741935483871,1.28592715121765,False
+wardbeck,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_start parameter combination in Audit logs.,3,31.0,4.9339187341754804e-05,0.0967741935483871,1961.4063133644067,True
+wardbeck,privilege_escalation,W:5402,2,31.0,2.3494851115121335e-06,0.06451612903225806,27459.688387101694,True
+wardbeck,privilege_escalation,W:5502,2,31.0,4.22907320072184e-05,0.06451612903225806,1525.538243727872,True
+wardbeck,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_cmd parameter combination in Audit logs.,2,31.0,7.0484553345364e-06,0.06451612903225806,9153.229462367231,True
+wardbeck,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_refr parameter combination in Audit logs.,2,31.0,7.0484553345364e-06,0.06451612903225806,9153.229462367231,True
+wardbeck,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_end parameter combination in Audit logs.,2,31.0,3.5242276672682004e-05,0.06451612903225806,1830.6458924734463,True
+wardbeck,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_disp parameter combination in Audit logs.,2,31.0,3.5242276672682004e-05,0.06451612903225806,1830.6458924734463,True
+wardbeck,privilege_escalation,W:5304,1,31.0,0.0,0.03225806451612903,,True
+wardbeck,privilege_escalation,W:5403,1,31.0,2.3494851115121335e-06,0.03225806451612903,13729.844193550847,True
+wardbeck,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,1,31.0,0.0003312774007232108,0.03225806451612903,97.37478151454502,True
+wardbeck,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,1,31.0,0.0003735681327304292,0.03225806451612903,86.35122134308709,True
+wardbeck,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_acq parameter combination in Audit logs.,1,31.0,5.403815756477907e-05,0.03225806451612903,596.9497475456891,True
+wheeler,network_scans,S:2027863,138,230.0,0.043422418783647276,0.6,13.817747071841097,True
+wheeler,network_scans,S:2230003,88,230.0,0.05720593715503118,0.3826086956521739,6.688268992347485,False
+wheeler,network_scans,S:2230010,88,230.0,0.05720593715503118,0.3826086956521739,6.688268992347485,False
+wheeler,network_scans,W:9701,15,230.0,0.1065931670686176,0.06521739130434782,0.6118346334748193,False
+wheeler,service_scans,A:NewMatchPathDetector:AMiner: New event type.,105,26.0,0.0007148398407196211,4.038461538461538,5649.46343001261,True
+wheeler,service_scans,W:31101,37,26.0,9.374948730749129e-06,1.4230769230769231,151795.70192307694,True
+wheeler,service_scans,W:30305,24,26.0,0.0,0.9230769230769231,,True
+wheeler,service_scans,S:2024364,24,26.0,0.0,0.9230769230769231,,True
+wheeler,service_scans,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,24,26.0,2.3437371826872822e-05,0.9230769230769231,39384.83076923077,True
+wheeler,service_scans,W:5706,6,26.0,0.0,0.23076923076923078,,True
+wheeler,service_scans,S:2221010,4,26.0,1.6406160278810974e-05,0.15384615384615385,9377.34065934066,True
+wheeler,service_scans,S:2220006,2,26.0,0.0,0.07692307692307693,,True
+wheeler,service_scans,S:2220000,2,26.0,0.0,0.07692307692307693,,True
+wheeler,service_scans,S:2230010,2,26.0,0.05720593715503118,0.07692307692307693,1.3446694652446867,False
+wheeler,service_scans,S:2230000,2,26.0,0.0,0.07692307692307693,,True
+wheeler,service_scans,W:31151,2,26.0,0.0,0.07692307692307693,,True
+wheeler,dirb,W:31101,381360,995.0,9.374948730749129e-06,383.27638190954775,40883037.64824121,True
+wheeler,dirb,W:31151,30028,995.0,0.0,30.178894472361808,,True
+wheeler,dirb,A:CharsetDetector:AMiner: New characters in Apache Access request.,2484,995.0,5.624969238449477e-05,2.4964824120603013,44382.15226130653,True
+wheeler,dirb,A:NewMatchPathDetector:AMiner: New event type.,1313,995.0,0.0007148398407196211,1.3195979899497488,1846.0050976192438,True
+wheeler,dirb,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,734,995.0,2.3437371826872822e-05,0.7376884422110552,31474.87899497487,True
+wheeler,dirb,W:30305,553,995.0,0.0,0.5557788944723618,,True
+wheeler,dirb,W:31516,443,995.0,0.0,0.4452261306532663,,True
+wheeler,dirb,W:31104,172,995.0,0.0,0.1728643216080402,,True
+wheeler,dirb,W:30306,82,995.0,0.0,0.08241206030150754,,True
+wheeler,dirb,S:2027863,58,995.0,0.043422418783647276,0.05829145728643216,1.3424276887215807,False
+wheeler,dirb,W:9701,51,995.0,0.1065931670686176,0.05125628140703518,0.4808589782686519,False
+wheeler,dirb,S:2230003,44,995.0,0.05720593715503118,0.044221105527638194,0.7730160141909154,False
+wheeler,dirb,S:2230010,44,995.0,0.05720593715503118,0.044221105527638194,0.7730160141909154,False
+wheeler,dirb,S:2013504,10,995.0,0.0009820258795459713,0.010050251256281407,10.234202036435159,True
+wheeler,dirb,W:31122,4,995.0,0.0,0.004020100502512563,,True
+wheeler,dirb,W:20101,3,995.0,9.374948730749129e-05,0.003015075376884422,32.160979899497484,True
+wheeler,dirb,W:20151,1,995.0,2.343737182687282e-06,0.0010050251256281408,428.8130653266332,True
+wheeler,dirb,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,1,995.0,2.3437371826872822e-05,0.0010050251256281408,42.881306532663324,True
+wheeler,dirb,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,995.0,3.515605774030923e-05,0.0010050251256281408,28.587537688442215,True
+wheeler,wpscan,A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.,6629,42.0,1.8749897461498258e-05,157.83333333333334,8417823.8125,True
+wheeler,wpscan,W:31101,6149,42.0,9.374948730749129e-06,146.4047619047619,15616593.339285713,True
+wheeler,wpscan,W:31151,473,42.0,0.0,11.261904761904763,,True
+wheeler,wpscan,A:NewMatchPathDetector:AMiner: New event type.,16,42.0,0.0007148398407196211,0.38095238095238093,532.9199063231849,True
+wheeler,wpscan,W:31509,9,42.0,2.343737182687282e-06,0.21428571428571427,91429.07142857142,True
+wheeler,wpscan,S:2230010,8,42.0,0.05720593715503118,0.19047619047619047,3.329657723463033,False
+wheeler,wpscan,S:2230003,8,42.0,0.05720593715503118,0.19047619047619047,3.329657723463033,False
+wheeler,wpscan,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,6,42.0,2.3437371826872822e-05,0.14285714285714285,6095.271428571428,True
+wheeler,wpscan,W:30305,3,42.0,0.0,0.07142857142857142,,True
+wheeler,wpscan,A:CharsetDetector:AMiner: New characters in Apache Access request.,2,42.0,5.624969238449477e-05,0.047619047619047616,846.5654761904761,True
+wheeler,wpscan,W:30306,1,42.0,0.0,0.023809523809523808,,True
+wheeler,wpscan,W:31122,1,42.0,0.0,0.023809523809523808,,True
+wheeler,wpscan,W:31516,1,42.0,0.0,0.023809523809523808,,True
+wheeler,wpscan,W:31510,1,42.0,0.0,0.023809523809523808,,True
+wheeler,webshell,S:2230003,2,22.0,0.05720593715503118,0.09090909090909091,1.5891548225619023,False
+wheeler,webshell,S:2230010,2,22.0,0.05720593715503118,0.09090909090909091,1.5891548225619023,False
+wheeler,webshell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,2,22.0,3.281232055762195e-05,0.09090909090909091,2770.5779220779223,True
+wheeler,reverse_shell,S:2027863,4,40.0,0.043422418783647276,0.1,2.3029578453068495,False
+wheeler,reverse_shell,S:2230010,4,40.0,0.05720593715503118,0.1,1.7480703048180926,False
+wheeler,reverse_shell,S:2230003,4,40.0,0.05720593715503118,0.1,1.7480703048180926,False
+wheeler,reverse_shell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,40.0,3.281232055762195e-05,0.025,761.9089285714286,True
+wheeler,privilege_escalation,A:NewMatchPathDetector:AMiner: New event type.,14,28.0,0.0007148398407196211,0.5,699.4573770491803,True
+wheeler,privilege_escalation,S:2230010,4,28.0,0.05720593715503118,0.14285714285714285,2.497243292597275,False
+wheeler,privilege_escalation,S:2230003,4,28.0,0.05720593715503118,0.14285714285714285,2.497243292597275,False
+wheeler,privilege_escalation,W:5501,3,28.0,4.687474365374564e-06,0.10714285714285714,22857.267857142855,True
+wheeler,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_start parameter combination in Audit logs.,3,28.0,1.1718685913436411e-05,0.10714285714285714,9142.907142857142,True
+wheeler,privilege_escalation,W:5402,2,28.0,0.0,0.07142857142857142,,True
+wheeler,privilege_escalation,W:5502,2,28.0,0.0,0.07142857142857142,,True
+wheeler,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_cmd parameter combination in Audit logs.,2,28.0,2.343737182687282e-06,0.07142857142857142,30476.35714285714,True
+wheeler,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_refr parameter combination in Audit logs.,2,28.0,2.343737182687282e-06,0.07142857142857142,30476.35714285714,True
+wheeler,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_end parameter combination in Audit logs.,2,28.0,7.031211548061847e-06,0.07142857142857142,10158.785714285714,True
+wheeler,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_disp parameter combination in Audit logs.,2,28.0,7.031211548061847e-06,0.07142857142857142,10158.785714285714,True
+wheeler,privilege_escalation,W:5304,1,28.0,0.0,0.03571428571428571,,True
+wheeler,privilege_escalation,W:5403,1,28.0,0.0,0.03571428571428571,,True
+wheeler,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,1,28.0,3.0468583374934667e-05,0.03571428571428571,1172.1675824175825,True
+wheeler,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,1,28.0,3.98435321056838e-05,0.03571428571428571,896.3634453781511,True
+wheeler,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_acq parameter combination in Audit logs.,1,28.0,1.1718685913436411e-05,0.03571428571428571,3047.635714285714,True
+wilson,network_scans,S:2230010,46,116.0,0.061191708323958406,0.39655172413793105,6.480481342970924,False
+wilson,network_scans,S:2230003,46,116.0,0.061191708323958406,0.39655172413793105,6.480481342970924,False
+wilson,network_scans,W:9701,6,116.0,0.12655273275094647,0.05172413793103448,0.4087160885954685,False
+wilson,service_scans,A:NewMatchPathDetector:AMiner: New event type.,134,31.0,0.0003052150690157792,4.32258064516129,14162.409015715468,True
+wilson,service_scans,W:31101,40,31.0,8.608630151727106e-05,1.2903225806451613,14988.709677419356,True
+wilson,service_scans,S:2024364,27,31.0,0.0,0.8709677419354839,,True
+wilson,service_scans,W:30305,24,31.0,0.0,0.7741935483870968,,True
+wilson,service_scans,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,24,31.0,2.1521575379317765e-05,0.7741935483870968,35972.903225806454,True
+wilson,service_scans,W:5706,9,31.0,0.0,0.2903225806451613,,True
+wilson,service_scans,S:2230010,6,31.0,0.061191708323958406,0.1935483870967742,3.162983881281741,False
+wilson,service_scans,S:2220006,4,31.0,0.0,0.12903225806451613,,True
+wilson,service_scans,S:2220000,4,31.0,0.0,0.12903225806451613,,True
+wilson,service_scans,S:2230000,4,31.0,0.0,0.12903225806451613,,True
+wilson,service_scans,W:31151,2,31.0,0.0,0.06451612903225806,,True
+wilson,service_scans,S:2230003,2,31.0,0.061191708323958406,0.06451612903225806,1.054327960427247,False
+wilson,service_scans,S:2221004,1,31.0,7.826027410661005e-06,0.03225806451612903,4121.895161290323,True
+wilson,dirb,W:31101,392102,1209.0,8.608630151727106e-05,324.3192721257237,3767373.7448304384,True
+wilson,dirb,W:31151,30320,1209.0,0.0,25.078577336641853,,True
+wilson,dirb,A:CharsetDetector:AMiner: New characters in Apache Access request.,2484,1209.0,3.913013705330503e-05,2.054590570719603,52506.602977667484,True
+wilson,dirb,A:NewMatchPathDetector:AMiner: New event type.,1313,1209.0,0.0003052150690157792,1.086021505376344,3558.2171905155774,True
+wilson,dirb,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,734,1209.0,2.1521575379317765e-05,0.6071133167907361,28209.520264681556,True
+wilson,dirb,W:30305,553,1209.0,0.0,0.4574028122415219,,True
+wilson,dirb,W:31516,461,1209.0,0.0,0.3813068651778329,,True
+wilson,dirb,W:9701,186,1209.0,0.12655273275094647,0.15384615384615385,1.2156683660788294,False
+wilson,dirb,W:31104,184,1209.0,0.0,0.152191894127378,,True
+wilson,dirb,S:2230010,114,1209.0,0.061191708323958406,0.09429280397022333,1.5409408652398227,False
+wilson,dirb,S:2230003,112,1209.0,0.061191708323958406,0.09263854425144748,1.5139068149724573,False
+wilson,dirb,W:30306,83,1209.0,0.0,0.06865177832919768,,True
+wilson,dirb,W:31122,5,1209.0,0.0,0.0041356492969396195,,True
+wilson,dirb,S:2230002,2,1209.0,0.0,0.0016542597187758478,,True
+wilson,dirb,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,2,1209.0,2.1521575379317765e-05,0.0016542597187758478,76.86517783291977,True
+wilson,dirb,A:EventFrequencyDetector:AMiner: Unusual occurrence frequencies of Apache Access logs.,1,1209.0,1.369554796865676e-05,0.0008271298593879239,60.394068297294105,True
+wilson,dirb,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.,1,1209.0,0.00011347739745458458,0.0008271298593879239,7.288939277259633,False
+wilson,wpscan,A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.,3183,34.0,1.565205482132201e-05,93.61764705882354,5981172.959558824,True
+wilson,wpscan,W:31101,2947,34.0,8.608630151727106e-05,86.67647058823529,1006855.5514705882,True
+wilson,wpscan,W:31151,226,34.0,0.0,6.647058823529412,,True
+wilson,wpscan,A:NewMatchPathDetector:AMiner: New event type.,18,34.0,0.0003052150690157792,0.5294117647058824,1734.5531674208146,True
+wilson,wpscan,S:2230010,12,34.0,0.061191708323958406,0.35294117647058826,5.76779413645494,False
+wilson,wpscan,S:2230003,12,34.0,0.061191708323958406,0.35294117647058826,5.76779413645494,False
+wilson,wpscan,W:9701,9,34.0,0.12655273275094647,0.2647058823529412,2.0916646886944563,False
+wilson,wpscan,W:31509,9,34.0,0.0002739109593731352,0.2647058823529412,966.3939075630251,True
+wilson,wpscan,A:NewMatchPathValueDetector:AMiner: New status code in Apache Access log.,8,34.0,2.1521575379317765e-05,0.23529411764705882,10932.94117647059,True
+wilson,wpscan,W:31122,6,34.0,0.0,0.17647058823529413,,True
+wilson,wpscan,A:CharsetDetector:AMiner: New characters in Apache Access request.,2,34.0,3.913013705330503e-05,0.058823529411764705,1503.2794117647059,True
+wilson,wpscan,W:30306,1,34.0,0.0,0.029411764705882353,,True
+wilson,wpscan,W:31510,1,34.0,0.0,0.029411764705882353,,True
+wilson,wpscan,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,34.0,2.1521575379317765e-05,0.029411764705882353,1366.6176470588236,True
+wilson,webshell,S:2230010,10,12.0,0.061191708323958406,0.8333333333333334,13.618402822185276,True
+wilson,webshell,S:2230003,10,12.0,0.061191708323958406,0.8333333333333334,13.618402822185276,True
+wilson,webshell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,12.0,1.1739041115991509e-05,0.08333333333333333,7098.819444444444,True
+wilson,cracking,W:9701,477,1621.0,0.12655273275094647,0.29426280074028377,2.325218858129186,False
+wilson,cracking,S:2230003,196,1621.0,0.061191708323958406,0.12091301665638494,1.9759706007266975,False
+wilson,cracking,S:2230010,196,1621.0,0.061191708323958406,0.12091301665638494,1.9759706007266975,False
+wilson,cracking,W:52507,8,1621.0,0.0022225917846277255,0.004935225169648365,2.2204820533317116,False
+wilson,cracking,S:2013504,7,1621.0,0.0009430363029846512,0.00431832202344232,4.579168383841745,False
+wilson,cracking,A:EntropyDetector:AMiner: High entropy in Apache Access request.,2,1621.0,1.1739041115991509e-05,0.0012338062924120913,105.10281719103435,True
+wilson,cracking,W:31509,1,1621.0,0.0002739109593731352,0.0006169031462060457,2.2522032255221642,False
+wilson,cracking,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,1,1621.0,9.782534263326258e-06,0.0006169031462060457,63.061690314620606,True
+wilson,reverse_shell,W:9701,9,38.0,0.12655273275094647,0.23684210526315788,1.8714894583055661,False
+wilson,reverse_shell,S:2230003,2,38.0,0.061191708323958406,0.05263157894736842,0.860109651927491,False
+wilson,reverse_shell,S:2230010,2,38.0,0.061191708323958406,0.05263157894736842,0.860109651927491,False
+wilson,reverse_shell,A:EntropyDetector:AMiner: High entropy in Apache Access request.,1,38.0,1.1739041115991509e-05,0.02631578947368421,2241.7324561403507,True
+wilson,privilege_escalation,W:9701,12,35.0,0.12655273275094647,0.34285714285714286,2.709203787261391,False
+wilson,privilege_escalation,W:5501,4,35.0,6.84777398432838e-05,0.11428571428571428,1668.94693877551,True
+wilson,privilege_escalation,A:NewMatchPathDetector:AMiner: New event type.,3,35.0,0.0003052150690157792,0.08571428571428572,280.8324175824176,True
+wilson,privilege_escalation,W:5502,2,35.0,6.0651712432622796e-05,0.05714285714285714,942.147465437788,True
+wilson,privilege_escalation,W:5402,2,35.0,3.913013705330503e-06,0.05714285714285714,14603.285714285716,True
+wilson,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New cred_acq parameter combination in Audit logs.,2,35.0,1.1739041115991509e-05,0.05714285714285714,4867.761904761905,True
+wilson,privilege_escalation,W:5304,1,35.0,0.0,0.02857142857142857,,True
+wilson,privilege_escalation,W:5403,1,35.0,5.869520557995754e-06,0.02857142857142857,4867.761904761905,True
+wilson,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_auth parameter combination in Audit logs.,1,35.0,2.9347602789978772e-05,0.02857142857142857,973.5523809523809,True
+wilson,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_acct parameter combination in Audit logs.,1,35.0,4.1086643905970284e-05,0.02857142857142857,695.3945578231292,True
+wilson,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New user_start parameter combination in Audit logs.,1,35.0,1.565205482132201e-05,0.02857142857142857,1825.4107142857144,True
+wilson,privilege_escalation,A:NewMatchPathValueComboDetector:AMiner: New syscall parameter combination in Audit logs.,1,35.0,1.9565068526652513e-06,0.02857142857142857,14603.285714285716,True

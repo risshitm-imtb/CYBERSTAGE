@@ -1,0 +1,745 @@
+scenario,attack_step,source,rule_id_or_component,description,count,same_type_outside_intervals
+fox,cracking,wazuh,20101,IDS event.,183,10436
+fox,cracking,wazuh,9701,Dovecot Authentication Success.,162,27087
+fox,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,94,5136
+fox,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,94,5136
+fox,cracking,wazuh,52507,ClamAV database update,6,1160
+fox,cracking,wazuh,20152,Multiple IDS alerts for same id.,5,174
+fox,cracking,wazuh,9705,Dovecot Invalid User Login Attempt.,3,189
+fox,cracking,suricata,86601,Suricata: Alert - SURICATA HTTP unable to match response to request,2,31
+fox,cracking,wazuh,2501,syslog: User authentication failure.,2,40
+fox,cracking,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,2,39
+fox,cracking,wazuh,20151,Multiple IDS events from same source ip.,1,73
+fox,cracking,wazuh,20100,First time this IDS alert is generated.,1,38
+fox,cracking,wazuh,5503,PAM: User login failed.,1,177
+fox,cracking,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,7
+fox,cracking,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,16
+fox,cracking,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of DNS query IPs.,1,57
+fox,dirb,wazuh,31101,Web server 400 error code.,375637,8
+fox,dirb,wazuh,31151,Multiple web server 400 error codes from same source ip.,28946,0
+fox,dirb,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,2457,80
+fox,dirb,aminer,NewMatchPathDetector,AMiner: New event type.,1300,127
+fox,dirb,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,721,15
+fox,dirb,wazuh,30305,Apache: Attempt to access forbidden file or directory.,547,0
+fox,dirb,wazuh,31516,Suspicious URL access.,456,0
+fox,dirb,wazuh,9701,Dovecot Authentication Success.,216,27087
+fox,dirb,wazuh,31104,Common web attack.,182,0
+fox,dirb,wazuh,30306,Apache: Attempt to access forbidden directory index.,82,0
+fox,dirb,wazuh,31122,Web server 500 error code (Internal Error).,5,16
+fox,dirb,wazuh,20101,IDS event.,4,10436
+fox,dirb,wazuh,52507,ClamAV database update,4,1160
+fox,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,2,5136
+fox,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,5136
+fox,dirb,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,2,39
+fox,dirb,aminer,EventFrequencyDetector,AMiner: Unusual occurrence frequencies of Apache Access logs.,1,2
+fox,dnsteal,wazuh,9701,Dovecot Authentication Success.,336,27087
+fox,dnsteal,wazuh,20101,IDS event.,17,10436
+fox,dnsteal,wazuh,52507,ClamAV database update,10,1160
+fox,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,8,5136
+fox,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,8,5136
+fox,dnsteal,aminer,EntropyDetector,AMiner: High entropy in DNS domain.,6,436
+fox,dnsteal,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD,1,31
+fox,dnsteal,wazuh,31509,CMS (WordPress or Joomla) login attempt.,1,29
+fox,dnsteal,aminer,EventFrequencyDetector,AMiner: Unusual occurrence frequencies of query records in DNS logs.,1,42
+fox,network_scans,wazuh,9701,Dovecot Authentication Success.,123,27087
+fox,network_scans,wazuh,20101,IDS event.,98,10436
+fox,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,50,5136
+fox,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,50,5136
+fox,network_scans,wazuh,20152,Multiple IDS alerts for same id.,1,174
+fox,network_scans,wazuh,20151,Multiple IDS events from same source ip.,1,73
+fox,privilege_escalation,wazuh,5501,PAM: Login session opened.,4,19
+fox,privilege_escalation,wazuh,5402,Successful sudo to ROOT executed.,3,1
+fox,privilege_escalation,aminer,NewMatchPathDetector,AMiner: New event type.,3,127
+fox,privilege_escalation,wazuh,5502,PAM: Login session closed.,2,15
+fox,privilege_escalation,wazuh,5304,User successfully changed UID.,1,0
+fox,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,1,14
+fox,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,1,20
+fox,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_acq parameter combination in Audit logs.,1,7
+fox,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_start parameter combination in Audit logs.,1,8
+fox,reverse_shell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,7
+fox,service_scans,aminer,NewMatchPathDetector,AMiner: New event type.,106,127
+fox,service_scans,wazuh,31101,Web server 400 error code.,37,8
+fox,service_scans,wazuh,30305,Apache: Attempt to access forbidden file or directory.,24,0
+fox,service_scans,suricata,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,24,0
+fox,service_scans,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,24,15
+fox,service_scans,wazuh,20101,IDS event.,21,10436
+fox,service_scans,wazuh,20100,First time this IDS alert is generated.,9,38
+fox,service_scans,wazuh,5706,sshd: insecure connection attempt (scan).,7,0
+fox,service_scans,wazuh,9701,Dovecot Authentication Success.,6,27087
+fox,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0
+fox,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0
+fox,service_scans,wazuh,31151,Multiple web server 400 error codes from same source ip.,2,0
+fox,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0
+fox,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,5136
+fox,service_scans,wazuh,20152,Multiple IDS alerts for same id.,1,174
+fox,service_scans,wazuh,20151,Multiple IDS events from same source ip.,1,73
+fox,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,20
+fox,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_stop parameter combination in Audit logs.,1,20
+fox,webshell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,2,7
+fox,wpscan,aminer,NewMatchPathValueDetector,AMiner: New request method in Apache Access log.,4736,8
+fox,wpscan,wazuh,31101,Web server 400 error code.,4380,8
+fox,wpscan,wazuh,31151,Multiple web server 400 error codes from same source ip.,337,0
+fox,wpscan,aminer,NewMatchPathDetector,AMiner: New event type.,30,127
+fox,wpscan,wazuh,9701,Dovecot Authentication Success.,12,27087
+fox,wpscan,wazuh,31122,Web server 500 error code (Internal Error).,9,16
+fox,wpscan,wazuh,31516,Suspicious URL access.,6,0
+fox,wpscan,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,6,15
+fox,wpscan,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,6,80
+fox,wpscan,wazuh,30305,Apache: Attempt to access forbidden file or directory.,4,0
+fox,wpscan,wazuh,30306,Apache: Attempt to access forbidden directory index.,1,0
+harrison,cracking,wazuh,20101,IDS event.,431,61684
+harrison,cracking,wazuh,9701,Dovecot Authentication Success.,345,30237
+harrison,cracking,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,300,46477
+harrison,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,72,8973
+harrison,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,72,8973
+harrison,cracking,wazuh,20152,Multiple IDS alerts for same id.,16,2588
+harrison,cracking,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD,7,93
+harrison,cracking,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,3,618
+harrison,cracking,wazuh,31509,CMS (WordPress or Joomla) login attempt.,2,82
+harrison,cracking,wazuh,52507,ClamAV database update,2,942
+harrison,cracking,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,2,2
+harrison,cracking,wazuh,20100,First time this IDS alert is generated.,1,58
+harrison,cracking,aminer,ValueRangeDetector,AMiner: CPU value out of expected range in monitoring logs.,1,31
+harrison,cracking,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,18
+harrison,cracking,aminer,EventFrequencyDetector,AMiner: Unusual occurrence frequencies of Apache Access logs.,1,1
+harrison,dirb,wazuh,31101,Web server 400 error code.,380013,4
+harrison,dirb,wazuh,31151,Multiple web server 400 error codes from same source ip.,29276,0
+harrison,dirb,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,2484,33
+harrison,dirb,aminer,NewMatchPathDetector,AMiner: New event type.,1313,106
+harrison,dirb,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,734,13
+harrison,dirb,wazuh,30305,Apache: Attempt to access forbidden file or directory.,553,0
+harrison,dirb,wazuh,31516,Suspicious URL access.,461,0
+harrison,dirb,wazuh,20101,IDS event.,385,61684
+harrison,dirb,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,206,46477
+harrison,dirb,wazuh,31104,Common web attack.,184,0
+harrison,dirb,wazuh,9701,Dovecot Authentication Success.,114,30237
+harrison,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,92,8973
+harrison,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,92,8973
+harrison,dirb,wazuh,30306,Apache: Attempt to access forbidden directory index.,83,0
+harrison,dirb,wazuh,52507,ClamAV database update,6,942
+harrison,dirb,wazuh,31122,Web server 500 error code (Internal Error).,5,0
+harrison,dirb,wazuh,20151,Multiple IDS events from same source ip.,3,208
+harrison,dirb,wazuh,31509,CMS (WordPress or Joomla) login attempt.,2,82
+harrison,dirb,wazuh,20152,Multiple IDS alerts for same id.,2,2588
+harrison,dirb,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,2,18
+harrison,dirb,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,71
+harrison,dnsteal,wazuh,9701,Dovecot Authentication Success.,1344,30237
+harrison,dnsteal,wazuh,20101,IDS event.,913,61684
+harrison,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,466,8973
+harrison,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,466,8973
+harrison,dnsteal,wazuh,52507,ClamAV database update,16,942
+harrison,dnsteal,wazuh,20152,Multiple IDS alerts for same id.,11,2588
+harrison,dnsteal,wazuh,31509,CMS (WordPress or Joomla) login attempt.,4,82
+harrison,dnsteal,wazuh,20151,Multiple IDS events from same source ip.,4,208
+harrison,dnsteal,wazuh,20100,First time this IDS alert is generated.,3,58
+harrison,dnsteal,wazuh,9705,Dovecot Invalid User Login Attempt.,3,104
+harrison,dnsteal,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,2,618
+harrison,dnsteal,wazuh,2501,syslog: User authentication failure.,2,56
+harrison,dnsteal,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,2,33
+harrison,dnsteal,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD,1,93
+harrison,dnsteal,wazuh,5503,PAM: User login failed.,1,51
+harrison,dnsteal,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,71
+harrison,network_scans,wazuh,20101,IDS event.,106,61684
+harrison,network_scans,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,80,46477
+harrison,network_scans,wazuh,9701,Dovecot Authentication Success.,72,30237
+harrison,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,16,8973
+harrison,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,16,8973
+harrison,network_scans,wazuh,20152,Multiple IDS alerts for same id.,4,2588
+harrison,network_scans,wazuh,20151,Multiple IDS events from same source ip.,1,208
+harrison,network_scans,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,1,618
+harrison,privilege_escalation,wazuh,9701,Dovecot Authentication Success.,24,30237
+harrison,privilege_escalation,aminer,NewMatchPathDetector,AMiner: New event type.,21,106
+harrison,privilege_escalation,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,6,46477
+harrison,privilege_escalation,wazuh,5501,PAM: Login session opened.,5,0
+harrison,privilege_escalation,wazuh,20101,IDS event.,5,61684
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_start parameter combination in Audit logs.,5,3
+harrison,privilege_escalation,wazuh,5502,PAM: Login session closed.,3,0
+harrison,privilege_escalation,wazuh,5402,Successful sudo to ROOT executed.,3,0
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_cmd parameter combination in Audit logs.,3,1
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_refr parameter combination in Audit logs.,3,1
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_end parameter combination in Audit logs.,3,3
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_disp parameter combination in Audit logs.,3,3
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,2,11
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_acq parameter combination in Audit logs.,2,3
+harrison,privilege_escalation,wazuh,5304,User successfully changed UID.,1,0
+harrison,privilege_escalation,wazuh,5403,First time user executed sudo.,1,0
+harrison,privilege_escalation,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,1,618
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,1,9
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New login parameter combination in Audit logs.,1,3
+harrison,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,24
+harrison,reverse_shell,wazuh,20101,IDS event.,8,61684
+harrison,reverse_shell,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,4,46477
+harrison,reverse_shell,wazuh,9701,Dovecot Authentication Success.,3,30237
+harrison,reverse_shell,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,2,8973
+harrison,reverse_shell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,8973
+harrison,reverse_shell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,2
+harrison,service_scans,wazuh,20101,IDS event.,310,61684
+harrison,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,109,8973
+harrison,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,106,8973
+harrison,service_scans,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,96,46477
+harrison,service_scans,wazuh,9701,Dovecot Authentication Success.,75,30237
+harrison,service_scans,aminer,NewMatchPathDetector,AMiner: New event type.,48,106
+harrison,service_scans,wazuh,31101,Web server 400 error code.,18,4
+harrison,service_scans,wazuh,30305,Apache: Attempt to access forbidden file or directory.,12,0
+harrison,service_scans,suricata,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,12,0
+harrison,service_scans,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,12,13
+harrison,service_scans,wazuh,20100,First time this IDS alert is generated.,10,58
+harrison,service_scans,wazuh,20152,Multiple IDS alerts for same id.,6,2588
+harrison,service_scans,wazuh,5706,sshd: insecure connection attempt (scan).,2,0
+harrison,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0
+harrison,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0
+harrison,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0
+harrison,service_scans,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,2,618
+harrison,service_scans,wazuh,20151,Multiple IDS events from same source ip.,2,208
+harrison,service_scans,wazuh,52507,ClamAV database update,2,942
+harrison,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record type,1,0
+harrison,service_stop,wazuh,20101,IDS event.,2,61684
+harrison,service_stop,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,2,46477
+harrison,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,24
+harrison,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_stop parameter combination in Audit logs.,1,24
+harrison,webshell,wazuh,9701,Dovecot Authentication Success.,15,30237
+harrison,webshell,wazuh,20101,IDS event.,7,61684
+harrison,webshell,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,4,46477
+harrison,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,2,8973
+harrison,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,8973
+harrison,webshell,wazuh,20152,Multiple IDS alerts for same id.,1,2588
+harrison,webshell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,2
+harrison,wpscan,aminer,NewMatchPathValueDetector,AMiner: New request method in Apache Access log.,4814,17
+harrison,wpscan,wazuh,31101,Web server 400 error code.,4454,4
+harrison,wpscan,wazuh,31151,Multiple web server 400 error codes from same source ip.,343,0
+harrison,wpscan,aminer,NewMatchPathDetector,AMiner: New event type.,28,106
+harrison,wpscan,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,13,13
+harrison,wpscan,wazuh,20101,IDS event.,11,61684
+harrison,wpscan,wazuh,9701,Dovecot Authentication Success.,9,30237
+harrison,wpscan,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,8,46477
+harrison,wpscan,wazuh,31122,Web server 500 error code (Internal Error).,7,0
+harrison,wpscan,wazuh,31516,Suspicious URL access.,6,0
+harrison,wpscan,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,6,33
+harrison,wpscan,wazuh,30305,Apache: Attempt to access forbidden file or directory.,4,0
+harrison,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,2,8973
+harrison,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,8973
+harrison,wpscan,wazuh,30306,Apache: Attempt to access forbidden directory index.,1,0
+harrison,wpscan,wazuh,20152,Multiple IDS alerts for same id.,1,2588
+russellmitchell,cracking,wazuh,52507,ClamAV database update,8,752
+russellmitchell,cracking,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,2,3
+russellmitchell,cracking,suricata,86601,Suricata: Alert - SURICATA HTTP unable to match response to request,1,15
+russellmitchell,cracking,wazuh,20101,IDS event.,1,8754
+russellmitchell,cracking,aminer,ValueRangeDetector,AMiner: CPU value out of expected range in monitoring logs.,1,17
+russellmitchell,cracking,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,7
+russellmitchell,dirb,wazuh,31101,Web server 400 error code.,4123,0
+russellmitchell,dirb,wazuh,31151,Multiple web server 400 error codes from same source ip.,321,0
+russellmitchell,dirb,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,27,23
+russellmitchell,dirb,aminer,NewMatchPathDetector,AMiner: New event type.,23,258
+russellmitchell,dirb,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,13,10
+russellmitchell,dirb,wazuh,30305,Apache: Attempt to access forbidden file or directory.,7,0
+russellmitchell,dirb,wazuh,31516,Suspicious URL access.,6,0
+russellmitchell,dirb,wazuh,31104,Common web attack.,2,0
+russellmitchell,dnsteal,wazuh,9701,Dovecot Authentication Success.,375,14061
+russellmitchell,dnsteal,wazuh,20101,IDS event.,161,8754
+russellmitchell,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,82,4314
+russellmitchell,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,82,4314
+russellmitchell,dnsteal,wazuh,52507,ClamAV database update,8,752
+russellmitchell,dnsteal,wazuh,20152,Multiple IDS alerts for same id.,2,120
+russellmitchell,dnsteal,wazuh,20100,First time this IDS alert is generated.,1,42
+russellmitchell,network_scans,wazuh,52507,ClamAV database update,8,752
+russellmitchell,privilege_escalation,aminer,NewMatchPathDetector,AMiner: New event type.,9,258
+russellmitchell,privilege_escalation,wazuh,5501,PAM: Login session opened.,2,12
+russellmitchell,privilege_escalation,wazuh,5402,Successful sudo to ROOT executed.,2,0
+russellmitchell,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_start parameter combination in Audit logs.,2,5
+russellmitchell,privilege_escalation,wazuh,5304,User successfully changed UID.,1,0
+russellmitchell,privilege_escalation,wazuh,5502,PAM: Login session closed.,1,9
+russellmitchell,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,1,6
+russellmitchell,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,1,10
+russellmitchell,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_acq parameter combination in Audit logs.,1,5
+russellmitchell,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_cmd parameter combination in Audit logs.,1,1
+russellmitchell,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_refr parameter combination in Audit logs.,1,1
+russellmitchell,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_end parameter combination in Audit logs.,1,4
+russellmitchell,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_disp parameter combination in Audit logs.,1,4
+russellmitchell,reverse_shell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,3
+russellmitchell,reverse_shell,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,15
+russellmitchell,reverse_shell,aminer,EventFrequencyDetector,AMiner: Unusual occurrence frequencies of Apache Access logs.,1,1
+russellmitchell,service_scans,aminer,NewMatchPathDetector,AMiner: New event type.,174,258
+russellmitchell,service_scans,wazuh,31101,Web server 400 error code.,43,0
+russellmitchell,service_scans,wazuh,20101,IDS event.,39,8754
+russellmitchell,service_scans,suricata,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,27,0
+russellmitchell,service_scans,wazuh,30305,Apache: Attempt to access forbidden file or directory.,24,0
+russellmitchell,service_scans,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,24,10
+russellmitchell,service_scans,wazuh,5706,sshd: insecure connection attempt (scan).,10,0
+russellmitchell,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP no server welcome message,4,0
+russellmitchell,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP invalid reply,4,0
+russellmitchell,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,4,0
+russellmitchell,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,4,4314
+russellmitchell,service_scans,wazuh,20100,First time this IDS alert is generated.,4,42
+russellmitchell,service_scans,wazuh,31151,Multiple web server 400 error codes from same source ip.,2,0
+russellmitchell,service_scans,wazuh,20152,Multiple IDS alerts for same id.,1,120
+russellmitchell,service_scans,suricata,86601,Suricata: Alert - SURICATA HTTP invalid response chunk len,1,0
+russellmitchell,service_scans,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,15
+russellmitchell,service_scans,aminer,EventFrequencyDetector,AMiner: Unusual occurrence frequencies of query records in DNS logs.,1,29
+russellmitchell,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,24
+russellmitchell,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_stop parameter combination in Audit logs.,1,24
+russellmitchell,webshell,wazuh,20101,IDS event.,2,8754
+russellmitchell,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,1,4314
+russellmitchell,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record type,1,0
+russellmitchell,webshell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,3
+russellmitchell,wpscan,aminer,NewMatchPathValueDetector,AMiner: New request method in Apache Access log.,3169,8
+russellmitchell,wpscan,wazuh,31101,Web server 400 error code.,2939,0
+russellmitchell,wpscan,wazuh,31151,Multiple web server 400 error codes from same source ip.,227,0
+russellmitchell,wpscan,aminer,NewMatchPathDetector,AMiner: New event type.,13,258
+russellmitchell,wpscan,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,3,10
+russellmitchell,wpscan,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,2,23
+russellmitchell,wpscan,wazuh,30306,Apache: Attempt to access forbidden directory index.,1,0
+russellmitchell,wpscan,wazuh,31122,Web server 500 error code (Internal Error).,1,0
+russellmitchell,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,1,4314
+russellmitchell,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid record type,1,0
+russellmitchell,wpscan,wazuh,20101,IDS event.,1,8754
+russellmitchell,wpscan,wazuh,20151,Multiple IDS events from same source ip.,1,50
+santos,cracking,wazuh,9701,Dovecot Authentication Success.,381,28590
+santos,cracking,wazuh,20101,IDS event.,183,41619
+santos,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,88,8736
+santos,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,88,8736
+santos,cracking,suricata,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,10,305
+santos,cracking,wazuh,52507,ClamAV database update,8,744
+santos,cracking,wazuh,20152,Multiple IDS alerts for same id.,5,1459
+santos,cracking,suricata,86601,Suricata: Alert - SURICATA HTTP unable to match response to request,4,50
+santos,cracking,wazuh,20151,Multiple IDS events from same source ip.,2,190
+santos,cracking,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD,2,21
+santos,cracking,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,2,4
+santos,cracking,wazuh,20100,First time this IDS alert is generated.,1,83
+santos,cracking,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,1,338
+santos,cracking,aminer,ValueRangeDetector,AMiner: CPU value out of expected range in monitoring logs.,1,18
+santos,cracking,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,6
+santos,dirb,wazuh,31101,Web server 400 error code.,4127,0
+santos,dirb,wazuh,31151,Multiple web server 400 error codes from same source ip.,317,0
+santos,dirb,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,27,90
+santos,dirb,aminer,NewMatchPathDetector,AMiner: New event type.,23,146
+santos,dirb,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,13,12
+santos,dirb,wazuh,30305,Apache: Attempt to access forbidden file or directory.,7,0
+santos,dirb,wazuh,31516,Suspicious URL access.,6,0
+santos,dirb,wazuh,31104,Common web attack.,2,0
+santos,dnsteal,wazuh,9701,Dovecot Authentication Success.,522,28590
+santos,dnsteal,wazuh,20101,IDS event.,138,41619
+santos,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,72,8736
+santos,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,72,8736
+santos,dnsteal,wazuh,52507,ClamAV database update,8,744
+santos,dnsteal,wazuh,9705,Dovecot Invalid User Login Attempt.,6,90
+santos,dnsteal,wazuh,2501,syslog: User authentication failure.,4,56
+santos,dnsteal,wazuh,20152,Multiple IDS alerts for same id.,3,1459
+santos,dnsteal,wazuh,20151,Multiple IDS events from same source ip.,2,190
+santos,dnsteal,wazuh,5503,PAM: User login failed.,2,35
+santos,dnsteal,wazuh,20100,First time this IDS alert is generated.,1,83
+santos,dnsteal,wazuh,31509,CMS (WordPress or Joomla) login attempt.,1,15
+santos,dnsteal,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of DNS query IPs.,1,36
+santos,network_scans,wazuh,20101,IDS event.,39,41619
+santos,network_scans,wazuh,9701,Dovecot Authentication Success.,24,28590
+santos,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,20,8736
+santos,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,20,8736
+santos,network_scans,wazuh,20152,Multiple IDS alerts for same id.,1,1459
+santos,privilege_escalation,aminer,NewMatchPathDetector,AMiner: New event type.,16,146
+santos,privilege_escalation,wazuh,9701,Dovecot Authentication Success.,12,28590
+santos,privilege_escalation,wazuh,5501,PAM: Login session opened.,4,5
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_start parameter combination in Audit logs.,4,8
+santos,privilege_escalation,wazuh,5402,Successful sudo to ROOT executed.,2,0
+santos,privilege_escalation,wazuh,5502,PAM: Login session closed.,2,5
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,2,17
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_acq parameter combination in Audit logs.,2,7
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_cmd parameter combination in Audit logs.,2,2
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_refr parameter combination in Audit logs.,2,2
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_end parameter combination in Audit logs.,2,6
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_disp parameter combination in Audit logs.,2,6
+santos,privilege_escalation,wazuh,5304,User successfully changed UID.,1,0
+santos,privilege_escalation,wazuh,5403,First time user executed sudo.,1,1
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,1,11
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New login parameter combination in Audit logs.,1,7
+santos,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,25
+santos,reverse_shell,wazuh,9701,Dovecot Authentication Success.,3,28590
+santos,reverse_shell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,4
+santos,service_scans,aminer,NewMatchPathDetector,AMiner: New event type.,33,146
+santos,service_scans,wazuh,20101,IDS event.,27,41619
+santos,service_scans,suricata,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,15,0
+santos,service_scans,wazuh,31101,Web server 400 error code.,14,0
+santos,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,8,8736
+santos,service_scans,wazuh,20100,First time this IDS alert is generated.,7,83
+santos,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,6,8736
+santos,service_scans,wazuh,5706,sshd: insecure connection attempt (scan).,5,0
+santos,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0
+santos,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0
+santos,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0
+santos,service_scans,wazuh,31151,Multiple web server 400 error codes from same source ip.,1,0
+santos,service_scans,wazuh,20152,Multiple IDS alerts for same id.,1,1459
+santos,service_stop,aminer,NewMatchPathDetector,AMiner: New event type.,1,146
+santos,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,25
+santos,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_stop parameter combination in Audit logs.,1,25
+santos,webshell,wazuh,9701,Dovecot Authentication Success.,9,28590
+santos,webshell,wazuh,20100,First time this IDS alert is generated.,1,83
+santos,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record type,1,0
+santos,webshell,wazuh,20152,Multiple IDS alerts for same id.,1,1459
+santos,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,1,8736
+santos,webshell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,4
+santos,webshell,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,14
+santos,wpscan,aminer,NewMatchPathValueDetector,AMiner: New request method in Apache Access log.,3266,8
+santos,wpscan,wazuh,31101,Web server 400 error code.,3022,0
+santos,wpscan,wazuh,31151,Multiple web server 400 error codes from same source ip.,233,0
+santos,wpscan,aminer,NewMatchPathDetector,AMiner: New event type.,19,146
+santos,wpscan,wazuh,9701,Dovecot Authentication Success.,6,28590
+santos,wpscan,wazuh,31516,Suspicious URL access.,6,0
+santos,wpscan,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,6,90
+santos,wpscan,wazuh,31122,Web server 500 error code (Internal Error).,2,2
+santos,wpscan,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,2,12
+santos,wpscan,wazuh,30306,Apache: Attempt to access forbidden directory index.,1,0
+santos,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid record type,1,0
+santos,wpscan,wazuh,20100,First time this IDS alert is generated.,1,83
+santos,wpscan,wazuh,20101,IDS event.,1,41619
+santos,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,1,8736
+shaw,cracking,wazuh,9701,Dovecot Authentication Success.,234,27735
+shaw,cracking,wazuh,20101,IDS event.,201,16068
+shaw,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,102,7924
+shaw,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,102,7924
+shaw,cracking,aminer,NewMatchPathValueDetector,AMiner: New ip address in DNS logs.,93,499
+shaw,cracking,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,4,88
+shaw,cracking,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,4,93
+shaw,cracking,wazuh,52507,ClamAV database update,3,1279
+shaw,cracking,wazuh,20152,Multiple IDS alerts for same id.,2,267
+shaw,cracking,wazuh,31101,Web server 400 error code.,2,62
+shaw,cracking,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,2,7
+shaw,cracking,wazuh,20151,Multiple IDS events from same source ip.,1,108
+shaw,cracking,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,21
+shaw,cracking,aminer,ValueRangeDetector,AMiner: CPU value out of expected range in monitoring logs.,1,15
+shaw,cracking,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,37
+shaw,dirb,wazuh,31101,Web server 400 error code.,4127,62
+shaw,dirb,wazuh,31151,Multiple web server 400 error codes from same source ip.,317,0
+shaw,dirb,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,27,24
+shaw,dirb,aminer,NewMatchPathDetector,AMiner: New event type.,23,148
+shaw,dirb,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,13,10
+shaw,dirb,wazuh,30305,Apache: Attempt to access forbidden file or directory.,7,0
+shaw,dirb,wazuh,31516,Suspicious URL access.,6,0
+shaw,dirb,wazuh,31104,Common web attack.,2,0
+shaw,dnsteal,wazuh,9701,Dovecot Authentication Success.,96,27735
+shaw,dnsteal,wazuh,52507,ClamAV database update,9,1279
+shaw,network_scans,aminer,CharsetDetector,AMiner: New characters in DNS domain.,9,114
+shaw,network_scans,wazuh,9701,Dovecot Authentication Success.,3,27735
+shaw,privilege_escalation,aminer,NewMatchPathDetector,AMiner: New event type.,16,148
+shaw,privilege_escalation,wazuh,9701,Dovecot Authentication Success.,9,27735
+shaw,privilege_escalation,wazuh,5501,PAM: Login session opened.,4,4
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_start parameter combination in Audit logs.,4,7
+shaw,privilege_escalation,wazuh,5402,Successful sudo to ROOT executed.,2,0
+shaw,privilege_escalation,wazuh,5502,PAM: Login session closed.,2,4
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,2,93
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_acq parameter combination in Audit logs.,2,9
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_cmd parameter combination in Audit logs.,2,1
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_refr parameter combination in Audit logs.,2,1
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_end parameter combination in Audit logs.,2,6
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_disp parameter combination in Audit logs.,2,6
+shaw,privilege_escalation,wazuh,5304,User successfully changed UID.,1,0
+shaw,privilege_escalation,wazuh,5403,First time user executed sudo.,1,0
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,1,88
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New login parameter combination in Audit logs.,1,7
+shaw,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,20
+shaw,reverse_shell,wazuh,9701,Dovecot Authentication Success.,3,27735
+shaw,reverse_shell,aminer,EventFrequencyDetector,AMiner: Unusual occurrence frequencies of Apache Access logs.,1,0
+shaw,reverse_shell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,7
+shaw,service_scans,aminer,NewMatchPathDetector,AMiner: New event type.,2,148
+shaw,service_scans,wazuh,5706,sshd: insecure connection attempt (scan).,1,0
+shaw,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,20
+shaw,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_stop parameter combination in Audit logs.,1,20
+shaw,webshell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,7
+shaw,wpscan,aminer,NewMatchPathValueDetector,AMiner: New request method in Apache Access log.,731,8
+shaw,wpscan,wazuh,31101,Web server 400 error code.,669,62
+shaw,wpscan,wazuh,31151,Multiple web server 400 error codes from same source ip.,51,0
+shaw,wpscan,aminer,NewMatchPathDetector,AMiner: New event type.,10,148
+shaw,wpscan,wazuh,31516,Suspicious URL access.,6,0
+shaw,wpscan,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,4,10
+shaw,wpscan,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,4,24
+shaw,wpscan,wazuh,31122,Web server 500 error code (Internal Error).,2,0
+shaw,wpscan,wazuh,30306,Apache: Attempt to access forbidden directory index.,1,0
+wardbeck,cracking,wazuh,9701,Dovecot Authentication Success.,375,32031
+wardbeck,cracking,wazuh,20101,IDS event.,178,23700
+wardbeck,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,87,11893
+wardbeck,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,86,11893
+wardbeck,cracking,suricata,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,10,399
+wardbeck,cracking,wazuh,52507,ClamAV database update,9,1062
+wardbeck,cracking,wazuh,20100,First time this IDS alert is generated.,2,71
+wardbeck,cracking,wazuh,20151,Multiple IDS events from same source ip.,2,147
+wardbeck,cracking,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,2,5
+wardbeck,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid record type,1,0
+wardbeck,cracking,wazuh,20152,Multiple IDS alerts for same id.,1,335
+wardbeck,cracking,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,1,50
+wardbeck,cracking,aminer,ValueRangeDetector,AMiner: CPU value out of expected range in monitoring logs.,1,20
+wardbeck,cracking,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,15
+wardbeck,dirb,wazuh,31101,Web server 400 error code.,4126,134
+wardbeck,dirb,wazuh,31151,Multiple web server 400 error codes from same source ip.,318,0
+wardbeck,dirb,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,27,21
+wardbeck,dirb,aminer,NewMatchPathDetector,AMiner: New event type.,23,128
+wardbeck,dirb,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,13,10
+wardbeck,dirb,wazuh,30305,Apache: Attempt to access forbidden file or directory.,7,0
+wardbeck,dirb,wazuh,31516,Suspicious URL access.,6,0
+wardbeck,dirb,wazuh,31104,Common web attack.,2,0
+wardbeck,dnsteal,wazuh,52507,ClamAV database update,9,1062
+wardbeck,dnsteal,wazuh,20101,IDS event.,4,23700
+wardbeck,dnsteal,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of DNS log events.,3,29
+wardbeck,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,2,11893
+wardbeck,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,11893
+wardbeck,dnsteal,aminer,EventFrequencyDetector,AMiner: Unusual occurrence frequencies of query records in DNS logs.,2,37
+wardbeck,dnsteal,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of DNS query IPs.,1,73
+wardbeck,network_scans,wazuh,9701,Dovecot Authentication Success.,3,32031
+wardbeck,privilege_escalation,aminer,NewMatchPathDetector,AMiner: New event type.,14,128
+wardbeck,privilege_escalation,wazuh,5501,PAM: Login session opened.,4,24
+wardbeck,privilege_escalation,wazuh,9701,Dovecot Authentication Success.,3,32031
+wardbeck,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_start parameter combination in Audit logs.,3,21
+wardbeck,privilege_escalation,wazuh,5402,Successful sudo to ROOT executed.,2,1
+wardbeck,privilege_escalation,wazuh,5502,PAM: Login session closed.,2,18
+wardbeck,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_cmd parameter combination in Audit logs.,2,3
+wardbeck,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_refr parameter combination in Audit logs.,2,3
+wardbeck,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_end parameter combination in Audit logs.,2,15
+wardbeck,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_disp parameter combination in Audit logs.,2,15
+wardbeck,privilege_escalation,wazuh,5304,User successfully changed UID.,1,0
+wardbeck,privilege_escalation,wazuh,5403,First time user executed sudo.,1,1
+wardbeck,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,1,141
+wardbeck,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,1,159
+wardbeck,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_acq parameter combination in Audit logs.,1,23
+wardbeck,reverse_shell,wazuh,9701,Dovecot Authentication Success.,6,32031
+wardbeck,service_scans,aminer,NewMatchPathDetector,AMiner: New event type.,107,128
+wardbeck,service_scans,wazuh,31101,Web server 400 error code.,15,134
+wardbeck,service_scans,wazuh,20101,IDS event.,10,23700
+wardbeck,service_scans,suricata,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,9,0
+wardbeck,service_scans,wazuh,20100,First time this IDS alert is generated.,6,71
+wardbeck,service_scans,wazuh,5706,sshd: insecure connection attempt (scan).,4,0
+wardbeck,service_scans,wazuh,9701,Dovecot Authentication Success.,3,32031
+wardbeck,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0
+wardbeck,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0
+wardbeck,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0
+wardbeck,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,11893
+wardbeck,service_scans,wazuh,20151,Multiple IDS events from same source ip.,1,147
+wardbeck,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,28
+wardbeck,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_stop parameter combination in Audit logs.,1,28
+wardbeck,webshell,wazuh,9701,Dovecot Authentication Success.,9,32031
+wardbeck,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,1,11893
+wardbeck,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record type,1,0
+wardbeck,webshell,wazuh,20100,First time this IDS alert is generated.,1,71
+wardbeck,webshell,wazuh,20101,IDS event.,1,23700
+wardbeck,webshell,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,12
+wardbeck,webshell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,5
+wardbeck,wpscan,aminer,NewMatchPathValueDetector,AMiner: New request method in Apache Access log.,741,8
+wardbeck,wpscan,wazuh,31101,Web server 400 error code.,676,134
+wardbeck,wpscan,wazuh,31151,Multiple web server 400 error codes from same source ip.,52,0
+wardbeck,wpscan,aminer,NewMatchPathDetector,AMiner: New event type.,10,128
+wardbeck,wpscan,wazuh,31509,CMS (WordPress or Joomla) login attempt.,9,99
+wardbeck,wpscan,wazuh,31516,Suspicious URL access.,6,0
+wardbeck,wpscan,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,4,10
+wardbeck,wpscan,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,4,21
+wardbeck,wpscan,wazuh,9701,Dovecot Authentication Success.,3,32031
+wardbeck,wpscan,wazuh,31122,Web server 500 error code (Internal Error).,2,0
+wardbeck,wpscan,wazuh,30306,Apache: Attempt to access forbidden directory index.,1,0
+wardbeck,wpscan,wazuh,31510,CMS (WordPress or Joomla) brute force attempt.,1,0
+wheeler,dirb,wazuh,31101,Web server 400 error code.,381360,4
+wheeler,dirb,wazuh,31151,Multiple web server 400 error codes from same source ip.,30028,0
+wheeler,dirb,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,2484,24
+wheeler,dirb,aminer,NewMatchPathDetector,AMiner: New event type.,1313,305
+wheeler,dirb,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,734,10
+wheeler,dirb,wazuh,30305,Apache: Attempt to access forbidden file or directory.,553,0
+wheeler,dirb,wazuh,31516,Suspicious URL access.,443,0
+wheeler,dirb,wazuh,31104,Common web attack.,172,0
+wheeler,dirb,wazuh,20101,IDS event.,155,65897
+wheeler,dirb,wazuh,30306,Apache: Attempt to access forbidden directory index.,82,0
+wheeler,dirb,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,58,18527
+wheeler,dirb,wazuh,9701,Dovecot Authentication Success.,51,45480
+wheeler,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,44,24408
+wheeler,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,44,24408
+wheeler,dirb,suricata,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,10,419
+wheeler,dirb,wazuh,31122,Web server 500 error code (Internal Error).,4,0
+wheeler,dirb,wazuh,20152,Multiple IDS alerts for same id.,2,1009
+wheeler,dirb,wazuh,20100,First time this IDS alert is generated.,2,101
+wheeler,dirb,wazuh,20151,Multiple IDS events from same source ip.,1,705
+wheeler,dirb,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,10
+wheeler,dirb,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,15
+wheeler,dnsteal,wazuh,9701,Dovecot Authentication Success.,165,45480
+wheeler,dnsteal,wazuh,20101,IDS event.,139,65897
+wheeler,dnsteal,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,111,18527
+wheeler,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,16,24408
+wheeler,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,16,24408
+wheeler,dnsteal,wazuh,52507,ClamAV database update,10,1190
+wheeler,dnsteal,wazuh,20152,Multiple IDS alerts for same id.,3,1009
+wheeler,dnsteal,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of DNS log events.,3,58
+wheeler,dnsteal,wazuh,20151,Multiple IDS events from same source ip.,1,705
+wheeler,dnsteal,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,15
+wheeler,dnsteal,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of DNS query IPs.,1,36
+wheeler,network_scans,wazuh,20101,IDS event.,312,65897
+wheeler,network_scans,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,138,18527
+wheeler,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,88,24408
+wheeler,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,88,24408
+wheeler,network_scans,wazuh,9701,Dovecot Authentication Success.,15,45480
+wheeler,network_scans,wazuh,20152,Multiple IDS alerts for same id.,1,1009
+wheeler,network_scans,wazuh,20151,Multiple IDS events from same source ip.,1,705
+wheeler,privilege_escalation,aminer,NewMatchPathDetector,AMiner: New event type.,14,305
+wheeler,privilege_escalation,wazuh,20101,IDS event.,8,65897
+wheeler,privilege_escalation,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,4,24408
+wheeler,privilege_escalation,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,4,24408
+wheeler,privilege_escalation,wazuh,5501,PAM: Login session opened.,3,2
+wheeler,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_start parameter combination in Audit logs.,3,5
+wheeler,privilege_escalation,wazuh,5402,Successful sudo to ROOT executed.,2,0
+wheeler,privilege_escalation,wazuh,5502,PAM: Login session closed.,2,0
+wheeler,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_cmd parameter combination in Audit logs.,2,1
+wheeler,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_refr parameter combination in Audit logs.,2,1
+wheeler,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_end parameter combination in Audit logs.,2,3
+wheeler,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_disp parameter combination in Audit logs.,2,3
+wheeler,privilege_escalation,wazuh,5304,User successfully changed UID.,1,0
+wheeler,privilege_escalation,wazuh,5403,First time user executed sudo.,1,0
+wheeler,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,1,13
+wheeler,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,1,17
+wheeler,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_acq parameter combination in Audit logs.,1,5
+wheeler,reverse_shell,wazuh,20101,IDS event.,11,65897
+wheeler,reverse_shell,suricata,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,4,18527
+wheeler,reverse_shell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,4,24408
+wheeler,reverse_shell,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,4,24408
+wheeler,reverse_shell,wazuh,20151,Multiple IDS events from same source ip.,1,705
+wheeler,reverse_shell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,14
+wheeler,service_scans,aminer,NewMatchPathDetector,AMiner: New event type.,105,305
+wheeler,service_scans,wazuh,31101,Web server 400 error code.,37,4
+wheeler,service_scans,wazuh,20101,IDS event.,25,65897
+wheeler,service_scans,wazuh,30305,Apache: Attempt to access forbidden file or directory.,24,0
+wheeler,service_scans,suricata,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,24,0
+wheeler,service_scans,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,24,10
+wheeler,service_scans,wazuh,20100,First time this IDS alert is generated.,10,101
+wheeler,service_scans,wazuh,5706,sshd: insecure connection attempt (scan).,6,0
+wheeler,service_scans,suricata,86601,Suricata: Alert - SURICATA HTTP unable to match response to request,4,7
+wheeler,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0
+wheeler,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0
+wheeler,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,24408
+wheeler,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0
+wheeler,service_scans,wazuh,31151,Multiple web server 400 error codes from same source ip.,2,0
+wheeler,service_scans,wazuh,20152,Multiple IDS alerts for same id.,1,1009
+wheeler,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,18
+wheeler,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_stop parameter combination in Audit logs.,1,17
+wheeler,webshell,wazuh,20101,IDS event.,4,65897
+wheeler,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,2,24408
+wheeler,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,24408
+wheeler,webshell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,2,14
+wheeler,wpscan,aminer,NewMatchPathValueDetector,AMiner: New request method in Apache Access log.,6629,8
+wheeler,wpscan,wazuh,31101,Web server 400 error code.,6149,4
+wheeler,wpscan,wazuh,31151,Multiple web server 400 error codes from same source ip.,473,0
+wheeler,wpscan,aminer,NewMatchPathDetector,AMiner: New event type.,16,305
+wheeler,wpscan,wazuh,20101,IDS event.,15,65897
+wheeler,wpscan,wazuh,31509,CMS (WordPress or Joomla) login attempt.,9,1
+wheeler,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,8,24408
+wheeler,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,8,24408
+wheeler,wpscan,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,6,10
+wheeler,wpscan,wazuh,30305,Apache: Attempt to access forbidden file or directory.,3,0
+wheeler,wpscan,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,2,24
+wheeler,wpscan,wazuh,30306,Apache: Attempt to access forbidden directory index.,1,0
+wheeler,wpscan,wazuh,31122,Web server 500 error code (Internal Error).,1,0
+wheeler,wpscan,wazuh,31516,Suspicious URL access.,1,0
+wheeler,wpscan,wazuh,20151,Multiple IDS events from same source ip.,1,705
+wheeler,wpscan,wazuh,31510,CMS (WordPress or Joomla) brute force attempt.,1,0
+wilson,cracking,wazuh,9701,Dovecot Authentication Success.,477,64683
+wilson,cracking,wazuh,20101,IDS event.,385,61108
+wilson,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,196,31276
+wilson,cracking,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,196,31276
+wilson,cracking,wazuh,52507,ClamAV database update,8,1136
+wilson,cracking,suricata,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,7,482
+wilson,cracking,wazuh,20152,Multiple IDS alerts for same id.,6,986
+wilson,cracking,wazuh,20151,Multiple IDS events from same source ip.,5,825
+wilson,cracking,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,2,6
+wilson,cracking,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,1,188
+wilson,cracking,wazuh,31509,CMS (WordPress or Joomla) login attempt.,1,140
+wilson,cracking,wazuh,20100,First time this IDS alert is generated.,1,124
+wilson,cracking,wazuh,20161,Multiple IDS events from same source ip (ignoring now this srcip and id).,1,112
+wilson,cracking,aminer,MatchValueAverageChangeDetector,AMiner: CPU value deviates from average in monitoring logs.,1,5
+wilson,dirb,wazuh,31101,Web server 400 error code.,392102,44
+wilson,dirb,wazuh,31151,Multiple web server 400 error codes from same source ip.,30320,0
+wilson,dirb,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,2484,20
+wilson,dirb,aminer,NewMatchPathDetector,AMiner: New event type.,1313,156
+wilson,dirb,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,734,11
+wilson,dirb,wazuh,30305,Apache: Attempt to access forbidden file or directory.,553,0
+wilson,dirb,wazuh,31516,Suspicious URL access.,461,0
+wilson,dirb,wazuh,20101,IDS event.,218,61108
+wilson,dirb,wazuh,9701,Dovecot Authentication Success.,186,64683
+wilson,dirb,wazuh,31104,Common web attack.,184,0
+wilson,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,114,31276
+wilson,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,112,31276
+wilson,dirb,wazuh,30306,Apache: Attempt to access forbidden directory index.,83,0
+wilson,dirb,wazuh,31122,Web server 500 error code (Internal Error).,5,0
+wilson,dirb,wazuh,20152,Multiple IDS alerts for same id.,4,986
+wilson,dirb,wazuh,20100,First time this IDS alert is generated.,4,124
+wilson,dirb,suricata,86601,Suricata: Alert - SURICATA TLS invalid record type,2,0
+wilson,dirb,wazuh,20151,Multiple IDS events from same source ip.,2,825
+wilson,dirb,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,2,11
+wilson,dirb,aminer,EventFrequencyDetector,AMiner: Unusual occurrence frequencies of Apache Access logs.,1,7
+wilson,dirb,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of DNS query IPs.,1,58
+wilson,dnsteal,wazuh,9701,Dovecot Authentication Success.,1086,64683
+wilson,dnsteal,wazuh,20101,IDS event.,840,61108
+wilson,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,440,31276
+wilson,dnsteal,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,440,31276
+wilson,dnsteal,wazuh,20151,Multiple IDS events from same source ip.,20,825
+wilson,dnsteal,wazuh,20152,Multiple IDS alerts for same id.,12,986
+wilson,dnsteal,wazuh,52507,ClamAV database update,8,1136
+wilson,dnsteal,aminer,NewMatchPathDetector,AMiner: New event type.,5,156
+wilson,dnsteal,wazuh,20161,Multiple IDS events from same source ip (ignoring now this srcip and id).,3,112
+wilson,dnsteal,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,3,188
+wilson,dnsteal,wazuh,9705,Dovecot Invalid User Login Attempt.,3,157
+wilson,dnsteal,wazuh,20100,First time this IDS alert is generated.,2,124
+wilson,dnsteal,wazuh,2501,syslog: User authentication failure.,2,56
+wilson,dnsteal,wazuh,31509,CMS (WordPress or Joomla) login attempt.,1,140
+wilson,dnsteal,wazuh,5503,PAM: User login failed.,1,96
+wilson,network_scans,wazuh,20101,IDS event.,88,61108
+wilson,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,46,31276
+wilson,network_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,46,31276
+wilson,network_scans,wazuh,9701,Dovecot Authentication Success.,6,64683
+wilson,network_scans,wazuh,20162,Multiple IDS alerts for same id (ignoring now this id).,2,188
+wilson,network_scans,wazuh,20152,Multiple IDS alerts for same id.,1,986
+wilson,network_scans,wazuh,20151,Multiple IDS events from same source ip.,1,825
+wilson,privilege_escalation,wazuh,9701,Dovecot Authentication Success.,12,64683
+wilson,privilege_escalation,wazuh,5501,PAM: Login session opened.,4,35
+wilson,privilege_escalation,aminer,NewMatchPathDetector,AMiner: New event type.,3,156
+wilson,privilege_escalation,wazuh,5502,PAM: Login session closed.,2,31
+wilson,privilege_escalation,wazuh,5402,Successful sudo to ROOT executed.,2,2
+wilson,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New cred_acq parameter combination in Audit logs.,2,6
+wilson,privilege_escalation,wazuh,5304,User successfully changed UID.,1,0
+wilson,privilege_escalation,wazuh,5403,First time user executed sudo.,1,3
+wilson,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_auth parameter combination in Audit logs.,1,15
+wilson,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_acct parameter combination in Audit logs.,1,21
+wilson,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New user_start parameter combination in Audit logs.,1,8
+wilson,privilege_escalation,aminer,NewMatchPathValueComboDetector,AMiner: New syscall parameter combination in Audit logs.,1,1
+wilson,reverse_shell,wazuh,9701,Dovecot Authentication Success.,9,64683
+wilson,reverse_shell,wazuh,20101,IDS event.,3,61108
+wilson,reverse_shell,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,2,31276
+wilson,reverse_shell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,2,31276
+wilson,reverse_shell,wazuh,20152,Multiple IDS alerts for same id.,1,986
+wilson,reverse_shell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,6
+wilson,service_scans,aminer,NewMatchPathDetector,AMiner: New event type.,134,156
+wilson,service_scans,wazuh,31101,Web server 400 error code.,40,44
+wilson,service_scans,wazuh,20101,IDS event.,33,61108
+wilson,service_scans,suricata,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,27,0
+wilson,service_scans,wazuh,30305,Apache: Attempt to access forbidden file or directory.,24,0
+wilson,service_scans,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,24,11
+wilson,service_scans,wazuh,20100,First time this IDS alert is generated.,13,124
+wilson,service_scans,wazuh,5706,sshd: insecure connection attempt (scan).,9,0
+wilson,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,6,31276
+wilson,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP no server welcome message,4,0
+wilson,service_scans,suricata,86601,Suricata: Alert - SURICATA SMTP invalid reply,4,0
+wilson,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,4,0
+wilson,service_scans,wazuh,31151,Multiple web server 400 error codes from same source ip.,2,0
+wilson,service_scans,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,2,31276
+wilson,service_scans,wazuh,20152,Multiple IDS alerts for same id.,1,986
+wilson,service_scans,wazuh,20151,Multiple IDS events from same source ip.,1,825
+wilson,service_scans,suricata,86601,Suricata: Alert - SURICATA HTTP invalid response chunk len,1,4
+wilson,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_start parameter combination in Audit logs.,1,26
+wilson,service_stop,aminer,NewMatchPathValueComboDetector,AMiner: New service_stop parameter combination in Audit logs.,1,28
+wilson,webshell,wazuh,20101,IDS event.,19,61108
+wilson,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,10,31276
+wilson,webshell,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,10,31276
+wilson,webshell,wazuh,20152,Multiple IDS alerts for same id.,1,986
+wilson,webshell,aminer,EntropyDetector,AMiner: High entropy in Apache Access request.,1,6
+wilson,wpscan,aminer,NewMatchPathValueDetector,AMiner: New request method in Apache Access log.,3183,8
+wilson,wpscan,wazuh,31101,Web server 400 error code.,2947,44
+wilson,wpscan,wazuh,31151,Multiple web server 400 error codes from same source ip.,226,0
+wilson,wpscan,wazuh,20101,IDS event.,24,61108
+wilson,wpscan,aminer,NewMatchPathDetector,AMiner: New event type.,18,156
+wilson,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,12,31276
+wilson,wpscan,suricata,86601,Suricata: Alert - SURICATA TLS invalid handshake message,12,31276
+wilson,wpscan,wazuh,9701,Dovecot Authentication Success.,9,64683
+wilson,wpscan,wazuh,31509,CMS (WordPress or Joomla) login attempt.,9,140
+wilson,wpscan,aminer,NewMatchPathValueDetector,AMiner: New status code in Apache Access log.,8,11
+wilson,wpscan,wazuh,31122,Web server 500 error code (Internal Error).,6,0
+wilson,wpscan,aminer,CharsetDetector,AMiner: New characters in Apache Access request.,2,20
+wilson,wpscan,wazuh,30306,Apache: Attempt to access forbidden directory index.,1,0
+wilson,wpscan,wazuh,31510,CMS (WordPress or Joomla) brute force attempt.,1,0
+wilson,wpscan,aminer,EventCountClusterDetector,AMiner: Unusual occurrence frequencies of Apache Access request methods.,1,11

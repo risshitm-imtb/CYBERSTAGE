@@ -1,0 +1,821 @@
+{
+ "fox": {
+  "recogniser": {
+   "A:EntropyDetector:AMiner: High entropy in Apache Access request.": "cracking",
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.": "cracking",
+   "A:NewMatchPathDetector:AMiner: New event type.": "service_scans",
+   "A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.": "wpscan",
+   "A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.": "cracking",
+   "S:2013504": "cracking",
+   "S:2027863": "cracking",
+   "S:2221010": "cracking",
+   "S:2230003": "cracking",
+   "S:2230010": "cracking",
+   "W:31101": "dirb",
+   "W:52507": "cracking",
+   "W:9701": "cracking"
+  },
+  "fallback": "cracking",
+  "next_action_table": {
+   "cracking": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 7.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "dirb": {
+    "service_scans": 1.0,
+    "wpscan": 5.0,
+    "dirb": 1.0,
+    "webshell": 4.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "network_scans": {
+    "service_scans": 8.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "privilege_escalation": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 8.0
+   },
+   "reverse_shell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 8.0,
+    "END": 1.0
+   },
+   "service_scans": {
+    "service_scans": 1.0,
+    "wpscan": 4.0,
+    "dirb": 5.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "webshell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 7.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "wpscan": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 4.0,
+    "webshell": 5.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   }
+  }
+ },
+ "harrison": {
+  "recogniser": {
+   "A:EntropyDetector:AMiner: High entropy in Apache Access request.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.": "cracking",
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.": "cracking",
+   "A:NewMatchPathDetector:AMiner: New event type.": "service_scans",
+   "A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.": "wpscan",
+   "A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.": "cracking",
+   "S:2013504": "cracking",
+   "S:2221010": "cracking",
+   "S:2230003": "cracking",
+   "S:2230010": "cracking",
+   "W:31101": "dirb",
+   "W:52507": "cracking",
+   "W:5501": "privilege_escalation",
+   "W:9701": "cracking"
+  },
+  "fallback": "cracking",
+  "next_action_table": {
+   "cracking": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 7.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "dirb": {
+    "service_scans": 1.0,
+    "wpscan": 5.0,
+    "dirb": 1.0,
+    "webshell": 4.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "network_scans": {
+    "service_scans": 8.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "privilege_escalation": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 8.0
+   },
+   "reverse_shell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 8.0,
+    "END": 1.0
+   },
+   "service_scans": {
+    "service_scans": 1.0,
+    "wpscan": 4.0,
+    "dirb": 5.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "webshell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 7.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "wpscan": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 4.0,
+    "webshell": 5.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   }
+  }
+ },
+ "russellmitchell": {
+  "recogniser": {
+   "A:EntropyDetector:AMiner: High entropy in Apache Access request.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.": "cracking",
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.": "cracking",
+   "A:NewMatchPathDetector:AMiner: New event type.": "service_scans",
+   "A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.": "wpscan",
+   "A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.": "cracking",
+   "S:2013504": "cracking",
+   "S:2027863": "cracking",
+   "S:2221010": "cracking",
+   "S:2230003": "cracking",
+   "S:2230010": "cracking",
+   "W:31101": "dirb",
+   "W:52507": "cracking",
+   "W:5501": "privilege_escalation",
+   "W:9701": "cracking"
+  },
+  "fallback": "cracking",
+  "next_action_table": {
+   "cracking": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 7.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "dirb": {
+    "service_scans": 1.0,
+    "wpscan": 4.0,
+    "dirb": 1.0,
+    "webshell": 5.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "network_scans": {
+    "service_scans": 8.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "privilege_escalation": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 8.0
+   },
+   "reverse_shell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 8.0,
+    "END": 1.0
+   },
+   "service_scans": {
+    "service_scans": 1.0,
+    "wpscan": 5.0,
+    "dirb": 4.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "webshell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 7.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "wpscan": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 5.0,
+    "webshell": 4.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   }
+  }
+ },
+ "santos": {
+  "recogniser": {
+   "A:EntropyDetector:AMiner: High entropy in Apache Access request.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.": "cracking",
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.": "cracking",
+   "A:NewMatchPathDetector:AMiner: New event type.": "service_scans",
+   "A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.": "wpscan",
+   "A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.": "cracking",
+   "S:2013504": "cracking",
+   "S:2027863": "cracking",
+   "S:2221010": "cracking",
+   "S:2230003": "cracking",
+   "S:2230010": "cracking",
+   "W:31101": "dirb",
+   "W:52507": "cracking",
+   "W:5501": "privilege_escalation",
+   "W:9701": "cracking"
+  },
+  "fallback": "cracking",
+  "next_action_table": {
+   "cracking": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 7.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "dirb": {
+    "service_scans": 1.0,
+    "wpscan": 4.0,
+    "dirb": 1.0,
+    "webshell": 5.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "network_scans": {
+    "service_scans": 8.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "privilege_escalation": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 8.0
+   },
+   "reverse_shell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 8.0,
+    "END": 1.0
+   },
+   "service_scans": {
+    "service_scans": 1.0,
+    "wpscan": 5.0,
+    "dirb": 4.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "webshell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 7.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "wpscan": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 5.0,
+    "webshell": 4.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   }
+  }
+ },
+ "shaw": {
+  "recogniser": {
+   "A:EntropyDetector:AMiner: High entropy in Apache Access request.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.": "cracking",
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.": "cracking",
+   "A:NewMatchPathDetector:AMiner: New event type.": "service_scans",
+   "A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.": "wpscan",
+   "A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.": "cracking",
+   "S:2013504": "cracking",
+   "S:2027863": "cracking",
+   "S:2221010": "cracking",
+   "S:2230003": "cracking",
+   "S:2230010": "cracking",
+   "W:31101": "dirb",
+   "W:52507": "cracking",
+   "W:5501": "privilege_escalation",
+   "W:9701": "cracking"
+  },
+  "fallback": "cracking",
+  "next_action_table": {
+   "cracking": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 7.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "dirb": {
+    "service_scans": 1.0,
+    "wpscan": 5.0,
+    "dirb": 1.0,
+    "webshell": 4.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "network_scans": {
+    "service_scans": 8.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "privilege_escalation": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 8.0
+   },
+   "reverse_shell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 8.0,
+    "END": 1.0
+   },
+   "service_scans": {
+    "service_scans": 1.0,
+    "wpscan": 4.0,
+    "dirb": 5.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "webshell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 7.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "wpscan": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 4.0,
+    "webshell": 5.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   }
+  }
+ },
+ "wardbeck": {
+  "recogniser": {
+   "A:EntropyDetector:AMiner: High entropy in Apache Access request.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.": "cracking",
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.": "cracking",
+   "A:NewMatchPathDetector:AMiner: New event type.": "service_scans",
+   "A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.": "wpscan",
+   "A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.": "cracking",
+   "S:2013504": "cracking",
+   "S:2027863": "cracking",
+   "S:2221010": "cracking",
+   "S:2230003": "cracking",
+   "W:31101": "dirb",
+   "W:52507": "cracking",
+   "W:5501": "privilege_escalation",
+   "W:9701": "cracking"
+  },
+  "fallback": "cracking",
+  "next_action_table": {
+   "cracking": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 7.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "dirb": {
+    "service_scans": 1.0,
+    "wpscan": 5.0,
+    "dirb": 1.0,
+    "webshell": 4.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "network_scans": {
+    "service_scans": 8.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "privilege_escalation": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 8.0
+   },
+   "reverse_shell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 8.0,
+    "END": 1.0
+   },
+   "service_scans": {
+    "service_scans": 1.0,
+    "wpscan": 4.0,
+    "dirb": 5.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "webshell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 7.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "wpscan": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 4.0,
+    "webshell": 5.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   }
+  }
+ },
+ "wheeler": {
+  "recogniser": {
+   "A:EntropyDetector:AMiner: High entropy in Apache Access request.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.": "cracking",
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.": "cracking",
+   "A:NewMatchPathDetector:AMiner: New event type.": "service_scans",
+   "A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.": "wpscan",
+   "A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.": "cracking",
+   "S:2013504": "cracking",
+   "S:2027865": "cracking",
+   "S:2221010": "cracking",
+   "S:2230003": "cracking",
+   "S:2230010": "cracking",
+   "W:31101": "dirb",
+   "W:52507": "cracking",
+   "W:5501": "privilege_escalation",
+   "W:9701": "cracking"
+  },
+  "fallback": "cracking",
+  "next_action_table": {
+   "cracking": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 8.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "dirb": {
+    "service_scans": 1.0,
+    "wpscan": 4.0,
+    "dirb": 1.0,
+    "webshell": 5.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "network_scans": {
+    "service_scans": 8.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "privilege_escalation": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 8.0
+   },
+   "reverse_shell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 8.0,
+    "END": 1.0
+   },
+   "service_scans": {
+    "service_scans": 1.0,
+    "wpscan": 5.0,
+    "dirb": 4.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "webshell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 8.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "wpscan": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 5.0,
+    "webshell": 4.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   }
+  }
+ },
+ "wilson": {
+  "recogniser": {
+   "A:EntropyDetector:AMiner: High entropy in Apache Access request.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of Apache Access request methods.": "cracking",
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.": "cracking",
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.": "cracking",
+   "A:NewMatchPathDetector:AMiner: New event type.": "service_scans",
+   "A:NewMatchPathValueDetector:AMiner: New request method in Apache Access log.": "wpscan",
+   "A:ValueRangeDetector:AMiner: CPU value out of expected range in monitoring logs.": "cracking",
+   "S:2013504": "cracking",
+   "S:2027863": "cracking",
+   "S:2221010": "cracking",
+   "S:2230003": "cracking",
+   "S:2230010": "cracking",
+   "W:31101": "dirb",
+   "W:52507": "cracking",
+   "W:5501": "privilege_escalation",
+   "W:9701": "cracking"
+  },
+  "fallback": "cracking",
+  "next_action_table": {
+   "cracking": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 7.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "dirb": {
+    "service_scans": 1.0,
+    "wpscan": 4.0,
+    "dirb": 1.0,
+    "webshell": 5.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "network_scans": {
+    "service_scans": 8.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "privilege_escalation": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 8.0
+   },
+   "reverse_shell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 8.0,
+    "END": 1.0
+   },
+   "service_scans": {
+    "service_scans": 1.0,
+    "wpscan": 5.0,
+    "dirb": 4.0,
+    "webshell": 1.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "webshell": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 1.0,
+    "webshell": 1.0,
+    "cracking": 7.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   },
+   "wpscan": {
+    "service_scans": 1.0,
+    "wpscan": 1.0,
+    "dirb": 5.0,
+    "webshell": 4.0,
+    "cracking": 1.0,
+    "reverse_shell": 1.0,
+    "privilege_escalation": 1.0,
+    "END": 1.0
+   }
+  }
+ }
+}

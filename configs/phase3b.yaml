@@ -1,0 +1,16 @@
+# Phase 3B robustness configuration. Fixed before any Phase 3B model was run; RF settings come from models.yaml.
+ablation:
+  clamav_rule_ids: ["W:52507"]       # the only Wazuh rule whose description mentions ClamAV/freshclam/clamd
+  periodic:                          # label-free detection of fixed-schedule background streams
+    burst_merge_s: 60                # alerts < 60 s apart are one episode
+    min_episodes: 24
+    min_median_gap_s: 240
+    max_rel_mad: 0.05                # median |gap - median gap| / median gap
+    min_train_scenarios: 2           # (type, host role) removed if periodic in >= 2 TRAINING scenarios of the fold
+    # daily (86400 s) phase concentration is NOT used: it reflects simulated users' working hours, not jobs
+binsize:
+  sizes: [1, 10, 30, 60]
+  match_to: 60                       # sample-matched control: subsample training data to the 60 s fold size
+  subsample_seed: 20261129
+history_probe:                       # diagnostic only (not adopted, not tuned): per-type recency features
+  recency_cap_s: 7200

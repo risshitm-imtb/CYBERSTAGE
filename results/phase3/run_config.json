@@ -1,0 +1,91 @@
+{
+ "models_yaml": {
+  "bin_s": 10,
+  "seed": 20261129,
+  "checkpoints": [
+   0.25,
+   0.5,
+   0.75
+  ],
+  "classes": {
+   "next_action": [
+    "service_scans",
+    "wpscan",
+    "dirb",
+    "webshell",
+    "cracking",
+    "reverse_shell",
+    "privilege_escalation",
+    "END"
+   ],
+   "next_stage": [
+    "INITIAL_ACCESS",
+    "CREDENTIAL_ACCESS",
+    "EXECUTION",
+    "PRIV_ESC",
+    "END"
+   ]
+  },
+  "bootstrap": {
+   "reps": 2000
+  },
+  "models": {
+   "majority": {},
+   "transition": {
+    "recogniser_window_s": 60,
+    "smoothing": 1.0
+   },
+   "random_forest": {
+    "n_estimators": 500,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "n_jobs": -1
+   },
+   "rf_label_permuted": {},
+   "hmm": {
+    "emission_prior": 1.0,
+    "transition_smoothing": 1.0
+   }
+  }
+ },
+ "pipeline": {
+  "bins": {
+   "primary_s": 10,
+   "sensitivity_s": [
+    1,
+    30,
+    60
+   ],
+   "grid_phase_seed": 20261129,
+   "min_label_fraction": 0.5
+  },
+  "segments": {
+   "max_gap_s": 300
+  },
+  "features": {
+   "windows_s": [
+    10,
+    60,
+    300,
+    900
+   ],
+   "secs_since_last_cap_s": 3600
+  },
+  "targets": {
+   "end_token": "END",
+   "include_cross_gap_targets": false
+  },
+  "folds": {
+   "min_train_scenarios": 2
+  }
+ },
+ "python": "3.12.16",
+ "numpy": "2.5.5",
+ "pandas": "3.1.1",
+ "scikit_learn": "1.9.1",
+ "scipy": "1.18.1",
+ "n_samples": 2841,
+ "n_checkpoints": 186,
+ "run_seconds": 210.0
+}

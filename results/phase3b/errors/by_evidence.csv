@@ -1,0 +1,6 @@
+,mean,mean,mean,count,count,count
+checkpoint,0.25,0.5,0.75,0.25,0.5,0.75
+evidence,,,,,,
+no in-step alerts,0.3,0.286,1.0,10,7,2
+only background-type alerts,0.154,0.214,0.25,13,14,12
+step-indicative alerts present,0.538,0.707,0.708,39,41,48

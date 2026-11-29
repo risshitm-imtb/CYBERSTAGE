@@ -1,0 +1,9 @@
+# Phase 3C nested LOSO model selection. Fixed before any Phase 3C run.
+candidates:                      # RF hyper-parameters and seed come from configs/models.yaml (unchanged)
+  A_original: {recency_cap_s: null}
+  B_recency: {recency_cap_s: 7200}   # the pre-specified Phase 3B history-probe setting
+selection:
+  target: next_action
+  # inner score = mean over the 3 checkpoints of macro-F1, pooled over the inner held-out scenarios' checkpoints
+  checkpoints: [0.25, 0.50, 0.75]
+  tie_break: A_original          # prefer the simpler model if scores are exactly equal

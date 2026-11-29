@@ -1,0 +1,23 @@
+scenario,alert_type,host_role,desc,episodes,median_gap_s,rel_mad
+fox,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.,inet_dns,AMiner: Unusual occurrence frequencies of DNS query IPs.,56,3600.0,0.0033333333333333335
+fox,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query records.,inet_dns,AMiner: Unusual occurrence frequencies of DNS query records.,25,3600.0,0.0
+fox,W:52507,mail,ClamAV database update,118,3620.0,0.0
+fox,W:52507,ext_mail,ClamAV database update,118,3600.0,0.0
+harrison,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,monitoring,AMiner: CPU value deviates from average in monitoring logs.,73,4500.0,0.0
+harrison,W:52507,mail,ClamAV database update,121,3620.0,0.0
+harrison,W:52507,ext_mail,ClamAV database update,121,3600.0,0.0
+russellmitchell,W:52507,mail,ClamAV database update,97,3620.0,0.0
+russellmitchell,W:52507,ext_mail,ClamAV database update,97,3600.0,0.0
+santos,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.,inet_dns,AMiner: Unusual occurrence frequencies of DNS query IPs.,35,3625.5,0.02399669011170873
+santos,W:52507,ext_mail,ClamAV database update,95,3600.0,0.0
+santos,W:52507,mail,ClamAV database update,95,3620.0,0.0
+shaw,A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.,monitoring,AMiner: CPU value deviates from average in monitoring logs.,38,4500.009999990463,6.666645494084254e-06
+shaw,W:52507,mail,ClamAV database update,143,3620.0,0.0
+shaw,W:52507,ext_mail,ClamAV database update,144,3600.0,0.0
+wardbeck,A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.,inet_dns,AMiner: Unusual occurrence frequencies of DNS query IPs.,46,3664.0,0.030294759825327512
+wardbeck,W:52507,mail,ClamAV database update,120,3620.0,0.0
+wardbeck,W:52507,ext_mail,ClamAV database update,120,3600.0,0.0
+wheeler,W:52507,mail,ClamAV database update,120,3620.0,0.0
+wheeler,W:52507,ext_mail,ClamAV database update,120,3600.0,0.0
+wilson,W:52507,mail,ClamAV database update,144,3620.0,0.0
+wilson,W:52507,ext_mail,ClamAV database update,144,3600.0,0.0

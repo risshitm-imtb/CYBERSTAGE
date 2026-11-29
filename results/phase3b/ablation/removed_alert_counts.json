@@ -1,0 +1,42 @@
+{
+ "fox": {
+  "alerts": 462020,
+  "B_removed": 1180,
+  "C_removed_in_test": 1253
+ },
+ "harrison": {
+  "alerts": 526564,
+  "B_removed": 968,
+  "C_removed_in_test": 974
+ },
+ "russellmitchell": {
+  "alerts": 36358,
+  "B_removed": 776,
+  "C_removed_in_test": 796
+ },
+ "santos": {
+  "alerts": 86667,
+  "B_removed": 760,
+  "C_removed_in_test": 802
+ },
+ "shaw": {
+  "alerts": 54090,
+  "B_removed": 1291,
+  "C_removed_in_test": 1327
+ },
+ "wardbeck": {
+  "alerts": 66747,
+  "B_removed": 1080,
+  "C_removed_in_test": 1142
+ },
+ "wheeler": {
+  "alerts": 547532,
+  "B_removed": 1200,
+  "C_removed_in_test": 1240
+ },
+ "wilson": {
+  "alerts": 569208,
+  "B_removed": 1152,
+  "C_removed_in_test": 1196
+ }
+}

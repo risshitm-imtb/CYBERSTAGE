@@ -1,0 +1,24 @@
+# Phase 3 experiment configuration. Fixed a priori: no hyper-parameter tuning on any test fold.
+bin_s: 10
+seed: 20261129
+checkpoints: [0.25, 0.50, 0.75]          # fraction of each annotated step's elapsed duration
+classes:
+  next_action: [service_scans, wpscan, dirb, webshell, cracking, reverse_shell, privilege_escalation, END]
+  next_stage: [INITIAL_ACCESS, CREDENTIAL_ACCESS, EXECUTION, PRIV_ESC, END]
+bootstrap:
+  reps: 2000                              # resample test scenarios (folds) with replacement
+models:
+  majority: {}
+  transition:
+    recogniser_window_s: 60               # dominant alert type in the last 60 s -> current action
+    smoothing: 1.0                        # Laplace smoothing of the step-level transition counts
+  random_forest:
+    n_estimators: 500
+    max_features: sqrt
+    min_samples_leaf: 1
+    class_weight: balanced                # computed from the training fold only
+    n_jobs: -1
+  rf_label_permuted: {}                  # negative control: same RF params, shuffled training labels
+  hmm:
+    emission_prior: 1.0                   # Beta(1,1) smoothing of per-state alert-type presence
+    transition_smoothing: 1.0             # Laplace smoothing of bin-level state transitions

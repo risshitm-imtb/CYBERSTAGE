@@ -1,0 +1,138 @@
+{
+ "fox": [
+  [
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.",
+   "inet_dns"
+  ],
+  [
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.",
+   "monitoring"
+  ],
+  [
+   "W:52507",
+   "ext_mail"
+  ],
+  [
+   "W:52507",
+   "mail"
+  ]
+ ],
+ "harrison": [
+  [
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.",
+   "inet_dns"
+  ],
+  [
+   "W:52507",
+   "ext_mail"
+  ],
+  [
+   "W:52507",
+   "mail"
+  ]
+ ],
+ "russellmitchell": [
+  [
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.",
+   "inet_dns"
+  ],
+  [
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.",
+   "monitoring"
+  ],
+  [
+   "W:52507",
+   "ext_mail"
+  ],
+  [
+   "W:52507",
+   "mail"
+  ]
+ ],
+ "santos": [
+  [
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.",
+   "inet_dns"
+  ],
+  [
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.",
+   "monitoring"
+  ],
+  [
+   "W:52507",
+   "ext_mail"
+  ],
+  [
+   "W:52507",
+   "mail"
+  ]
+ ],
+ "shaw": [
+  [
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.",
+   "inet_dns"
+  ],
+  [
+   "W:52507",
+   "ext_mail"
+  ],
+  [
+   "W:52507",
+   "mail"
+  ]
+ ],
+ "wardbeck": [
+  [
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.",
+   "inet_dns"
+  ],
+  [
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.",
+   "monitoring"
+  ],
+  [
+   "W:52507",
+   "ext_mail"
+  ],
+  [
+   "W:52507",
+   "mail"
+  ]
+ ],
+ "wheeler": [
+  [
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.",
+   "inet_dns"
+  ],
+  [
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.",
+   "monitoring"
+  ],
+  [
+   "W:52507",
+   "ext_mail"
+  ],
+  [
+   "W:52507",
+   "mail"
+  ]
+ ],
+ "wilson": [
+  [
+   "A:EventCountClusterDetector:AMiner: Unusual occurrence frequencies of DNS query IPs.",
+   "inet_dns"
+  ],
+  [
+   "A:MatchValueAverageChangeDetector:AMiner: CPU value deviates from average in monitoring logs.",
+   "monitoring"
+  ],
+  [
+   "W:52507",
+   "ext_mail"
+  ],
+  [
+   "W:52507",
+   "mail"
+  ]
+ ]
+}

@@ -8,3 +8,4 @@ matplotlib==3.11.2
 PyYAML==6.0.4
 pyarrow==26.0.1
 pytest==9.2.0
+joblib==1.6.0

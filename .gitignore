@@ -55,6 +55,9 @@ env/
 .vscode/
 .antigravity/
 
+# --- AgyLite verification evidence (local tool output) ---
+.agylite/
+
 # --- Secrets and local Claude settings ---
 .env
 .env.*

@@ -1,0 +1,13 @@
+# Phase 4 final prediction model. References the validated configs; no setting is duplicated or re-chosen here.
+# The model is the Phase 3C candidate selected by nested LOSO in 8/8 outer folds (reports/phase3c_nested_validation.md).
+model_id: rf_recency_v1
+references:                     # paths relative to the project root
+  pipeline: configs/pipeline.yaml   # bins, feature windows, secs-since-last cap, vocabulary rule, scenarios
+  models: configs/models.yaml       # seed, bin size, class lists, RF hyper-parameters
+  phase3c: configs/phase3c.yaml     # candidate definitions (recency horizon)
+model: random_forest            # key in models.yaml -> models
+candidate: B_recency            # key in phase3c.yaml -> candidates
+targets: [next_action, next_stage]  # next_action primary, next_stage secondary (two forests, as in Phase 3/3C)
+train_scenarios: all            # final model: every scenario in pipeline.yaml
+fold_models: loso               # plus one model per held-out scenario, for honest replay demonstrations
+train_on_boundary_samples: true # Phase 3/3C training policy; boundary exclusion applied to evaluation only

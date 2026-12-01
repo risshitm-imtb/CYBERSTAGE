@@ -1,8 +1,11 @@
 """Phase 4 final-model configuration: resolves configs/final_model.yaml against the validated Phase 2/3/3C configs.
 
 The final file only names references and keys; every effective value (seed, RF parameters, windows, recency horizon,
-bin size, vocabulary rule, classes) is read from the file that already defined it, and is checked against what the
-Phase 3C run actually used (results/phase3c/run_info.json, selection.csv), so nothing can drift silently.
+bin size, vocabulary rule, classes) is read from the file that already defined it. What the Phase 3C run recorded is
+then checked against it: the candidate must be the one selection.csv selected, and rf_params, seed, bin_s and the
+candidate's recency_cap_s must equal results/phase3c/run_info.json. The windows (windows_s), secs_since_last_cap_s,
+min_train_scenarios and the class lists are not recorded in run_info.json and are not checked against the run; they
+come from configs/pipeline.yaml and configs/models.yaml, whose SHA-256 hashes are recorded in config.sources.
 
 Downstream code (training, manifest) must call final_inputs() and use the returned cfg / mcfg dicts, never re-read
 the default config paths: that is what ties the manifest's source hashes to the files actually used.

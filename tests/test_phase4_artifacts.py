@@ -18,20 +18,23 @@ from tests.test_phase3c import with_checkpoints
 from tests.test_phase3 import toy_ctx
 
 TOY = ["s1", "s2", "s3", "s4"]
+TOY_CODE = {"git_commit": "toy", "source_sha256": {}}   # load_manifest requires these keys
 
 
 def toy_eff():
     e = load_final_config()
     return {**e, "model_id": "toy_v1", "scenarios": TOY, "train_scenarios": TOY,
-            "rf_params": {**e["rf_params"], "n_estimators": 20}}
+            "rf_params": {**e["rf_params"], "n_estimators": 20},
+            "features": {**e["features"], "windows_s": [10, 60]}}          # toy_ctx builds features with [10, 60]
 
 
 @pytest.fixture
 def toy_set(tmp_path):
     ctx, eff = with_checkpoints(toy_ctx()), toy_eff()
+    eff["classes"] = {t: sorted(map(str, ctx["samples"][t].unique())) for t in ("next_action", "next_stage")}  # toy labels
     set_dir = tmp_path / "toy_v1"
     entries = tr.train_model_set(ctx, eff, str(set_dir))
-    art.write_json(str(set_dir / "manifest.json"), tr.build_manifest(eff, entries, "verified", {}, {}, {}, {}, {}))
+    art.write_json(str(set_dir / "manifest.json"), tr.build_manifest(eff, entries, "verified", TOY_CODE, {}, {}, {}, {}))
     return ctx, eff, tmp_path, entries
 
 

@@ -45,6 +45,9 @@ venv/
 env/
 .conda/
 
+# --- Backend audit log (Stage 4.6) ---
+logs/
+
 # --- Temporary / OS / editor files ---
 *.tmp
 *.log

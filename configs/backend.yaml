@@ -1,0 +1,13 @@
+# Stage 4.6 backend settings (reports/stage4_6_backend_design.md). Not hash-pinned by the model manifest.
+# Version 1 is localhost-only: host must be a loopback address; there is no option for remote access.
+host: 127.0.0.1
+port: 8000
+# Exact browser origins allowed to call the API, e.g. [http://127.0.0.1:5173]. Loopback only, explicit port,
+# no "*", no "null". Empty = no browser origin is allowed (same-machine tools without an Origin header still work).
+cors_origins: []
+model_id: rf_recency_v1
+max_body_bytes: 65536
+audit:
+  path: logs/backend_audit.jsonl   # relative to the repository root; git-ignored
+  max_bytes: 52428800              # rotate at 50 MB
+  backups: 5

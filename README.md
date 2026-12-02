@@ -32,6 +32,7 @@ pip install -r requirements.txt    # only if recreating the env
 | `src/preprocessing/` | Streaming alert extraction, Suricata dedup, host roles |
 | `src/sequence/` | Bins, case-A segments, causal prefix samples and targets |
 | `src/training/folds.py` | LOSO folds and fold-fitted feature transform |
+| `src/predict/` | Phase 4 predictor and raw-alert adapter (`reports/stage4_5_raw_adapter_design.md`) |
 | `configs/` | Pipeline settings, stage mapping, server_configs manifest |
 | `reports/` | Audit, label mapping, sequence feasibility, per-step statistics |
 | `results/` | Lightweight machine-readable audit outputs |

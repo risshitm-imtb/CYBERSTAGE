@@ -1,0 +1,259 @@
+{
+  "anchor": {
+    "api_url": "https://zenodo.org/api/records/8263181",
+    "doi": "10.5281/zenodo.8263181",
+    "files": {
+      "ait_ads.zip": {
+        "bytes": 96202946,
+        "md5": "43db6b1f0996e0024befd617706c50e9"
+      },
+      "labels.csv": {
+        "bytes": 3703,
+        "md5": "60ff33796c77fd2136c4d1a4bc841bd9"
+      }
+    },
+    "record": "8263181",
+    "retrieved_utc": "2026-12-02",
+    "source": "Zenodo",
+    "version": "1"
+  },
+  "archive": {
+    "bytes": 96202946,
+    "md5": "43db6b1f0996e0024befd617706c50e9",
+    "path": "data/raw/ait_ads/ait_ads.zip",
+    "sha256": "9f0595c4ebe56ac9223763881f55369dd4f249a8108064e4ae108eb3309aeeb9"
+  },
+  "evidence": {
+    "configs/server_configs_manifest.csv": "5ed18d3897f4bc4fde07c500a3bd08640d6437968bf72486e5b06cf37510182e",
+    "models/rf_recency_v1/manifest.json": "4d8c7362b026f7388a8384d5636f9f1a5ec182383649a43f8e5f753b342cff12",
+    "results/audit_raw_summary.json": "7e24b0cdd829348bec0190456c5848d39c7a0d0ad318f07d2d7bee2250fb13c0"
+  },
+  "files": {
+    "data/raw/ait_ads/fox_aminer.json": {
+      "bytes": 8879125,
+      "kind": "aminer",
+      "lines": 10581,
+      "scenario": "fox",
+      "sha256": "3de2f6d87c843b99dbc5ca3d5225fcd42f60938187d6391dc33d01c216fffcb4",
+      "zip_crc32": 227113582,
+      "zip_member": "fox_aminer.json"
+    },
+    "data/raw/ait_ads/fox_wazuh.json": {
+      "bytes": 491410473,
+      "kind": "wazuh",
+      "lines": 462523,
+      "scenario": "fox",
+      "sha256": "e03787f1a4402b034c4c2648c0632d92c5982aecaa6146837695ca7aa3023b51",
+      "zip_crc32": 746851917,
+      "zip_member": "fox_wazuh.json"
+    },
+    "data/raw/ait_ads/harrison_aminer.json": {
+      "bytes": 8693273,
+      "kind": "aminer",
+      "lines": 10194,
+      "scenario": "harrison",
+      "sha256": "bf10cf4aae7513f02da68b6bf5221c8bdc2a7ecffde25d534455da7f1823dd92",
+      "zip_crc32": 26954952,
+      "zip_member": "harrison_aminer.json"
+    },
+    "data/raw/ait_ads/harrison_wazuh.json": {
+      "bytes": 632912134,
+      "kind": "wazuh",
+      "lines": 583754,
+      "scenario": "harrison",
+      "sha256": "6c5571aca9b55812f7497a929008a740515c9f866f026f25ddf94cc01ac1ad10",
+      "zip_crc32": 2047157170,
+      "zip_member": "harrison_wazuh.json"
+    },
+    "data/raw/ait_ads/labels.csv": {
+      "bytes": 3703,
+      "kind": "labels",
+      "md5": "60ff33796c77fd2136c4d1a4bc841bd9",
+      "sha256": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0"
+    },
+    "data/raw/ait_ads/russellmitchell_aminer.json": {
+      "bytes": 3411024,
+      "kind": "aminer",
+      "lines": 4056,
+      "scenario": "russellmitchell",
+      "sha256": "f8f7698833836d0e24624d53981474795ec6f8991a1b33d5fb2e9e411c24752f",
+      "zip_crc32": 2185775102,
+      "zip_member": "russellmitchell_aminer.json"
+    },
+    "data/raw/ait_ads/russellmitchell_wazuh.json": {
+      "bytes": 45282051,
+      "kind": "wazuh",
+      "lines": 41488,
+      "scenario": "russellmitchell",
+      "sha256": "da4b882de7df765d4fbedd772a5bf892e7a440580d3654c585d6d124bfb94832",
+      "zip_crc32": 2208069016,
+      "zip_member": "russellmitchell_wazuh.json"
+    },
+    "data/raw/ait_ads/santos_aminer.json": {
+      "bytes": 3634879,
+      "kind": "aminer",
+      "lines": 4266,
+      "scenario": "santos",
+      "sha256": "45d9e531e66b047df69dfe128548e1d8f314b8c6c2df976a026cc47709b7df9f",
+      "zip_crc32": 1771884110,
+      "zip_member": "santos_aminer.json"
+    },
+    "data/raw/ait_ads/santos_wazuh.json": {
+      "bytes": 145438925,
+      "kind": "wazuh",
+      "lines": 126513,
+      "scenario": "santos",
+      "sha256": "df298d52ab555a75b1e6a60e80aae973e845d85ba9875d001bd2f5f4f3b5097b",
+      "zip_crc32": 52962812,
+      "zip_member": "santos_wazuh.json"
+    },
+    "data/raw/ait_ads/shaw_aminer.json": {
+      "bytes": 1944470,
+      "kind": "aminer",
+      "lines": 2243,
+      "scenario": "shaw",
+      "sha256": "1e18cd6b3f94ec32c72741351887f975c3157c7c271adcd5e4589617c70c161c",
+      "zip_crc32": 1928007982,
+      "zip_member": "shaw_aminer.json"
+    },
+    "data/raw/ait_ads/shaw_wazuh.json": {
+      "bytes": 74755213,
+      "kind": "wazuh",
+      "lines": 68539,
+      "scenario": "shaw",
+      "sha256": "45e34b65ce08c6a49b0ba52a4f36dbe5829d26240a2acccf8b3842201b6afca8",
+      "zip_crc32": 3874593316,
+      "zip_member": "shaw_wazuh.json"
+    },
+    "data/raw/ait_ads/wardbeck_aminer.json": {
+      "bytes": 2583498,
+      "kind": "aminer",
+      "lines": 3053,
+      "scenario": "wardbeck",
+      "sha256": "cc4f073ff9f7bea57b17aa263d58c7cc0b4a7a3b9499cdf3491cf1510d3a98bd",
+      "zip_crc32": 393761114,
+      "zip_member": "wardbeck_aminer.json"
+    },
+    "data/raw/ait_ads/wardbeck_wazuh.json": {
+      "bytes": 96564119,
+      "kind": "wazuh",
+      "lines": 88204,
+      "scenario": "wardbeck",
+      "sha256": "b4e483c67e4de2a20b1b559692981e912fb83f1d1831b6e1f7e5760b16fe7117",
+      "zip_crc32": 1573453474,
+      "zip_member": "wardbeck_wazuh.json"
+    },
+    "data/raw/ait_ads/wheeler_aminer.json": {
+      "bytes": 10220678,
+      "kind": "aminer",
+      "lines": 12222,
+      "scenario": "wheeler",
+      "sha256": "aa2f2240d627f6cd37916f1ab7ad6452edf51a01f8ab831b29f9d0e2567b357e",
+      "zip_crc32": 3856272123,
+      "zip_member": "wheeler_aminer.json"
+    },
+    "data/raw/ait_ads/wheeler_wazuh.json": {
+      "bytes": 650679741,
+      "kind": "wazuh",
+      "lines": 603939,
+      "scenario": "wheeler",
+      "sha256": "3dbbb2da0d190eb5d0b9384a724806c1c65d170e8e84955650b778f3019e40fc",
+      "zip_crc32": 2735675023,
+      "zip_member": "wheeler_wazuh.json"
+    },
+    "data/raw/ait_ads/wilson_aminer.json": {
+      "bytes": 7570675,
+      "kind": "aminer",
+      "lines": 8943,
+      "scenario": "wilson",
+      "sha256": "08f87d83a5b4095b7fc7b2fb07ed105bc3cfd5bf23ca25529f2f1b932d51613f",
+      "zip_crc32": 1953507805,
+      "zip_member": "wilson_aminer.json"
+    },
+    "data/raw/ait_ads/wilson_wazuh.json": {
+      "bytes": 673722526,
+      "kind": "wazuh",
+      "lines": 625303,
+      "scenario": "wilson",
+      "sha256": "dddc4b891425750c25bfe7fceb95f68e0dd5bd4e93f7a1d16577024703c41478",
+      "zip_crc32": 233870225,
+      "zip_member": "wilson_wazuh.json"
+    },
+    "data/raw/server_configs/fox.yaml": {
+      "bytes": 19238,
+      "git_blob_sha1": "b5520b2b466fbef32a5dd3d4f7f4ad7cb75762b8",
+      "kind": "server_config",
+      "scenario": "fox",
+      "sha256": "cedb4eb1f255e0cc8884d097c8720032693430efcc10c886bfa67d1b377a379f",
+      "source_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd"
+    },
+    "data/raw/server_configs/harrison.yaml": {
+      "bytes": 17420,
+      "git_blob_sha1": "c1e1968bcfeee08ab9f920916460f04d77bd51bc",
+      "kind": "server_config",
+      "scenario": "harrison",
+      "sha256": "658a6b1ed082c1b96edc811fa18291b46a13cc864ba1096ca5496bbd45f7f471",
+      "source_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd"
+    },
+    "data/raw/server_configs/russellmitchell.yaml": {
+      "bytes": 14835,
+      "git_blob_sha1": "a85617ea473f748fa809271f7c59a0ae023890e9",
+      "kind": "server_config",
+      "scenario": "russellmitchell",
+      "sha256": "992bb3533597cb597023697c6172a92f267605ff1a6c55321934a162c8a808e2",
+      "source_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd"
+    },
+    "data/raw/server_configs/santos.yaml": {
+      "bytes": 19256,
+      "git_blob_sha1": "1e5632daec7cbbcec14a1100308f35ae42c9be70",
+      "kind": "server_config",
+      "scenario": "santos",
+      "sha256": "46ed4c9c9dbfe280be30cd1163ffb62a1536d7e72f838f0742f13b3ff76d3a38",
+      "source_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd"
+    },
+    "data/raw/server_configs/shaw.yaml": {
+      "bytes": 17296,
+      "git_blob_sha1": "ef1455890c0bbe045ab8bae386a0036388daf0a3",
+      "kind": "server_config",
+      "scenario": "shaw",
+      "sha256": "6c25372a467fb2d5fc37f23baa29766ed700e8c23db2126decc53abc539919f8",
+      "source_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd"
+    },
+    "data/raw/server_configs/wardbeck.yaml": {
+      "bytes": 19633,
+      "git_blob_sha1": "dfc68eb850dfa3987f93c580502518cff598731b",
+      "kind": "server_config",
+      "scenario": "wardbeck",
+      "sha256": "67ebe4c47216c55ff7b0af0d8ab412e7910e1eb06f70fc6df10db6395f2655f8",
+      "source_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd"
+    },
+    "data/raw/server_configs/wheeler.yaml": {
+      "bytes": 22838,
+      "git_blob_sha1": "29a1d247328d7a9719746ca968bd54598f4da20c",
+      "kind": "server_config",
+      "scenario": "wheeler",
+      "sha256": "0506a4a53c75de850770189a5c786dd4884d069122ee4b73fb6b67a0b36d3a75",
+      "source_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd"
+    },
+    "data/raw/server_configs/wilson.yaml": {
+      "bytes": 22624,
+      "git_blob_sha1": "da05c90f6b3b1e46df2a3fe7328659c703a2aa8d",
+      "kind": "server_config",
+      "scenario": "wilson",
+      "sha256": "47a358b832986134203f20d416a8fd6c9481b0fc46fb067601250fb2a60ad122",
+      "source_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd"
+    }
+  },
+  "manifest_sha256": "eb49c5db3bc21a91288c77faafd15a64e5e5b682685aaae93cd9226e8960740e",
+  "manifest_version": 1,
+  "scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+  ]
+}

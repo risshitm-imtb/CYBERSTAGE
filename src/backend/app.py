@@ -1,9 +1,12 @@
-"""Stage 4.6 backend HTTP app (design §3, §6, §9, §11). Phase 4.6.2: /health, /status, /model.
+"""Stage 4.6 backend HTTP app (design §3, §6, §9, §11). Endpoints 1-8 and 12: health, status, model, scenarios,
+sessions (create / list / get / delete) and jobs.
 
 Request path: Guard (request id, exact Host allowlist, exact Origin allowlist, JSON-only POST, body limit, security
 headers, audit, generic 500) -> CORSMiddleware (credential-free, exact origins) -> routes.
 """
+import asyncio
 import contextlib
+import os
 import secrets
 import sys
 import time
@@ -17,7 +20,11 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from src.backend.audit import AuditLog, utc_now
+from src.backend import service
+from src.backend.integrity import scenario_files
 from src.backend.models import ModelSet
+from src.backend.schemas import RequestError, parse_json, session_request
+from src.backend.sessions import SessionStore, StoreError, job_view, session_view, tombstone_view
 from src.backend.settings import load_settings
 from src.data import raw_manifest as rm
 from src.data.labels import load_config
@@ -40,13 +47,19 @@ def error(scope, status, code, message, **details):
 class Runtime:
     """Process-wide state shared by the guard and the routes (also exposed as app.state.*)."""
 
-    def __init__(self, settings, models_dir, manifest_path):
-        self.settings, self.manifest_path = settings, manifest_path
-        self.instance_id = secrets.token_urlsafe(6)
+    def __init__(self, settings, models_dir, manifest_path, data_root):
+        self.settings, self.manifest_path, self.data_root = settings, manifest_path, data_root or rm.ROOT
+        self.instance_id = secrets.token_urlsafe(6)          # 8 URL-safe characters: the session/job id prefix
         self.started_utc = None
         self.audit = None
         self.models = ModelSet(settings.model_id, load_config()["scenarios"], models_dir or art.MODELS_DIR)
         self.manifest = {"ok": False, "manifest_sha256": None, "files": 0, "error": "not loaded"}
+        self.manifest_obj = None
+        self.store = SessionStore(self.instance_id, settings, audit=self.event)
+
+    def event(self, name, **fields):
+        if self.audit is not None:
+            self.audit.event(name, **fields)
 
     def load_manifest(self):
         try:
@@ -55,8 +68,10 @@ class Runtime:
                 raise rm.ManifestError("manifest scenarios differ from configs/pipeline.yaml")
             self.manifest = {"ok": True, "manifest_sha256": m["manifest_sha256"], "files": len(m["files"]),
                              "error": None}
+            self.manifest_obj = m
         except (rm.ManifestError, OSError) as e:
             self.manifest = {"ok": False, "manifest_sha256": None, "files": 0, "error": str(e)[:300]}
+            self.manifest_obj = None
 
     @property
     def ready(self):
@@ -169,8 +184,10 @@ async def health(request):
 
 async def status(request):
     rt = request.app.state.runtime
+    rt.store.sweep()
     return JSONResponse({"instance_id": rt.instance_id, "started_utc": rt.started_utc, "ready": rt.ready,
-                         "models": request.app.state.models.status(), "raw_data_manifest": rt.manifest})
+                         "models": request.app.state.models.status(), "raw_data_manifest": rt.manifest,
+                         **rt.store.counts()})
 
 
 async def model(request):
@@ -178,6 +195,63 @@ async def model(request):
     if not rt.ready:
         return error(request.scope, 503, "not_ready", rt.not_ready_reason())
     return JSONResponse(request.app.state.models.metadata())
+
+
+def _require_ready(request):
+    rt = request.app.state.runtime
+    if not rt.ready:
+        raise StoreError(503, "not_ready", rt.not_ready_reason())
+    return rt
+
+
+async def scenarios(request):
+    rt = _require_ready(request)
+    out = []
+    for sc in rt.manifest_obj["scenarios"]:
+        files = {}
+        for rel in scenario_files(sc).values():
+            e = rt.manifest_obj["files"][rel]
+            files[os.path.basename(rel)] = {"sha256": e["sha256"], "bytes": e["bytes"], "lines": e.get("lines"),
+                                            "present": os.path.isfile(os.path.join(rt.data_root, rel))}
+        out.append({"scenario": sc, "files": files})
+    return JSONResponse({"raw_data_manifest_sha256": rt.manifest["manifest_sha256"], "scenarios": out})
+
+
+async def create_session(request):
+    rt = _require_ready(request)
+    recipe = session_request(parse_json(await request.body()), rt.manifest_obj["scenarios"])
+    model = service.select_model(rt.models, recipe)
+    m, root = rt.manifest_obj, rt.data_root
+    s = rt.store.create_session(recipe, model, lambda sess, set_state: service.ingest(m, root, sess, set_state))
+    return JSONResponse(session_view(s, rt.store), status_code=202)
+
+
+async def list_sessions(request):
+    st = request.app.state.runtime.store
+    with st.lock:
+        st.sweep()
+        return JSONResponse({"sessions": [session_view(s, st, full=False) for s in st.sessions.values()],
+                             "tombstones": [tombstone_view(t) for t in list(st.tombstones.values())[-50:]]})
+
+
+async def get_session(request):
+    st = request.app.state.runtime.store
+    with st.lock:
+        return JSONResponse(session_view(st.get(request.path_params["sid"]), st))
+
+
+async def delete_session(request):
+    return JSONResponse(request.app.state.runtime.store.delete(request.path_params["sid"]))
+
+
+async def get_job(request):
+    st = request.app.state.runtime.store
+    with st.lock:
+        return JSONResponse(job_view(st.get_job(request.path_params["jid"])))
+
+
+async def _domain_error(request, exc):
+    return error(request.scope, exc.status, exc.code, str(exc), **getattr(exc, "details", {}))
 
 
 async def _not_found(request, exc):
@@ -188,8 +262,8 @@ async def _not_allowed(request, exc):
     return error(request.scope, 405, "method_not_allowed", f"{request.method} is not allowed here")
 
 
-def create_app(settings=None, models_dir=None, manifest_path=None):
-    rt = Runtime(settings or load_settings(), models_dir, manifest_path)
+def create_app(settings=None, models_dir=None, manifest_path=None, data_root=None):
+    rt = Runtime(settings or load_settings(), models_dir, manifest_path, data_root)
     s = rt.settings
 
     @contextlib.asynccontextmanager
@@ -202,20 +276,34 @@ def create_app(settings=None, models_dir=None, manifest_path=None):
                        models_loaded=len(rt.models.predictors), models_error=rt.models.error,
                        load_seconds=rt.models.load_seconds, manifest_ok=rt.manifest["ok"],
                        manifest_sha256=rt.manifest["manifest_sha256"], manifest_error=rt.manifest["error"])
+        async def sweeper():
+            while True:
+                await asyncio.sleep(60)
+                rt.store.sweep()
+
+        task = asyncio.create_task(sweeper())
         try:
             yield
         finally:
-            rt.audit.event("shutdown")
+            task.cancel()
+            counts = await asyncio.to_thread(rt.store.shutdown)       # cancels jobs, waits for the worker slot
+            rt.audit.event("shutdown", **counts)
             rt.audit.close()
             rt.audit = None
 
     app = Starlette(
         routes=[Route(f"{API}/health", health, methods=["GET"]), Route(f"{API}/status", status, methods=["GET"]),
-                Route(f"{API}/model", model, methods=["GET"])],
+                Route(f"{API}/model", model, methods=["GET"]), Route(f"{API}/scenarios", scenarios, methods=["GET"]),
+                Route(f"{API}/sessions", create_session, methods=["POST"]),
+                Route(f"{API}/sessions", list_sessions, methods=["GET"]),
+                Route(f"{API}/sessions/{{sid}}", get_session, methods=["GET"]),
+                Route(f"{API}/sessions/{{sid}}", delete_session, methods=["DELETE"]),
+                Route(f"{API}/jobs/{{jid}}", get_job, methods=["GET"])],
         middleware=[Middleware(Guard, rt=rt),
                     Middleware(CORSMiddleware, allow_origins=list(s.cors_origins), allow_credentials=False,
                                allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"], max_age=600)],
-        exception_handlers={404: _not_found, 405: _not_allowed},
+        exception_handlers={404: _not_found, 405: _not_allowed, StoreError: _domain_error, RequestError: _domain_error},
         lifespan=lifespan)
     app.state.runtime, app.state.settings, app.state.instance_id, app.state.models = rt, s, rt.instance_id, rt.models
+    app.state.sessions = rt.store
     return app

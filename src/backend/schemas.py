@@ -1,0 +1,109 @@
+"""Strict request parsing and validation (design §6.2). Unknown keys, NaN/Infinity, duplicate keys, deep nesting and
+oversized integers are rejected; every accepted value is from an allow-list or a fixed format."""
+import json
+import re
+
+from src.predict.artifacts import GIT_COMMIT
+
+MAX_DEPTH = 16
+MAX_INT_DIGITS = 30
+SCENARIO = re.compile(r"[A-Za-z0-9_-]{1,64}")
+HEX64 = re.compile(r"[0-9a-f]{64}")
+SESSION_KEYS = {"scenario", "model", "on_error", "expect"}
+EXPECT_KEYS = {"model_id", "training_commit", "raw_data_manifest_sha256", "files_sha256"}
+MODELS = ("held_out", "final")
+ON_ERROR = ("raise", "skip")
+
+
+class RequestError(Exception):
+    def __init__(self, status, code, message):
+        super().__init__(message)
+        self.status, self.code = status, code
+
+
+def _bad(msg):
+    return RequestError(400, "invalid_request", msg)
+
+
+def _depth(o, d=1):
+    if d > MAX_DEPTH:
+        raise _bad(f"JSON nested deeper than {MAX_DEPTH}")
+    for v in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else ()):
+        _depth(v, d + 1)
+
+
+def parse_json(body):
+    def pairs(kv):
+        d = {}
+        for k, v in kv:
+            if k in d:
+                raise _bad(f"duplicate key {k[:40]!r}")
+            d[k] = v
+        return d
+
+    def no_constant(c):
+        raise ValueError(f"{c} is not allowed")
+
+    def bounded_int(s):
+        if len(s.lstrip("-")) > MAX_INT_DIGITS:
+            raise ValueError("integer too long")
+        return int(s)
+
+    try:
+        obj = json.loads(body, object_pairs_hook=pairs, parse_constant=no_constant, parse_int=bounded_int)
+    except RequestError:
+        raise
+    except (ValueError, RecursionError) as e:
+        raise RequestError(400, "invalid_json", f"invalid JSON: {str(e)[:120]}") from None
+    _depth(obj)
+    if not isinstance(obj, dict):
+        raise _bad("the request body must be a JSON object")
+    return obj
+
+
+def _keys(o, allowed, what):
+    extra = sorted(set(o) - allowed)
+    if extra:
+        raise _bad(f"{what}: unknown keys {[k[:40] for k in extra][:10]}")
+
+
+def _choice(o, key, options):
+    v = o.get(key, options[0])
+    if not (isinstance(v, str) and v in options):
+        raise _bad(f"{key} must be one of {list(options)}")
+    return v
+
+
+def files_of(sc):
+    """Names used in recipes / integrity records for a scenario's three input files."""
+    return (f"{sc}_wazuh.json", f"{sc}_aminer.json", f"{sc}.yaml")
+
+
+def session_request(obj, scenarios):
+    """POST /sessions body -> recipe {scenario, model, on_error[, expect]}."""
+    _keys(obj, SESSION_KEYS, "session request")
+    sc = obj.get("scenario")
+    if not (isinstance(sc, str) and SCENARIO.fullmatch(sc)):
+        raise _bad("scenario must be a scenario name")
+    if sc not in scenarios:
+        raise RequestError(404, "unknown_scenario", f"unknown scenario {sc!r}; see GET /api/v1/scenarios")
+    recipe = {"scenario": sc, "model": _choice(obj, "model", MODELS), "on_error": _choice(obj, "on_error", ON_ERROR)}
+    if "expect" in obj:
+        e = obj["expect"]
+        if not isinstance(e, dict):
+            raise _bad("expect must be an object")
+        _keys(e, EXPECT_KEYS, "expect")
+        if set(e) != EXPECT_KEYS:
+            raise _bad(f"expect needs exactly {sorted(EXPECT_KEYS)}")
+        if not (isinstance(e["model_id"], str) and 0 < len(e["model_id"]) <= 64):
+            raise _bad("expect.model_id must be a model id")
+        if not (isinstance(e["training_commit"], str) and GIT_COMMIT.fullmatch(e["training_commit"])):
+            raise _bad("expect.training_commit must be a commit id")
+        if not (isinstance(e["raw_data_manifest_sha256"], str) and HEX64.fullmatch(e["raw_data_manifest_sha256"])):
+            raise _bad("expect.raw_data_manifest_sha256 must be 64 lowercase hex digits")
+        f = e["files_sha256"]
+        if not (isinstance(f, dict) and set(f) == set(files_of(sc))
+                and all(isinstance(v, str) and HEX64.fullmatch(v) for v in f.values())):
+            raise _bad(f"expect.files_sha256 must map exactly {list(files_of(sc))} to SHA-256 hex digests")
+        recipe["expect"] = {k: (dict(v) if isinstance(v, dict) else v) for k, v in e.items()}
+    return recipe

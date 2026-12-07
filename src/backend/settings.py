@@ -11,7 +11,9 @@ from src.predict.artifacts import MODEL_ID, load_yaml_strict
 
 SETTINGS_PATH = os.path.join(ROOT, "configs", "backend.yaml")
 LOOPBACK = ("127.0.0.1", "::1", "localhost")
-KEYS = {"host", "port", "cors_origins", "model_id", "max_body_bytes", "audit"}
+KEYS = {"host", "port", "cors_origins", "model_id", "max_body_bytes", "sessions", "audit"}
+SESSION_KEYS = {"max_sessions", "max_queued_jobs", "idle_ttl_s", "job_result_ttl_s", "tombstone_ttl_s",
+                "max_tombstones"}
 AUDIT_KEYS = {"path", "max_bytes", "backups"}
 _ORIGIN = re.compile(r"https?://(127\.0\.0\.1|localhost|\[::1\]):([0-9]{1,5})")
 
@@ -30,6 +32,12 @@ class Settings:
     audit_path: str               # absolute
     audit_max_bytes: int
     audit_backups: int
+    max_sessions: int = 4
+    max_queued_jobs: int = 8
+    idle_ttl_s: int = 3600
+    job_result_ttl_s: int = 3600
+    tombstone_ttl_s: int = 86400
+    max_tombstones: int = 1000
 
     @property
     def allowed_hosts(self):
@@ -72,6 +80,8 @@ def load_settings(path=SETTINGS_PATH):
             raise SettingsError(f"cors_origins: {x!r} is not an exact loopback origin like http://127.0.0.1:5173")
     if not (isinstance(cfg["model_id"], str) and MODEL_ID.fullmatch(cfg["model_id"])):
         raise SettingsError(f"model_id: invalid {cfg['model_id']!r}")
+    se = cfg["sessions"]
+    _keys(se, SESSION_KEYS, "sessions")
     a = cfg["audit"]
     _keys(a, AUDIT_KEYS, "audit")
     p = a["path"]
@@ -80,4 +90,10 @@ def load_settings(path=SETTINGS_PATH):
         raise SettingsError(f"audit.path must be a relative path inside the repository, got {p!r}")
     return Settings(cfg["host"], port, tuple(o), cfg["model_id"],
                     _int(cfg["max_body_bytes"], "max_body_bytes", 1, 1 << 20), full,
-                    _int(a["max_bytes"], "audit.max_bytes", 1 << 16, 1 << 30), _int(a["backups"], "audit.backups", 0, 100))
+                    _int(a["max_bytes"], "audit.max_bytes", 1 << 16, 1 << 30), _int(a["backups"], "audit.backups", 0, 100),
+                    _int(se["max_sessions"], "sessions.max_sessions", 1, 64),
+                    _int(se["max_queued_jobs"], "sessions.max_queued_jobs", 1, 256),
+                    _int(se["idle_ttl_s"], "sessions.idle_ttl_s", 60, 7 * 86400),
+                    _int(se["job_result_ttl_s"], "sessions.job_result_ttl_s", 60, 7 * 86400),
+                    _int(se["tombstone_ttl_s"], "sessions.tombstone_ttl_s", 60, 30 * 86400),
+                    _int(se["max_tombstones"], "sessions.max_tombstones", 1, 100_000))

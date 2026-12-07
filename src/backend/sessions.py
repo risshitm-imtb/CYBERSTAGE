@@ -1,5 +1,7 @@
 """Investigation sessions and jobs (design §4): in-memory, instance-scoped ids, one worker slot, idle TTL,
 tombstones answering 410 with the reload recipe, explicit failed/cancelled job semantics, graceful shutdown.
+Jobs: "ingestion" (one per session) and "timeline" (predictions at many cut times on a ready session). Single
+predictions also run in the worker slot (run_in_slot), so model work never runs concurrently (RF n_jobs = -1).
 
 Session states: queued -> loading -> verifying -> ready | failed; ended sessions become tombstones
 (expired | closed | cancelled). Job states: queued -> running -> done | failed | cancelled.
@@ -142,6 +144,82 @@ class SessionStore:
         self.executor.submit(self._run_ingestion, s, j, work)
         return s
 
+    def ready_session(self, sid):
+        """A ready session (touched), or 409 while it is still being ingested / after its ingestion failed."""
+        s = self.get(sid)
+        if s.state in ACTIVE:
+            raise StoreError(409, "session_not_ready", f"session is {s.state}; poll GET /api/v1/jobs/{s.job_id}",
+                             state=s.state, job_id=s.job_id)
+        if s.state == "failed":
+            raise StoreError(409, "session_failed", "session ingestion failed; create a new session from its recipe",
+                             error=s.error)
+        return s
+
+    def run_in_slot(self, fn):
+        """Submit fn to the worker slot; returns a concurrent.futures.Future."""
+        with self.lock:
+            if self.closing:
+                raise StoreError(503, "not_ready", "server is shutting down")
+
+            def slot():
+                with self.lock:
+                    self.busy = True
+                try:
+                    return fn()
+                finally:
+                    with self.lock:
+                        self.busy = False
+
+            return self.executor.submit(slot)
+
+    def create_timeline(self, sid, total, work):
+        """work(job, session) -> list of prediction envelopes; runs in the worker slot. The session cannot expire
+        meanwhile; deleting it (or shutdown) stops the job at its next cut time."""
+        with self.lock:
+            self.sweep()
+            if self.closing:
+                raise StoreError(503, "not_ready", "server is shutting down")
+            s = self.ready_session(sid)
+            self._check_queue()
+            j = Job(self._new_id(), "timeline", s.session_id, self.clock(), threading.Event(),
+                    progress={"done": 0, "total": total})
+            self.jobs[j.job_id] = j
+            s.active_jobs += 1
+            self.audit("job_state", job_id=j.job_id, kind=j.kind, session_id=s.session_id, state="queued",
+                       total=total)
+        self.executor.submit(self._run_timeline, s, j, work)
+        return j
+
+    def _run_timeline(self, s, j, work):
+        try:
+            with self.lock:
+                if j.cancel.is_set() or self.sessions.get(s.session_id) is not s:
+                    return self._finish(j, "cancelled", error=self._cancel_error())
+                j.state, self.busy = "running", True
+                self.audit("job_state", job_id=j.job_id, kind=j.kind, session_id=j.session_id, state="running")
+            try:
+                predictions = work(j, s)
+            except Cancelled:
+                with self.lock:
+                    self._finish(j, "cancelled", error=self._cancel_error())
+            except JobError as e:
+                with self.lock:
+                    self._finish(j, "failed", error={"code": e.code, "message": str(e)[:500],
+                                                     "retryable": e.retryable, **e.details})
+            except Exception:
+                traceback.print_exc(file=sys.stderr)
+                with self.lock:
+                    self._finish(j, "failed", error={"code": "internal_error",
+                                                     "message": "internal error during the timeline", "retryable": True})
+            else:
+                with self.lock:
+                    self._finish(j, "done", result={"predictions": predictions})
+        finally:
+            with self.lock:
+                self.busy = False
+                s.active_jobs -= 1
+                s.last_used = self.clock()                 # the idle TTL restarts when the job ends
+
     def _check_queue(self):
         if sum(j.state == "queued" for j in self.jobs.values()) >= self.s.max_queued_jobs:
             raise StoreError(429, "job_queue_full", f"at most {self.s.max_queued_jobs} queued jobs")
@@ -151,6 +229,9 @@ class SessionStore:
             s = self.get(sid, touch=False)
             state = "cancelled" if s.state in ACTIVE else "closed"
             s.cancel.set()
+            for j in self.jobs.values():                   # stop this session's timelines at their next cut time
+                if j.session_id == sid and j.kind == "timeline" and j.state in ("queued", "running"):
+                    j.cancel.set()
             self._tombstone(s, state, "deleted by client")
             return {"session_id": sid, "state": state}
 
@@ -254,6 +335,8 @@ class SessionStore:
                 if s.state in ACTIVE:
                     s.cancel.set()
             for j in self.jobs.values():
+                if j.state == "running":
+                    j.cancel.set()
                 if j.state == "queued":
                     j.cancel.set()
                     self._finish(j, "cancelled", error=self._cancel_error())

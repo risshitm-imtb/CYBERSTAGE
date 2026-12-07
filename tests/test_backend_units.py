@@ -7,7 +7,7 @@ from src.backend import settings as st
 BASE = {"host": "127.0.0.1", "port": 8000, "cors_origins": [], "model_id": "rf_recency_v1",
         "max_body_bytes": 65536,
         "sessions": {"max_sessions": 4, "max_queued_jobs": 8, "idle_ttl_s": 3600, "job_result_ttl_s": 3600,
-                     "tombstone_ttl_s": 86400, "max_tombstones": 1000},
+                     "tombstone_ttl_s": 86400, "max_tombstones": 1000, "max_taus_per_timeline": 500},
         "audit": {"path": "logs/backend_audit.jsonl", "max_bytes": 52428800, "backups": 5}}
 
 
@@ -35,7 +35,7 @@ def test_committed_config_is_loopback_only_with_no_origins():
     assert s.allowed_hosts == frozenset({"127.0.0.1:8000", "localhost:8000", "[::1]:8000"})
     assert s.audit_path.endswith("logs/backend_audit.jsonl")
     assert (s.max_sessions, s.max_queued_jobs, s.idle_ttl_s, s.job_result_ttl_s, s.tombstone_ttl_s,
-            s.max_tombstones) == (4, 8, 3600, 3600, 86400, 1000)
+            s.max_tombstones, s.max_taus_per_timeline) == (4, 8, 3600, 3600, 86400, 1000, 500)
 
 
 @pytest.mark.parametrize("host", ["::1", "localhost"])
@@ -78,6 +78,7 @@ BAD = [
     ("sessions zero", with_(sessions_max_sessions=0), "sessions.max_sessions"),
     ("ttl too short", with_(sessions_idle_ttl_s=1), "sessions.idle_ttl_s"),
     ("tombstones bool", with_(sessions_max_tombstones=True), "sessions.max_tombstones"),
+    ("timeline above the design cap", with_(sessions_max_taus_per_timeline=501), "sessions.max_taus_per_timeline"),
 ]
 
 

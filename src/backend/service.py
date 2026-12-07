@@ -1,16 +1,21 @@
-"""Backend use cases (design §5, §7). Phase 4.6.3: session ingestion.
+"""Backend use cases (design §5, §7): session ingestion, predictions and timelines.
 
 Ingestion = integrity before the read -> raw_adapter.read_raw_alerts (Stage 4.5, unchanged; read once, tau=None)
-through hashing openers -> post-read checks -> reload expectations. Nothing here reads labels.csv.
+through hashing openers -> post-read checks -> reload expectations.
+Prediction = Predictor.predict(session frame, tau) of the session's own model (read-once replay: the predictor itself
+excludes alerts at or after tau). Its result is returned unchanged inside an envelope; backend warnings are separate.
+Nothing here reads labels.csv or the reference overlay.
 """
+import hashlib
 import os
 import time
 
 from src.backend.audit import utc_now
-from src.backend.integrity import HashingOpener, IntegrityError, scenario_files, verify_before
+from src.backend.integrity import Cancelled, HashingOpener, IntegrityError, scenario_files, verify_before
 from src.backend.schemas import files_of
 from src.backend.sessions import JobError
 from src.data import raw_manifest as rm
+from src.data.raw_manifest import canonical_json
 from src.predict import raw_adapter as ra
 from src.predict.predictor import InputError
 from src.sequence.bins import SOURCES
@@ -74,3 +79,61 @@ def ingest(manifest, root, session, set_state):
     return {"alerts": al, "report": rep.to_dict(), "integrity": integrity, "data": data, "expect": expect,
             "seconds": round(time.perf_counter() - t0, 3)}
 
+
+
+# --- predictions -----------------------------------------------------------------------------------------------------
+
+def _backend_warnings(session, predictor, result):
+    w = []
+    if session.model["in_sample"]:
+        w.append({"code": "backend.in_sample_model",
+                  "message": "The final model was trained on all eight AIT-ADS scenarios, including this one: the "
+                             "prediction is in-sample and says nothing about generalisation."})
+    rej = session.report["rejected_total"]
+    if rej:
+        w.append({"code": "backend.adapter_records_skipped",
+                  "message": f"{rej} malformed raw records were skipped at ingestion (on_error='skip'); skipped "
+                             "records can change Suricata/Wazuh mirror pairing."})
+    tau, d = result["tau_epoch"], session.data
+    if tau is not None and d["t_first"] is not None and (tau <= d["t_first"] or tau > d["t_last"] + predictor.cap_s):
+        w.append({"code": "backend.tau_outside_ingested_range",
+                  "message": "tau lies at or before the first ingested alert or more than the secs_since_last_alert "
+                             f"cap ({predictor.cap_s} s) after the last one. Informational: the result is unchanged."})
+    return w
+
+
+def predict(predictor, session, frame, tau, request_id, audit, job_id=None):
+    """One prediction envelope. Predictor.InputError (invalid tau) propagates to the caller."""
+    result = predictor.predict(frame, tau=tau).to_dict()
+    i = session.integrity
+    env = {"request_id": request_id, "session_id": session.session_id, "scenario": session.recipe["scenario"],
+           "model_selection": {k: session.model[k] for k in ("key", "selection", "in_sample")},
+           "inputs": {"replay": "read_once", "adapter_on_error": session.recipe["on_error"],
+                      "adapter_rejected_total": session.report["rejected_total"],
+                      "manifest_sha256": i["manifest_sha256"],
+                      "files_sha256": {n: f["sha256"] for n, f in i["files"].items()}},
+           "result": result,
+           "backend_warnings": _backend_warnings(session, predictor, result)}
+    p, c = result["prediction"] or {}, result["confidence"] or {}
+    audit("prediction", request_id=request_id, job_id=job_id, session_id=session.session_id,
+          scenario=session.recipe["scenario"], model_key=session.model["key"], model_id=session.model["model_id"],
+          training_commit=session.model["training_commit"], manifest_sha256=i["manifest_sha256"],
+          files_sha256=env["inputs"]["files_sha256"], tau_epoch=result["tau_epoch"], status=result["status"],
+          predicted=p, top_vote_share={t: c[t]["top_vote_share"] for t in p},
+          warnings=[x["code"] for x in result["warnings"]], backend_warnings=[x["code"] for x in env["backend_warnings"]],
+          result_sha256=hashlib.sha256(canonical_json(result)).hexdigest())
+    return env
+
+
+def timeline(predictor, session, frame, taus, request_id, audit, job):
+    """Predictions at every tau, in request order; fails fast on the first invalid tau; stops when cancelled."""
+    out = []
+    for k, tau in enumerate(taus):
+        if job.cancel.is_set():
+            raise Cancelled
+        try:
+            out.append(predict(predictor, session, frame, tau, request_id, audit, job_id=job.job_id))
+        except InputError as e:
+            raise JobError("invalid_input", f"taus[{k}]: {e}", index=k) from None
+        job.progress = {"done": k + 1, "total": len(taus)}
+    return out

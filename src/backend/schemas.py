@@ -107,3 +107,34 @@ def session_request(obj, scenarios):
             raise _bad(f"expect.files_sha256 must map exactly {list(files_of(sc))} to SHA-256 hex digests")
         recipe["expect"] = {k: (dict(v) if isinstance(v, dict) else v) for k, v in e.items()}
     return recipe
+
+
+MAX_TAU_CHARS = 64
+
+
+def _tau(v, what, allow_null):
+    """A cut time is passed to Predictor.predict unchanged (its parse_time is the only domain validator); here only
+    the JSON type and size are checked."""
+    if v is None and allow_null:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float, str)):
+        raise _bad(f"{what} must be epoch seconds or an ISO-8601 string with offset"
+                   + (" or null" if allow_null else ""))
+    if isinstance(v, str) and len(v) > MAX_TAU_CHARS:
+        raise _bad(f"{what} is longer than {MAX_TAU_CHARS} characters")
+    return v
+
+
+def prediction_request(obj):
+    """POST /sessions/{sid}/predictions body -> tau (None = the predictor's default, just after the last alert)."""
+    _keys(obj, {"tau"}, "prediction request")
+    return _tau(obj.get("tau"), "tau", allow_null=True)
+
+
+def timeline_request(obj, max_taus):
+    """POST /sessions/{sid}/timelines body -> list of 1..max_taus cut times, in request order."""
+    _keys(obj, {"taus"}, "timeline request")
+    taus = obj.get("taus")
+    if not isinstance(taus, list) or not 1 <= len(taus) <= max_taus:
+        raise _bad(f"taus must be a list of 1 to {max_taus} cut times")
+    return [_tau(v, f"taus[{i}]", allow_null=False) for i, v in enumerate(taus)]

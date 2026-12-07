@@ -13,7 +13,7 @@ SETTINGS_PATH = os.path.join(ROOT, "configs", "backend.yaml")
 LOOPBACK = ("127.0.0.1", "::1", "localhost")
 KEYS = {"host", "port", "cors_origins", "model_id", "max_body_bytes", "sessions", "audit"}
 SESSION_KEYS = {"max_sessions", "max_queued_jobs", "idle_ttl_s", "job_result_ttl_s", "tombstone_ttl_s",
-                "max_tombstones"}
+                "max_tombstones", "max_taus_per_timeline"}
 AUDIT_KEYS = {"path", "max_bytes", "backups"}
 _ORIGIN = re.compile(r"https?://(127\.0\.0\.1|localhost|\[::1\]):([0-9]{1,5})")
 
@@ -38,6 +38,7 @@ class Settings:
     job_result_ttl_s: int = 3600
     tombstone_ttl_s: int = 86400
     max_tombstones: int = 1000
+    max_taus_per_timeline: int = 500
 
     @property
     def allowed_hosts(self):
@@ -96,4 +97,5 @@ def load_settings(path=SETTINGS_PATH):
                     _int(se["idle_ttl_s"], "sessions.idle_ttl_s", 60, 7 * 86400),
                     _int(se["job_result_ttl_s"], "sessions.job_result_ttl_s", 60, 7 * 86400),
                     _int(se["tombstone_ttl_s"], "sessions.tombstone_ttl_s", 60, 30 * 86400),
-                    _int(se["max_tombstones"], "sessions.max_tombstones", 1, 100_000))
+                    _int(se["max_tombstones"], "sessions.max_tombstones", 1, 100_000),
+                    _int(se["max_taus_per_timeline"], "sessions.max_taus_per_timeline", 1, 500))

@@ -1,5 +1,5 @@
 """Stage 4.6 backend HTTP app (design §3, §6, §9, §11). Endpoints 1-8 and 12: health, status, model, scenarios,
-sessions (create / list / get / delete) and jobs.
+sessions (create / list / get / delete), jobs, and endpoints 10-11: predictions and timelines.
 
 Request path: Guard (request id, exact Host allowlist, exact Origin allowlist, JSON-only POST, body limit, security
 headers, audit, generic 500) -> CORSMiddleware (credential-free, exact origins) -> routes.
@@ -23,12 +23,14 @@ from src.backend.audit import AuditLog, utc_now
 from src.backend import service
 from src.backend.integrity import scenario_files
 from src.backend.models import ModelSet
-from src.backend.schemas import RequestError, parse_json, session_request
+from src.backend.schemas import RequestError, parse_json, prediction_request, session_request, timeline_request
+from src.backend.integrity import Cancelled
 from src.backend.sessions import SessionStore, StoreError, job_view, session_view, tombstone_view
 from src.backend.settings import load_settings
 from src.data import raw_manifest as rm
 from src.data.labels import load_config
 from src.predict import artifacts as art
+from src.predict.predictor import InputError
 
 API = "/api/v1"
 BODY_METHODS = ("POST", "PUT", "PATCH")
@@ -250,6 +252,43 @@ async def get_job(request):
         return JSONResponse(job_view(st.get_job(request.path_params["jid"])))
 
 
+async def create_prediction(request):
+    """Endpoint 10: one prediction at tau with the session's own model, in the worker slot."""
+    rt = _require_ready(request)
+    tau = prediction_request(parse_json(await request.body()))
+    with rt.store.lock:
+        s = rt.store.ready_session(request.path_params["sid"])
+        frame = s.alerts
+    predictor = rt.models.predictors[s.model["key"]]                 # fixed at session creation; no fallback
+    rid = request.scope["state"]["request_id"]
+    fut = rt.store.run_in_slot(lambda: service.predict(predictor, s, frame, tau, rid, rt.event))
+    try:
+        return JSONResponse(await asyncio.wrap_future(fut))
+    except InputError as e:
+        raise RequestError(422, "invalid_input", str(e)) from None
+    except asyncio.CancelledError:
+        if fut.cancelled():                                            # dropped from the slot by shutdown
+            raise StoreError(503, "not_ready", "server is shutting down") from None
+        raise
+
+
+async def create_timeline(request):
+    """Endpoint 11: predictions at 1..max_taus_per_timeline cut times as a background job (202 + job)."""
+    rt = _require_ready(request)
+    taus = timeline_request(parse_json(await request.body()), rt.settings.max_taus_per_timeline)
+    rid = request.scope["state"]["request_id"]
+
+    def work(job, s):
+        frame = s.alerts
+        if frame is None:                                              # deleted before the job started
+            raise Cancelled
+        return service.timeline(rt.models.predictors[s.model["key"]], s, frame, taus, rid, rt.event, job)
+
+    j = rt.store.create_timeline(request.path_params["sid"], len(taus), work)
+    with rt.store.lock:
+        return JSONResponse(job_view(j), status_code=202)
+
+
 async def _domain_error(request, exc):
     return error(request.scope, exc.status, exc.code, str(exc), **getattr(exc, "details", {}))
 
@@ -298,6 +337,8 @@ def create_app(settings=None, models_dir=None, manifest_path=None, data_root=Non
                 Route(f"{API}/sessions", list_sessions, methods=["GET"]),
                 Route(f"{API}/sessions/{{sid}}", get_session, methods=["GET"]),
                 Route(f"{API}/sessions/{{sid}}", delete_session, methods=["DELETE"]),
+                Route(f"{API}/sessions/{{sid}}/predictions", create_prediction, methods=["POST"]),
+                Route(f"{API}/sessions/{{sid}}/timelines", create_timeline, methods=["POST"]),
                 Route(f"{API}/jobs/{{jid}}", get_job, methods=["GET"])],
         middleware=[Middleware(Guard, rt=rt),
                     Middleware(CORSMiddleware, allow_origins=list(s.cors_origins), allow_credentials=False,

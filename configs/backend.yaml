@@ -14,6 +14,7 @@ sessions:
   job_result_ttl_s: 3600
   tombstone_ttl_s: 86400           # how long an ended session/job still answers 410 (with its recipe)
   max_tombstones: 1000
+  max_taus_per_timeline: 500       # cut times per timeline job
 audit:
   path: logs/backend_audit.jsonl   # relative to the repository root; git-ignored
   max_bytes: 52428800              # rotate at 50 MB

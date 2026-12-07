@@ -1,6 +1,7 @@
 # Stage 4.6 — Backend Architecture and API Design (revision 2)
 
-Status: **design approved subject to the revisions below; not implemented.**
+Status: **approved and implemented** (Phases 4.6.1–4.6.6: commits `081a809`, `b4a4b40`, `7f384f3`, `254e63f`,
+`d836696` and the Phase 4.6.6 hardening/docs commit). API reference: `docs/api.md`.
 Base: `771d03d` (Stage 4.5, committed separately as required by D0) on top of `75a6173` (Stage 4.4).
 
 Every "exists now" statement was checked against the repository on 2026-12-02. Every number was measured on this

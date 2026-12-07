@@ -1,0 +1,231 @@
+# Backend API reference (Stage 4.6)
+
+This is a local HTTP/JSON API. It replays the 8 AIT-ADS scenarios from integrity-verified raw files and predicts
+the **next attack action** and the **next stage** at analyst-chosen cut times τ, using the frozen `rf_recency_v1`
+models.
+
+- **Design and rationale:** `reports/stage4_6_backend_design.md`.
+- **Tests that keep this page in sync with the code:** `tests/test_backend_docs.py`.
+
+**Precondition:** the model assumes an attack step is already in progress. It is **not an attack detector**. Vote
+shares are not calibrated probabilities.
+
+## Run
+
+```
+python -m src.data.raw_manifest verify          # optional: re-hash the full raw-data trust chain (~10 s)
+python -m src.backend                           # http://127.0.0.1:8000, settings in configs/backend.yaml
+```
+
+- **Localhost only.** `host` must be `127.0.0.1`, `::1` or `localhost`; any other value refuses to start. There is
+  no authentication in version 1.
+- **Browser access.** A dashboard can call the API only if its exact origin is listed in `cors_origins`, for example
+  `http://127.0.0.1:5173`.
+- **Startup.** All 9 models (`final` and `fold:<scenario>` for 8 scenarios) are verified and loaded at startup. If
+  any model or the raw-data manifest fails verification, `/status` reports `ready: false`, and every data or model
+  endpoint answers `503 not_ready`.
+
+## Conventions
+
+- **Base path** `/api/v1`. Request and response bodies are UTF-8 JSON.
+- **POST bodies** must be `Content-Type: application/json` and at most 64 KiB.
+- **Strict JSON.** Requests are rejected for unknown keys, duplicate keys, `NaN`/`Infinity`, nesting deeper than 16
+  and integers longer than 30 digits.
+- **Times** are UTC epoch seconds. A cut time τ may also be an ISO-8601 string **with** an offset, e.g.
+  `"2022-01-24T05:00:00+00:00"`. τ is passed unchanged to the predictor, which decides whether it is valid.
+- **Response headers** on every response: `X-Request-ID`, `X-Instance-ID`, `Cache-Control: no-store` and
+  `X-Content-Type-Options: nosniff`.
+- **Ids.** `session_id` and `job_id` are `<instance_id>.<token>`. After a server restart, old ids answer
+  `410 *_lost_on_restart`.
+- **Errors.** Every error has this body:
+  `{"error": {"code", "message", "request_id", "details"?}}`. Messages are at most 500 characters and contain no
+  IPs and no tracebacks.
+
+## Endpoints
+
+| Method | Path | Purpose | Success |
+|---|---|---|---|
+| GET | `/api/v1/health` | Liveness | 200 |
+| GET | `/api/v1/status` | Instance id, readiness, models, raw-data manifest, session and job counts, worker slot | 200 |
+| GET | `/api/v1/model` | Model set metadata, classes, precondition, vote-share note | 200 |
+| GET | `/api/v1/scenarios` | The 8 scenarios with their manifest SHA-256, bytes, lines and file presence | 200 |
+| POST | `/api/v1/sessions` | Create a session, or reload one from its recipe; starts an ingestion job | 202 |
+| GET | `/api/v1/sessions` | Live sessions and the most recent 50 tombstones | 200 |
+| GET | `/api/v1/sessions/{sid}` | Session detail: state, recipe, model, integrity, data summary, ingestion report | 200 |
+| DELETE | `/api/v1/sessions/{sid}` | Close a session (cancels its jobs); leaves a tombstone | 200 |
+| POST | `/api/v1/sessions/{sid}/predictions` | One prediction at τ | 200 |
+| POST | `/api/v1/sessions/{sid}/timelines` | Predictions at 1–500 cut times, as a job | 202 |
+| GET | `/api/v1/jobs/{jid}` | Job state, progress, result or error | 200 |
+| GET | `/api/v1/reference/{scenario}` | Reference-only ground truth; off unless `evaluation_overlay: true` | 200 |
+
+### Sessions
+
+```jsonc
+// POST /api/v1/sessions                     (a reload sends the full recipe, including "expect")
+{ "scenario": "russellmitchell",             // required; one of GET /scenarios
+  "model": "held_out",                       // "held_out" (default: the LOSO model that never saw this scenario)
+                                             // | "final" (trained on all 8; every prediction is flagged in-sample)
+  "on_error": "raise",                       // "raise" (default: a malformed raw line fails ingestion) | "skip"
+  "expect": { "model_id": "…", "training_commit": "…", "raw_data_manifest_sha256": "…",
+              "files_sha256": { "<sc>_wazuh.json": "…", "<sc>_aminer.json": "…", "<sc>.yaml": "…" } } }
+```
+
+**Ingestion** runs in the background.
+1. **Before the read.** The scenario's two raw alert files and its server config are re-hashed against
+   `configs/raw_data_manifest.json`.
+2. **The read.** The Stage 4.5 adapter reads the files once, through openers that hash every byte as it is read.
+3. **Ready.** The session becomes `ready` only if every hash, size and line count matches. Otherwise it becomes
+   `failed`, and no alert data is kept.
+
+**Session states:** `queued → loading → verifying → ready | failed`. Ended sessions become tombstones (`expired`,
+`closed` or `cancelled`), which answer 410 with the **recipe**.
+
+**Expiry.** A ready or failed session expires after `idle_ttl_s` (1 h) without a request naming it, but never while
+one of its timelines is queued or running.
+
+**Reload.** Send `POST /sessions` with the recipe. If the recipe contains `expect`, the new session becomes ready
+only if its file hashes, manifest hash, `model_id` and `training_commit` are all identical. Otherwise it fails with
+`reload_mismatch`.
+
+### Predictions
+
+```jsonc
+// POST /api/v1/sessions/{sid}/predictions
+{ "tau": 1642996000.0 }                       // optional; null/absent = just after the last alert
+
+// 200 response (the same object is each item of a timeline result)
+{ "request_id": "…", "session_id": "…", "scenario": "russellmitchell",
+  "model_selection": { "key": "fold:russellmitchell", "selection": "held_out", "in_sample": false },
+  "inputs": { "replay": "read_once", "adapter_on_error": "raise", "adapter_rejected_total": 0,
+              "manifest_sha256": "…", "files_sha256": { … } },
+  "result": { … },                            // Predictor.predict(...).to_dict(), unchanged (see below)
+  "backend_warnings": [ { "code": "backend.…", "message": "…" } ] }
+```
+
+**The `result` object** is the frozen Stage 4.4 predictor's own output (`src/predict/predictor.py`):
+- `model`: `model_id`, `model`, `held_out_scenario`, `trained_on_scenarios`, `training_commit`;
+- `tau_utc`, `tau_epoch`, `precondition`;
+- `status`: `ok` | `abstained`;
+- `prediction`: `{next_action, next_stage}`;
+- `distribution`: per target, a list of `{class, vote_share}` sorted by vote share;
+- `confidence`: per target `{top_vote_share, margin_to_second}`, plus `note` and `heldout_reliability` (`null`);
+- `evidence`;
+- `warnings`;
+- `consistency`.
+
+**Causality.** Only alerts before τ are used. Later alerts in the session are counted in
+`evidence.ignored_future_alerts` and change nothing else.
+
+**Abstention.** If there are no alerts before τ, the result is `status: "abstained"`, returned as **200**.
+
+**Timelines.**
+- **Request:** `{"taus": [τ1, τ2, …]}` with 1–500 items, none of them null.
+- **Response:** 202 with a job. Poll `GET /jobs/{jid}`.
+- **Result:** `{"predictions": [envelope, …]}` in request order. Each envelope is identical to the single
+  prediction at the same τ.
+- **Fail-fast.** The first invalid τ fails the job with `invalid_input` and `details.index`. No partial results are
+  returned.
+- **Cancellation.** Deleting the session, or shutting down the server, stops the job at its next cut time.
+
+**Job states:** `queued → running → done | failed | cancelled`. A job's `progress` is `{done, total}`, and its
+`error` is `{code, message, retryable, …}`. Finished jobs expire after `job_result_ttl_s` (1 h).
+
+### Reference overlay (ground truth, comparison only)
+
+`GET /api/v1/reference/{scenario}` returns:
+- `reference_only: true` and `labels_sha256`;
+- `steps`: `[{attack, stage, case, start, end}]`;
+- `checkpoints`: `[{current_action, current_stage, checkpoint, tau, step_start, next_action, next_stage}]`. These
+  are the Phase 3C cut times at 25 %, 50 % and 75 % of each annotated step.
+
+**Separation from prediction.**
+- `labels.csv` is verified against the manifest before and after each read.
+- It is read only by `src/backend/overlay.py`.
+- Nothing from the overlay ever reaches ingestion or prediction.
+- With the overlay off (the default), `labels.csv` is never opened.
+
+## Error codes (HTTP)
+
+| Code | HTTP | When |
+|---|---|---|
+| `invalid_json` | 400 | Body is not valid strict JSON |
+| `invalid_request` | 400 | Unknown key, wrong type, bad id, too many cut times, invalid `Content-Length`, … |
+| `invalid_host` | 400 | `Host` header is not exactly `127.0.0.1:<port>`, `localhost:<port>` or `[::1]:<port>` (DNS-rebinding defence) |
+| `origin_forbidden` | 403 | `Origin` header present and not exactly in `cors_origins` (every method) |
+| `not_found` | 404 | No such endpoint |
+| `unknown_scenario` | 404 | Scenario is not one of the 8 configured scenarios |
+| `session_not_found` | 404 | No such session in this server instance |
+| `job_not_found` | 404 | No such job in this server instance |
+| `method_not_allowed` | 405 | Wrong method for the endpoint |
+| `session_not_ready` | 409 | Session still `queued`, `loading` or `verifying` |
+| `session_failed` | 409 | Session ingestion failed (`details.error`) |
+| `session_expired` | 410 | Session expired; `details.recipe` reloads it |
+| `session_closed` | 410 | Session deleted or cancelled; `details.recipe` reloads it |
+| `session_lost_on_restart` | 410 | Session id from an earlier server instance |
+| `job_expired` | 410 | Job result expired |
+| `job_lost_on_restart` | 410 | Job id from an earlier server instance |
+| `body_too_large` | 413 | Body over `max_body_bytes` (64 KiB) |
+| `unsupported_media_type` | 415 | POST body not `application/json` |
+| `invalid_input` | 422 | The predictor rejected τ (e.g. timezone-naive, epoch milliseconds, out of range) |
+| `session_limit` | 429 | `max_sessions` live sessions already exist |
+| `job_queue_full` | 429 | `max_queued_jobs` jobs already queued |
+| `not_ready` | 503 | Models or raw-data manifest failed verification, or the server is shutting down |
+| `overlay_disabled` | 503 | Reference overlay is off |
+| `overlay_integrity_mismatch` | 503 | `labels.csv` does not match the trusted manifest |
+| `internal_error` | 500 | Unexpected error (details only in the server log and the audit log, under `request_id`) |
+
+## Error codes (jobs)
+
+These are returned in `GET /jobs/{jid}` → `error`, and in a failed session's `error`.
+
+| Code | Job | Retryable | When |
+|---|---|---|---|
+| `raw_file_missing` | ingestion | no | A raw file or server config is missing |
+| `integrity_mismatch` | ingestion | no | A raw file's size or SHA-256 differs from the manifest, or it is not a regular file inside the data root |
+| `server_config_mismatch` | ingestion | no | The server config differs from the manifest |
+| `read_changed_during_ingestion` | ingestion | no | The bytes the adapter read differ from the verified file |
+| `line_count_mismatch` | ingestion | no | Adapter line counts differ from the manifest (backstop) |
+| `adapter_input_error` | ingestion | no | Malformed raw line under `on_error: "raise"` (message names `file:line`) |
+| `reload_mismatch` | ingestion | no | Reload `expect` differs (`details.differs`) |
+| `invalid_input` | timeline | no | A cut time was rejected by the predictor (`details.index`) |
+| `session_closed` | both | yes | Session deleted before the job finished |
+| `cancelled_by_shutdown` | both | yes | Server shut down |
+| `internal_error` | both | yes | Unexpected error |
+
+## Warning codes
+
+These are passed through verbatim in `result.warnings`, produced by the predictor:
+
+| Code | Meaning |
+|---|---|
+| `no_evidence` | No usable alerts before τ: abstained |
+| `stage_action_disagreement` | The predicted action implies a different stage than the stage model predicts; both are reported |
+| `future_alerts_ignored` | Alerts at or after τ were ignored |
+| `history_shorter_than_recency_horizon` | Input covers less than the 7200 s recency horizon |
+| `secs_since_last_alert_capped` | The last alert is at or beyond the 3600 s feature cap |
+| `unknown_alert_types` | Alert types outside the model vocabulary fed UNK features |
+| `unmapped_hosts` | Alerts from hosts whose role has no own feature column |
+| `detector_not_observed:<source>` | No alerts from that detector (`wazuh`, `suricata` or `aminer`) before τ |
+
+These are added by the backend in `backend_warnings` and never change `result`:
+
+| Code | Meaning |
+|---|---|
+| `backend.in_sample_model` | The session uses the final model, which was trained on this scenario |
+| `backend.adapter_records_skipped` | Malformed raw records were skipped at ingestion (`on_error: "skip"`) |
+| `backend.tau_outside_ingested_range` | τ ≤ the first alert, or more than the 3600 s cap after the last one (informational) |
+
+## Audit and reproducibility
+
+The audit log `logs/backend_audit.jsonl` is append-only and rotated at 50 MB, keeping 5 files.
+- **Format:** each line is canonical JSON (sorted keys, no whitespace).
+- **Events:** `startup`, `shutdown`, `request`, `session_state`, `job_state`, `prediction` and `reference_read`.
+- **Never logged:** request bodies, IPs, alert rows and label contents.
+
+**Replaying a prediction offline.** Each `prediction` record holds the model, the input file hashes, `tau_epoch` and
+`result_sha256`, the SHA-256 of `canonical_json(result)`. To check it:
+1. Verify the files against the recorded hashes.
+2. Run `raw_adapter.read_raw_alerts`.
+3. Run `Predictor.load(fold=…).predict(…, tau_epoch)`.
+
+The result must have the same `result_sha256`. `tests/test_backend_predictions.py` checks this.

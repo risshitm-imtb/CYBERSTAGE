@@ -7,6 +7,8 @@ port: 8000
 cors_origins: []
 model_id: rf_recency_v1
 max_body_bytes: 65536
+# Reference-only ground-truth overlay (GET /api/v1/reference/{scenario}). Off: labels.csv is never opened.
+evaluation_overlay: false
 sessions:
   max_sessions: 4                  # live sessions (tombstones not counted); a wilson frame is ~35 MB
   max_queued_jobs: 8

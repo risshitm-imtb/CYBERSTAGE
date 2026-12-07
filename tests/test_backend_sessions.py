@@ -57,7 +57,7 @@ def scenario_records(i):
     return w, [amr("apache_status", t0), amr("apache_status", t0 + 60)]
 
 
-def make_root(root, bad_line_in=None):
+def make_root(root, bad_line_in=None, labels=b"scenario,attack,start,end\n"):
     members = {}
     for i, sc in enumerate(SC):
         w, a = scenario_records(i)
@@ -69,7 +69,6 @@ def make_root(root, bad_line_in=None):
     with zipfile.ZipFile(root / rm.ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         for n, d in members.items():
             z.writestr(n, d)
-    labels = b"scenario,attack,start,end\n"
     put(root, rm.LABELS, labels)
     rows = ["file,git_blob_sha1,commit,url"]
     for sc in SC:

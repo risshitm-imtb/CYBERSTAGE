@@ -1,5 +1,6 @@
 """Stage 4.6 backend HTTP app (design §3, §6, §9, §11). Endpoints 1-8 and 12: health, status, model, scenarios,
-sessions (create / list / get / delete), jobs, and endpoints 10-11: predictions and timelines.
+sessions (create / list / get / delete), jobs, endpoints 10-11: predictions and timelines, and endpoint 13: the
+reference-only ground-truth overlay (overlay.py; kept apart from every prediction path).
 
 Request path: Guard (request id, exact Host allowlist, exact Origin allowlist, JSON-only POST, body limit, security
 headers, audit, generic 500) -> CORSMiddleware (credential-free, exact origins) -> routes.
@@ -20,10 +21,11 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from src.backend.audit import AuditLog, utc_now
-from src.backend import service
+from src.backend import overlay, service
 from src.backend.integrity import scenario_files
 from src.backend.models import ModelSet
-from src.backend.schemas import RequestError, parse_json, prediction_request, session_request, timeline_request
+from src.backend.schemas import (SCENARIO, RequestError, parse_json, prediction_request, session_request,
+                                 timeline_request)
 from src.backend.integrity import Cancelled
 from src.backend.sessions import SessionStore, StoreError, job_view, session_view, tombstone_view
 from src.backend.settings import load_settings
@@ -289,6 +291,24 @@ async def create_timeline(request):
         return JSONResponse(job_view(j), status_code=202)
 
 
+async def reference(request):
+    """Endpoint 13: ground truth for comparison only. Off by default; when off, labels.csv is never opened."""
+    rt = request.app.state.runtime
+    if not rt.settings.evaluation_overlay:
+        raise StoreError(503, "overlay_disabled", "the reference overlay is disabled (evaluation_overlay: false)")
+    sc = request.path_params["scenario"]
+    if not SCENARIO.fullmatch(sc):
+        raise RequestError(400, "invalid_request", "scenario must be a scenario name")
+    if not rt.manifest["ok"]:
+        raise StoreError(503, "not_ready", rt.not_ready_reason())
+    if sc not in rt.manifest_obj["scenarios"]:
+        raise RequestError(404, "unknown_scenario", f"unknown scenario {sc!r}")
+    out = overlay.reference(rt.manifest_obj, rt.data_root, sc)
+    rt.event("reference_read", request_id=request.scope["state"]["request_id"], scenario=sc,
+             labels_sha256=out["labels_sha256"], steps=len(out["steps"]), checkpoints=len(out["checkpoints"]))
+    return JSONResponse(out)
+
+
 async def _domain_error(request, exc):
     return error(request.scope, exc.status, exc.code, str(exc), **getattr(exc, "details", {}))
 
@@ -339,11 +359,13 @@ def create_app(settings=None, models_dir=None, manifest_path=None, data_root=Non
                 Route(f"{API}/sessions/{{sid}}", delete_session, methods=["DELETE"]),
                 Route(f"{API}/sessions/{{sid}}/predictions", create_prediction, methods=["POST"]),
                 Route(f"{API}/sessions/{{sid}}/timelines", create_timeline, methods=["POST"]),
-                Route(f"{API}/jobs/{{jid}}", get_job, methods=["GET"])],
+                Route(f"{API}/jobs/{{jid}}", get_job, methods=["GET"]),
+                Route(f"{API}/reference/{{scenario}}", reference, methods=["GET"])],
         middleware=[Middleware(Guard, rt=rt),
                     Middleware(CORSMiddleware, allow_origins=list(s.cors_origins), allow_credentials=False,
                                allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"], max_age=600)],
-        exception_handlers={404: _not_found, 405: _not_allowed, StoreError: _domain_error, RequestError: _domain_error},
+        exception_handlers={404: _not_found, 405: _not_allowed, StoreError: _domain_error, RequestError: _domain_error,
+                            overlay.OverlayError: _domain_error},
         lifespan=lifespan)
     app.state.runtime, app.state.settings, app.state.instance_id, app.state.models = rt, s, rt.instance_id, rt.models
     app.state.sessions = rt.store

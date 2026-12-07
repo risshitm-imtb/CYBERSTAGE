@@ -11,7 +11,7 @@ from src.predict.artifacts import MODEL_ID, load_yaml_strict
 
 SETTINGS_PATH = os.path.join(ROOT, "configs", "backend.yaml")
 LOOPBACK = ("127.0.0.1", "::1", "localhost")
-KEYS = {"host", "port", "cors_origins", "model_id", "max_body_bytes", "sessions", "audit"}
+KEYS = {"host", "port", "cors_origins", "model_id", "max_body_bytes", "evaluation_overlay", "sessions", "audit"}
 SESSION_KEYS = {"max_sessions", "max_queued_jobs", "idle_ttl_s", "job_result_ttl_s", "tombstone_ttl_s",
                 "max_tombstones", "max_taus_per_timeline"}
 AUDIT_KEYS = {"path", "max_bytes", "backups"}
@@ -39,6 +39,7 @@ class Settings:
     tombstone_ttl_s: int = 86400
     max_tombstones: int = 1000
     max_taus_per_timeline: int = 500
+    evaluation_overlay: bool = False
 
     @property
     def allowed_hosts(self):
@@ -81,6 +82,8 @@ def load_settings(path=SETTINGS_PATH):
             raise SettingsError(f"cors_origins: {x!r} is not an exact loopback origin like http://127.0.0.1:5173")
     if not (isinstance(cfg["model_id"], str) and MODEL_ID.fullmatch(cfg["model_id"])):
         raise SettingsError(f"model_id: invalid {cfg['model_id']!r}")
+    if type(cfg["evaluation_overlay"]) is not bool:
+        raise SettingsError(f"evaluation_overlay must be true or false, got {cfg['evaluation_overlay']!r}")
     se = cfg["sessions"]
     _keys(se, SESSION_KEYS, "sessions")
     a = cfg["audit"]
@@ -98,4 +101,5 @@ def load_settings(path=SETTINGS_PATH):
                     _int(se["job_result_ttl_s"], "sessions.job_result_ttl_s", 60, 7 * 86400),
                     _int(se["tombstone_ttl_s"], "sessions.tombstone_ttl_s", 60, 30 * 86400),
                     _int(se["max_tombstones"], "sessions.max_tombstones", 1, 100_000),
-                    _int(se["max_taus_per_timeline"], "sessions.max_taus_per_timeline", 1, 500))
+                    _int(se["max_taus_per_timeline"], "sessions.max_taus_per_timeline", 1, 500),
+                    cfg["evaluation_overlay"])

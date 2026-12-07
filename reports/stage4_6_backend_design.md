@@ -392,8 +392,8 @@ validator, and its `InputError` maps to 422.
   "note": "Ground truth from labels.csv for comparison only. It is never an input to ingestion or prediction.",
   "labels_sha256": "633e09b4…",
   "steps": [ { "attack": "network_scans", "stage": "RECON", "case": "A", "start": …, "end": … }, … ],
-  "checkpoints": [ { "current_action": "…", "checkpoint": 0.25, "tau": …, "next_action": "…",
-                     "next_stage": "…" }, … ] }
+  "checkpoints": [ { "current_action": "…", "current_stage": "…", "checkpoint": 0.25, "tau": …,
+                     "step_start": …, "next_action": "…", "next_stage": "…" }, … ] }
 ```
 
 **Model metadata** (`/model`) includes:

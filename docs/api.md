@@ -47,7 +47,7 @@ python -m src.backend                           # http://127.0.0.1:8000, setting
 |---|---|---|---|
 | GET | `/api/v1/health` | Liveness | 200 |
 | GET | `/api/v1/status` | Instance id, readiness, models, raw-data manifest, session and job counts, worker slot | 200 |
-| GET | `/api/v1/model` | Model set metadata, classes, precondition, vote-share note | 200 |
+| GET | `/api/v1/model` | Model set metadata, classes, precondition, vote-share note, reliability tables | 200 |
 | GET | `/api/v1/scenarios` | The 8 scenarios with their manifest SHA-256, bytes, lines and file presence | 200 |
 | POST | `/api/v1/sessions` | Create a session, or reload one from its recipe; starts an ingestion job | 202 |
 | GET | `/api/v1/sessions` | Live sessions and the most recent 50 tombstones | 200 |
@@ -108,7 +108,8 @@ only if its file hashes, manifest hash, `model_id` and `training_commit` are all
 - `status`: `ok` | `abstained`;
 - `prediction`: `{next_action, next_stage}`;
 - `distribution`: per target, a list of `{class, vote_share}` sorted by vote share;
-- `confidence`: per target `{top_vote_share, margin_to_second}`, plus `note` and `heldout_reliability` (`null`);
+- `confidence`: per target `{top_vote_share, margin_to_second}`, plus `note` and `heldout_reliability` (see
+  *Held-out reliability bands* below);
 - `evidence`;
 - `warnings`;
 - `consistency`.
@@ -129,6 +130,41 @@ only if its file hashes, manifest hash, `model_id` and `training_commit` are all
 
 **Job states:** `queued → running → done | failed | cancelled`. A job's `progress` is `{done, total}`, and its
 `error` is `{code, message, retryable, …}`. Finished jobs expire after `job_result_ttl_s` (1 h).
+
+### Held-out reliability bands (`confidence.heldout_reliability`)
+
+**What a band says.** For an `ok` result, each target's top vote share falls into a fixed band:
+`low` (< 0.6), `mid` (0.6–0.8) or `high` (≥ 0.8), after rounding to 6 decimals. The edges were chosen after the data
+was inspected. The field then reports how often predictions in that band were correct on the **186 pre-registered
+Phase 3C checkpoints**:
+- `n` and `correct`;
+- `accuracy`;
+- `ci95`, from a scenario-cluster bootstrap with 2,000 replicates and seed 20261129;
+- `scenarios_with_data`;
+- `small_sample`: `true` when n < 30 or fewer than 4 scenarios contribute.
+
+**Which checkpoints.**
+- **Fold model `fold:X`** (the default `held_out` session): the 7 scenarios **other than X**. Each was predicted by
+  a model that had not seen it, so the band describes the training *procedure* on other scenarios. It is not fold
+  model X's own held-out score.
+- **Final model:** all 8 scenarios, `kind: "procedure_all_scenarios"`, `held_out_for_this_model: false`. The final
+  model has **no** held-out data, and these numbers are not its reliability.
+
+**What a band is not.** It is empirical historical accuracy, **not a calibrated probability** and not the
+probability that this prediction is correct. Intervals from 7–8 scenario clusters are approximate and can
+under-cover.
+
+**Unavailable cases.**
+- **No reliability artifact:** `{"available": false, "reason": "no_reliability_artifact"}` and the warning
+  `heldout_reliability_unavailable`.
+- **Empty band:** that target's entry is `available: false` with reason `no_heldout_checkpoints_in_band`.
+- **Invalid artifact:** it blocks model loading, so `/status` reports `ready: false` and every data or model
+  endpoint answers `503 not_ready`.
+- **Abstained results** have `confidence: null`.
+
+**`GET /api/v1/model` → `reliability`.** Either the full artifact view (`available`, `reliability_sha256`, `method`,
+`source`, `build_environment`, `model_files_sha256`, all 9 `tables`, `note`), or `{"available": false, …}`.
+Design: `reports/stage4_7_reliability_design.md`.
 
 ### Reference overlay (ground truth, comparison only)
 
@@ -206,6 +242,7 @@ These are passed through verbatim in `result.warnings`, produced by the predicto
 | `unknown_alert_types` | Alert types outside the model vocabulary fed UNK features |
 | `unmapped_hosts` | Alerts from hosts whose role has no own feature column |
 | `detector_not_observed:<source>` | No alerts from that detector (`wazuh`, `suricata` or `aminer`) before τ |
+| `heldout_reliability_unavailable` | No `reliability.json` for this model set: no reliability band (prediction unaffected) |
 
 These are added by the backend in `backend_warnings` and never change `result`:
 

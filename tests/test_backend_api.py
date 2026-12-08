@@ -94,6 +94,8 @@ def test_model_metadata_comes_from_the_verified_predictor(live):
     assert m["models"] == sorted(man["models"]) and len(m["models"]) == 9
     assert m["precondition"] == PRECONDITION and "not a calibrated probability" in m["vote_share_note"]
     assert m["model_card"] == "models/rf_recency_v1/MODEL_CARD.md"
+    rel = m["reliability"]                                          # Stage 4.7: read-only reliability tables
+    assert rel["available"] is True and sorted(rel["tables"]) == sorted(man["models"])   # final + 8 folds
 
 
 def test_unknown_route_and_wrong_method_use_the_error_format(live):

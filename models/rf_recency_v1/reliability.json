@@ -1,0 +1,968 @@
+{
+  "build_environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "python": "3.12.16"
+  },
+  "method": {
+    "band_value": "round(top_vote_share, 6)",
+    "bands": [
+      {
+        "lower": 0.0,
+        "name": "low",
+        "upper": 0.6,
+        "upper_inclusive": false
+      },
+      {
+        "lower": 0.6,
+        "name": "mid",
+        "upper": 0.8,
+        "upper_inclusive": false
+      },
+      {
+        "lower": 0.8,
+        "name": "high",
+        "upper": 1.0,
+        "upper_inclusive": true
+      }
+    ],
+    "bands_chosen_after_inspection": true,
+    "interval": "scenario-cluster bootstrap, percentile 2.5/97.5, numpy.percentile method=linear",
+    "min_valid_replicates": 1900,
+    "replicates": 2000,
+    "resampling": "per table: numpy.random.default_rng(seed) (PCG64); per replicate one draw rng.integers(0, k, size=k) over the table's scenarios in pipeline order, shared by all targets and bands; integer aggregation",
+    "rounding_decimals": 6,
+    "seed": 20261129,
+    "small_sample_min_scenarios": 4,
+    "small_sample_n": 30,
+    "statistic": "pooled accuracy: correct / n",
+    "targets": [
+      "next_action",
+      "next_stage"
+    ]
+  },
+  "model_files_sha256": {
+    "final": "fa032b8569df229154cf8ae1cfd6dbdccd03c5167ceaff4e0cfb0424a7e30a5e",
+    "fold:fox": "ea73f8f41da0fcf04331c58f0160577e4ae2c76b135fa72dc74949e3591fdd41",
+    "fold:harrison": "c29bac4c40526bec319498e8eadaf03697f6aa9b01c78925b4694e6a30791ae9",
+    "fold:russellmitchell": "5af154f90cdd4ddd405f8341d110c4a1020f8e238c1eb7c773d39576984dcdac",
+    "fold:santos": "008be08469ee1572e24cf220a5b9867d8ffacf639db745b0957d4e40837050fb",
+    "fold:shaw": "756aad70f646fecae41b05ebcce9a075a62978d40653149b6bc3f0accde463b7",
+    "fold:wardbeck": "cae7265ac51f47740c29ed8aa56ae73cadb9d04fcd5d000f87cbeb77adc797bc",
+    "fold:wheeler": "df323b8dbf83c870ede8cab688423f5a832bd8d51c33dcb19d787252c6060455",
+    "fold:wilson": "49713268015db1283a721b3ca050681c7cb89da6179e7bd846cbc0b267466bd0"
+  },
+  "model_id": "rf_recency_v1",
+  "note": "Descriptive only: how often predictions in this vote-share band were correct on held-out AIT-ADS scenarios (186 pre-registered Phase 3C checkpoints). Not a calibrated probability and not the probability that this prediction is correct. The final model has no held-out data. These bands describe how models trained by the same procedure behaved on scenarios they had not seen; they are not the final model's reliability.",
+  "reliability_sha256": "d416b79aceab677c33c4112659246fc2dc9260fa7f18b32e7e0db55cf6bf9c4c",
+  "reliability_version": 1,
+  "source": {
+    "checkpoint_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "eval_kind": "checkpoint",
+    "path": "results/phase3c/fixed_B_recency/predictions.csv",
+    "rows_per_scenario": {
+      "fox": 24,
+      "harrison": 24,
+      "russellmitchell": 24,
+      "santos": 24,
+      "shaw": 24,
+      "wardbeck": 24,
+      "wheeler": 18,
+      "wilson": 24
+    },
+    "rows_used": 186,
+    "sha256": "65215ab6f625fc1cf48b81752b0b564e4e4840bceaec579c06f064130a3bd74e",
+    "verified_against_fold_models": true,
+    "verified_against_labels": true
+  },
+  "tables": {
+    "final": {
+      "excluded_scenario": null,
+      "held_out_for_this_model": false,
+      "kind": "procedure_all_scenarios",
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.852941,
+            "ci95": [
+              0.788732,
+              0.944444
+            ],
+            "ci_note": null,
+            "correct": 58,
+            "n": 68,
+            "scenarios_with_data": 8,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.666667,
+            "ci95": [
+              0.428571,
+              0.824324
+            ],
+            "ci_note": null,
+            "correct": 34,
+            "n": 51,
+            "scenarios_with_data": 8,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.671642,
+            "ci95": [
+              0.492302,
+              0.846181
+            ],
+            "ci_note": null,
+            "correct": 45,
+            "n": 67,
+            "scenarios_with_data": 8,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.932331,
+            "ci95": [
+              0.880795,
+              0.977941
+            ],
+            "ci_note": null,
+            "correct": 124,
+            "n": 133,
+            "scenarios_with_data": 8,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.863636,
+            "ci95": [
+              0.625,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 19,
+            "n": 22,
+            "scenarios_with_data": 5,
+            "small_sample": true,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.774194,
+            "ci95": [
+              0.6,
+              0.96875
+            ],
+            "ci_note": null,
+            "correct": 24,
+            "n": 31,
+            "scenarios_with_data": 8,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    },
+    "fold:fox": {
+      "excluded_scenario": "fox",
+      "held_out_for_this_model": false,
+      "kind": "procedure_heldout_other_scenarios",
+      "scenarios": [
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.857143,
+            "ci95": [
+              0.779661,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 48,
+            "n": 56,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.653061,
+            "ci95": [
+              0.366667,
+              0.822581
+            ],
+            "ci_note": null,
+            "correct": 32,
+            "n": 49,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.736842,
+            "ci95": [
+              0.574468,
+              0.880952
+            ],
+            "ci_note": null,
+            "correct": 42,
+            "n": 57,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.922414,
+            "ci95": [
+              0.868392,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 107,
+            "n": 116,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.9,
+            "ci95": [
+              0.714286,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 18,
+            "n": 20,
+            "scenarios_with_data": 4,
+            "small_sample": true,
+            "valid_replicates": 1995
+          },
+          "mid": {
+            "accuracy": 0.846154,
+            "ci95": [
+              0.682927,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 22,
+            "n": 26,
+            "scenarios_with_data": 7,
+            "small_sample": true,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    },
+    "fold:harrison": {
+      "excluded_scenario": "harrison",
+      "held_out_for_this_model": false,
+      "kind": "procedure_heldout_other_scenarios",
+      "scenarios": [
+        "fox",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.84127,
+            "ci95": [
+              0.77582,
+              0.942308
+            ],
+            "ci_note": null,
+            "correct": 53,
+            "n": 63,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.611111,
+            "ci95": [
+              0.343728,
+              0.838795
+            ],
+            "ci_note": null,
+            "correct": 22,
+            "n": 36,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.650794,
+            "ci95": [
+              0.45451,
+              0.826101
+            ],
+            "ci_note": null,
+            "correct": 41,
+            "n": 63,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.927419,
+            "ci95": [
+              0.872881,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 115,
+            "n": 124,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.833333,
+            "ci95": [
+              0.571429,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 10,
+            "n": 12,
+            "scenarios_with_data": 4,
+            "small_sample": true,
+            "valid_replicates": 1995
+          },
+          "mid": {
+            "accuracy": 0.730769,
+            "ci95": [
+              0.545455,
+              0.954545
+            ],
+            "ci_note": null,
+            "correct": 19,
+            "n": 26,
+            "scenarios_with_data": 7,
+            "small_sample": true,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    },
+    "fold:russellmitchell": {
+      "excluded_scenario": "russellmitchell",
+      "held_out_for_this_model": false,
+      "kind": "procedure_heldout_other_scenarios",
+      "scenarios": [
+        "fox",
+        "harrison",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.83871,
+            "ci95": [
+              0.772727,
+              0.94
+            ],
+            "ci_note": null,
+            "correct": 52,
+            "n": 62,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.711111,
+            "ci95": [
+              0.448276,
+              0.862069
+            ],
+            "ci_note": null,
+            "correct": 32,
+            "n": 45,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.654545,
+            "ci95": [
+              0.448276,
+              0.86845
+            ],
+            "ci_note": null,
+            "correct": 36,
+            "n": 55,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.923729,
+            "ci95": [
+              0.868402,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 109,
+            "n": 118,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.857143,
+            "ci95": [
+              0.571429,
+              0.964286
+            ],
+            "ci_note": null,
+            "correct": 18,
+            "n": 21,
+            "scenarios_with_data": 4,
+            "small_sample": true,
+            "valid_replicates": 1995
+          },
+          "mid": {
+            "accuracy": 0.826087,
+            "ci95": [
+              0.578947,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 19,
+            "n": 23,
+            "scenarios_with_data": 7,
+            "small_sample": true,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    },
+    "fold:santos": {
+      "excluded_scenario": "santos",
+      "held_out_for_this_model": false,
+      "kind": "procedure_heldout_other_scenarios",
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.87037,
+            "ci95": [
+              0.789455,
+              0.96
+            ],
+            "ci_note": null,
+            "correct": 47,
+            "n": 54,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.688889,
+            "ci95": [
+              0.384615,
+              0.854167
+            ],
+            "ci_note": null,
+            "correct": 31,
+            "n": 45,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.666667,
+            "ci95": [
+              0.462956,
+              0.848523
+            ],
+            "ci_note": null,
+            "correct": 42,
+            "n": 63,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.945455,
+            "ci95": [
+              0.884587,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 104,
+            "n": 110,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.863636,
+            "ci95": [
+              0.636364,
+              0.965575
+            ],
+            "ci_note": null,
+            "correct": 19,
+            "n": 22,
+            "scenarios_with_data": 5,
+            "small_sample": true,
+            "valid_replicates": 1999
+          },
+          "mid": {
+            "accuracy": 0.766667,
+            "ci95": [
+              0.578947,
+              0.965517
+            ],
+            "ci_note": null,
+            "correct": 23,
+            "n": 30,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    },
+    "fold:shaw": {
+      "excluded_scenario": "shaw",
+      "held_out_for_this_model": false,
+      "kind": "procedure_heldout_other_scenarios",
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.83871,
+            "ci95": [
+              0.774194,
+              0.927386
+            ],
+            "ci_note": null,
+            "correct": 52,
+            "n": 62,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.589744,
+            "ci95": [
+              0.352941,
+              0.761948
+            ],
+            "ci_note": null,
+            "correct": 23,
+            "n": 39,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.704918,
+            "ci95": [
+              0.519981,
+              0.881623
+            ],
+            "ci_note": null,
+            "correct": 43,
+            "n": 61,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.923077,
+            "ci95": [
+              0.866071,
+              0.97479
+            ],
+            "ci_note": null,
+            "correct": 108,
+            "n": 117,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.8125,
+            "ci95": [
+              0.555556,
+              0.923077
+            ],
+            "ci_note": null,
+            "correct": 13,
+            "n": 16,
+            "scenarios_with_data": 4,
+            "small_sample": true,
+            "valid_replicates": 1993
+          },
+          "mid": {
+            "accuracy": 0.793103,
+            "ci95": [
+              0.612903,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 23,
+            "n": 29,
+            "scenarios_with_data": 7,
+            "small_sample": true,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    },
+    "fold:wardbeck": {
+      "excluded_scenario": "wardbeck",
+      "held_out_for_this_model": false,
+      "kind": "procedure_heldout_other_scenarios",
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wheeler",
+        "wilson"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.836066,
+            "ci95": [
+              0.772727,
+              0.926034
+            ],
+            "ci_note": null,
+            "correct": 51,
+            "n": 61,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.717391,
+            "ci95": [
+              0.48,
+              0.866667
+            ],
+            "ci_note": null,
+            "correct": 33,
+            "n": 46,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.6,
+            "ci95": [
+              0.444444,
+              0.7447
+            ],
+            "ci_note": null,
+            "correct": 33,
+            "n": 55,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.921739,
+            "ci95": [
+              0.866061,
+              0.973913
+            ],
+            "ci_note": null,
+            "correct": 106,
+            "n": 115,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.863636,
+            "ci95": [
+              0.625,
+              0.966667
+            ],
+            "ci_note": null,
+            "correct": 19,
+            "n": 22,
+            "scenarios_with_data": 5,
+            "small_sample": true,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.72,
+            "ci95": [
+              0.551567,
+              0.944444
+            ],
+            "ci_note": null,
+            "correct": 18,
+            "n": 25,
+            "scenarios_with_data": 7,
+            "small_sample": true,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    },
+    "fold:wheeler": {
+      "excluded_scenario": "wheeler",
+      "held_out_for_this_model": false,
+      "kind": "procedure_heldout_other_scenarios",
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wilson"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.868852,
+            "ci95": [
+              0.797468,
+              0.96
+            ],
+            "ci_note": null,
+            "correct": 53,
+            "n": 61,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.653061,
+            "ci95": [
+              0.371429,
+              0.820013
+            ],
+            "ci_note": null,
+            "correct": 32,
+            "n": 49,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.689655,
+            "ci95": [
+              0.482743,
+              0.883333
+            ],
+            "ci_note": null,
+            "correct": 40,
+            "n": 58,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.948276,
+            "ci95": [
+              0.892086,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 110,
+            "n": 116,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.863636,
+            "ci95": [
+              0.625,
+              0.966667
+            ],
+            "ci_note": null,
+            "correct": 19,
+            "n": 22,
+            "scenarios_with_data": 5,
+            "small_sample": true,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.766667,
+            "ci95": [
+              0.580645,
+              0.964317
+            ],
+            "ci_note": null,
+            "correct": 23,
+            "n": 30,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    },
+    "fold:wilson": {
+      "excluded_scenario": "wilson",
+      "held_out_for_this_model": false,
+      "kind": "procedure_heldout_other_scenarios",
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler"
+      ],
+      "targets": {
+        "next_action": {
+          "high": {
+            "accuracy": 0.877193,
+            "ci95": [
+              0.804838,
+              0.96
+            ],
+            "ci_note": null,
+            "correct": 50,
+            "n": 57,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.6875,
+            "ci95": [
+              0.424163,
+              0.852459
+            ],
+            "ci_note": null,
+            "correct": 33,
+            "n": 48,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "mid": {
+            "accuracy": 0.666667,
+            "ci95": [
+              0.459016,
+              0.877563
+            ],
+            "ci_note": null,
+            "correct": 38,
+            "n": 57,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          }
+        },
+        "next_stage": {
+          "high": {
+            "accuracy": 0.947826,
+            "ci95": [
+              0.890511,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 109,
+            "n": 115,
+            "scenarios_with_data": 7,
+            "small_sample": false,
+            "valid_replicates": 2000
+          },
+          "low": {
+            "accuracy": 0.894737,
+            "ci95": [
+              0.6,
+              1.0
+            ],
+            "ci_note": null,
+            "correct": 17,
+            "n": 19,
+            "scenarios_with_data": 4,
+            "small_sample": true,
+            "valid_replicates": 1999
+          },
+          "mid": {
+            "accuracy": 0.75,
+            "ci95": [
+              0.565149,
+              0.962963
+            ],
+            "ci_note": null,
+            "correct": 21,
+            "n": 28,
+            "scenarios_with_data": 7,
+            "small_sample": true,
+            "valid_replicates": 2000
+          }
+        }
+      }
+    }
+  },
+  "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+}

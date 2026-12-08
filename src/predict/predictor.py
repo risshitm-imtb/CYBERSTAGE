@@ -45,6 +45,13 @@ flagged; for rf_recency_v1 the observed training maximum was 2054 s (measured in
 
 Precondition: an attack step is already in progress. This is not an attack detector. Vote shares are the forest's
 mean tree class probabilities, not calibrated probabilities. The engine has no UI code; any client consumes JSON.
+
+Held-out reliability (Stage 4.7): if models/<model_id>/reliability.json exists, it is validated (src/predict/
+reliability.py; an invalid or unreadable file blocks loading) and confidence.heldout_reliability describes, per target,
+how often predictions in the same vote-share band were correct on the 186 Phase 3C checkpoints of OTHER scenarios
+(fold models) or of all scenarios (final model: procedure-level, not held-out for it). It never changes a prediction
+or a vote share. Without the file the field is {"available": false} and the warning heldout_reliability_unavailable
+is added to ok results.
 """
 import copy
 import json
@@ -60,6 +67,7 @@ import pandas as pd
 from src.data.labels import ROOT, load_stage_mapping
 from src.features.window_features import features_at
 from src.predict import artifacts as art
+from src.predict import reliability as rel
 from src.sequence.bins import SOURCES
 
 PRECONDITION = ("Assumes an attack step is already in progress (the model was only trained and evaluated inside "
@@ -254,7 +262,7 @@ class PredictionResult:
 
 
 class Predictor:
-    def __init__(self, model, manifest, name):
+    def __init__(self, model, manifest, name, reliability=None):
         art.validate(model, manifest, name)                  # the same checks as load_model(): fail closed here too
         art.check_verified(manifest)                         # ... and the deployment checks load() relies on
         art.check_packages(manifest)
@@ -274,11 +282,17 @@ class Predictor:
         self.stage_classes = set(c["classes"]["next_stage"])
         n_trees = sorted({len(rf.estimators_) for rf in model.rf.values()})
         self.vote_share_note = VOTE_SHARE_NOTE.format(n="/".join(map(str, n_trees)))
+        if reliability is not None:                          # Stage 4.7 artifact: validated here, so a direct
+            rel.validate(reliability, manifest, name)        # construction is checked exactly like a load
+            reliability = copy.deepcopy(reliability)
+        self.reliability = reliability
 
     @classmethod
     def load(cls, model_id="rf_recency_v1", fold=None, models_dir=art.MODELS_DIR):
         model, manifest = art.load_model(model_id, fold=fold, models_dir=models_dir)
-        return cls(model, manifest, "final" if fold is None else f"fold:{fold}")
+        path = os.path.join(art.model_dir_for(model_id, models_dir), rel.FILE_NAME)
+        doc = rel.read_document(path) if os.path.lexists(path) else None     # missing: unavailable; bad: error
+        return cls(model, manifest, "final" if fold is None else f"fold:{fold}", reliability=doc)
 
     def features(self, alerts, tau):
         """1 x n_features sparse row, exactly as at training time (alerts: normalised, may include t >= tau)."""
@@ -316,7 +330,13 @@ class Predictor:
             conf[t] = {"top_vote_share": dist[t][0]["vote_share"],
                        "margin_to_second": dist[t][0]["vote_share"] - (dist[t][1]["vote_share"] if len(order) > 1 else 0.0)}
         conf["note"] = self.vote_share_note
-        conf["heldout_reliability"] = None            # descriptive held-out reliability band: added in Stage 4.7
+        if self.reliability is None:
+            conf["heldout_reliability"] = {"available": False, "reason": "no_reliability_artifact"}
+            warnings.append({"code": "heldout_reliability_unavailable",
+                             "message": "No reliability.json for this model set: no held-out reliability band is "
+                                        "reported. The prediction itself is unaffected."})
+        else:
+            conf["heldout_reliability"] = rel.describe(self.reliability, self.name, conf)
         implied = implied_next_stage(pred["next_action"], self.stage_of, self.chain, self.stage_classes)
         consistency = {"implied_next_stage_of_predicted_action": implied, "agrees": implied == pred["next_stage"]}
         if not consistency["agrees"]:

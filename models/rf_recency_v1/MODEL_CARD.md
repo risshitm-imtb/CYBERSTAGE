@@ -40,6 +40,29 @@ scenario-bootstrap CI, shown for the primary next-action target):
 Predictions come with the forest's **vote share** (mean of the trees' class probabilities). It is not a calibrated
 probability: class weighting shifts it, and it was only examined on 186 held-out checkpoints from one testbed.
 
+**Held-out reliability bands (Stage 4.7, `reliability.json`).**
+
+Each prediction also reports, per target, how often predictions in the same vote-share band were correct on the 186
+pre-registered Phase 3C checkpoints:
+- **Bands:** `low` < 0.6, `mid` 0.6–0.8, `high` ≥ 0.8. The edges were chosen after the results were inspected; they
+  are not pre-registered.
+- **Reported per band:** `n`, `correct`, `accuracy` and the number of contributing scenarios.
+- **Interval:** 95 % scenario-cluster bootstrap, 2,000 replicates, seed 20261129. There are no binomial intervals.
+- **Flag:** `small_sample` when n < 30 or fewer than 4 scenarios contribute.
+
+**Which checkpoints each model uses:**
+- A fold model `fold:X` uses the 7 scenarios *other than X*. This describes the training procedure on other
+  scenarios, not fold model X itself.
+- The final model's table uses all 8 scenarios. It is **procedure-level**: the final model has no held-out data,
+  and these numbers are not its reliability.
+
+**How to read them.** The bands are empirical historical accuracy, **not calibrated probabilities**, and not the
+probability that an individual prediction is correct. With only 7–8 scenario clusters, the intervals are
+approximate and can under-cover.
+
+`python -m src.predict.reliability verify` re-checks the artifact against the source predictions, the labels and the
+fold models. Design and limitations: `reports/stage4_7_reliability_design.md`.
+
 ## Limitations
 - 8 simulated scenarios from one testbed; alert types are specific to its Wazuh/Suricata/AMiner configuration, so other
   environments will mostly produce UNK features.

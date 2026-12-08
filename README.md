@@ -3,7 +3,7 @@
 Engineering mini project: *Machine Learning-Based Prediction of the Next Stage of an Ongoing Cyberattack from
 Partial Network Behaviour.*
 
-**Status:** Phases 1–3C done: audit, data pipeline, LOSO baselines + RF + HMM (`reports/phase3_experiments.md`), robustness analysis (`reports/phase3b_robustness.md`), nested validation (`reports/phase3c_nested_validation.md`). Phase 4 done through Stage 4.6: final model `rf_recency_v1` (`models/rf_recency_v1/MODEL_CARD.md`), prediction engine, raw-alert adapter (`reports/stage4_5_raw_adapter_design.md`), trusted raw-data manifest and a localhost backend API (`reports/stage4_6_backend_design.md`, `docs/api.md`). No LSTM/GRU, no UI yet.
+**Status:** Phases 1–3C done: audit, data pipeline, LOSO baselines + RF + HMM (`reports/phase3_experiments.md`), robustness analysis (`reports/phase3b_robustness.md`), nested validation (`reports/phase3c_nested_validation.md`). Phase 4 done through Stage 4.6: final model `rf_recency_v1` (`models/rf_recency_v1/MODEL_CARD.md`), prediction engine, raw-alert adapter (`reports/stage4_5_raw_adapter_design.md`), trusted raw-data manifest, a localhost backend API (`reports/stage4_6_backend_design.md`, `docs/api.md`) and descriptive held-out reliability bands (`reports/stage4_7_reliability_design.md`). No LSTM/GRU, no UI yet.
 
 ## Dataset
 
@@ -49,6 +49,7 @@ python -m src.preprocessing.extract_alerts                              # Phase 
 python -m src.pipeline                                                  # bins/samples, 10 s + 1/30/60 s
 python -m src.training.run_phase3                                      # Phase 3 models
 python -m src.data.raw_manifest verify                                  # re-verify raw data against the trusted manifest
+python -m src.predict.reliability verify                                # re-verify the reliability bands (~40 s)
 python -m src.backend                                                   # backend API on http://127.0.0.1:8000
 python -m pytest -q tests
 RAW_ADAPTER_FULL=1 BACKEND_FULL=1 python -m pytest -q tests/test_raw_adapter.py tests/test_backend_predictions.py  # opt-in: all 186 checkpoints (~1 h)

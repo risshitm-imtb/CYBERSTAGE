@@ -211,7 +211,10 @@ def test_result_is_plain_json_with_honest_wording(final):
     assert set(d) == {"model", "tau_utc", "tau_epoch", "precondition", "status", "prediction", "distribution",
                       "confidence", "evidence", "warnings", "consistency"}
     assert "not an attack detector" in d["precondition"]
-    assert "not a calibrated probability" in d["confidence"]["note"] and d["confidence"]["heldout_reliability"] is None
+    assert "not a calibrated probability" in d["confidence"]["note"]
+    hr = d["confidence"]["heldout_reliability"]                       # Stage 4.7: descriptive band, never a probability
+    assert hr["available"] is True and hr["table"] == "final" and hr["kind"] == "procedure_all_scenarios"
+    assert hr["held_out_for_this_model"] is False and "not a calibrated probability" in hr["note"].lower()
     for t, rf in final.model.rf.items():
         shares = [x["vote_share"] for x in d["distribution"][t]]
         assert sorted(x["class"] for x in d["distribution"][t]) == sorted(map(str, rf.classes_))   # labelled by classes_

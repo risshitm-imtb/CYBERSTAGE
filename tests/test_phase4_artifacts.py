@@ -203,7 +203,7 @@ def test_binaries_ignored_and_metadata_trackable():
     status = {l.split("\t")[1]: not l.startswith("::") and not l.split("\t")[0].split(":", 2)[2].startswith("!")
               for l in res.stdout.splitlines()}
     for f in files:
-        expect_ignored = not f.endswith(("manifest.json", "MODEL_CARD.md"))
+        expect_ignored = not f.endswith(("manifest.json", "MODEL_CARD.md", "reliability.json"))   # 4.7: tracked
         assert status[f] == expect_ignored, f
     assert any(f.endswith(".joblib") for f in files) and len([f for f in files if f.endswith(".joblib")]) == 9
 

@@ -3,6 +3,7 @@ through Predictor.load (full Stage 4.4 verification). Any failure leaves the who
 import time
 
 from src.predict import artifacts as art
+from src.predict import reliability as rel
 from src.predict.predictor import PRECONDITION, Predictor
 
 
@@ -38,4 +39,5 @@ class ModelSet:
         return {"model_id": m["model_id"], "status": m["status"], "training_commit": m["code"]["git_commit"],
                 "targets": list(art.PREDICTION_TARGETS), "classes": m["config"]["classes"],
                 "models": sorted(m["models"]), "precondition": PRECONDITION,
-                "vote_share_note": final.vote_share_note, "model_card": f"models/{self.model_id}/MODEL_CARD.md"}
+                "vote_share_note": final.vote_share_note, "model_card": f"models/{self.model_id}/MODEL_CARD.md",
+                "reliability": rel.summary(final.reliability)}           # Stage 4.7, read-only

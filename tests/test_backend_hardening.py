@@ -77,6 +77,8 @@ def exercise(c, app, monkeypatch):
     wait(c, t["job_id"])
     r("GET", f"{api}/jobs/{t['job_id']}")
     r("POST", f"{api}/sessions/{sid}/timelines", {"taus": []})
+    r("GET", f"{api}/sessions/{sid}/activity?bin_s=60")                           # Stage 4.8.0
+    r("GET", f"{api}/sessions/{sid}/activity?bin_s=59")                           # 400
     for sc in (SC[0], "nowhere", "a.b"):
         r("GET", f"{api}/reference/{sc}")
     r("POST", f"{api}/sessions", {"scenario": "nowhere"})

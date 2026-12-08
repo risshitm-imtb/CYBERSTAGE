@@ -16,9 +16,9 @@ ON_ERROR = ("raise", "skip")
 
 
 class RequestError(Exception):
-    def __init__(self, status, code, message):
+    def __init__(self, status, code, message, **details):
         super().__init__(message)
-        self.status, self.code = status, code
+        self.status, self.code, self.details = status, code, details
 
 
 def _bad(msg):
@@ -123,6 +123,20 @@ def _tau(v, what, allow_null):
     if isinstance(v, str) and len(v) > MAX_TAU_CHARS:
         raise _bad(f"{what} is longer than {MAX_TAU_CHARS} characters")
     return v
+
+
+BIN_S = re.compile(r"[0-9]{1,5}")
+
+
+def activity_request(query_items):
+    """Query of GET /sessions/{sid}/activity: exactly one integer bin_s in 60..86400 (required, no default)."""
+    keys = [k for k, _ in query_items]
+    if keys != ["bin_s"]:
+        raise _bad("query must be exactly ?bin_s=<integer seconds 60..86400>")
+    v = query_items[0][1]
+    if not BIN_S.fullmatch(v) or not 60 <= int(v) <= 86400:
+        raise _bad("bin_s must be an integer from 60 to 86400")
+    return int(v)
 
 
 def prediction_request(obj):

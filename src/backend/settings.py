@@ -13,7 +13,7 @@ SETTINGS_PATH = os.path.join(ROOT, "configs", "backend.yaml")
 LOOPBACK = ("127.0.0.1", "::1", "localhost")
 KEYS = {"host", "port", "cors_origins", "model_id", "max_body_bytes", "evaluation_overlay", "sessions", "audit"}
 SESSION_KEYS = {"max_sessions", "max_queued_jobs", "idle_ttl_s", "job_result_ttl_s", "tombstone_ttl_s",
-                "max_tombstones", "max_taus_per_timeline"}
+                "max_tombstones", "max_taus_per_timeline", "max_activity_bins"}
 AUDIT_KEYS = {"path", "max_bytes", "backups"}
 _ORIGIN = re.compile(r"https?://(127\.0\.0\.1|localhost|\[::1\]):([0-9]{1,5})")
 
@@ -39,6 +39,7 @@ class Settings:
     tombstone_ttl_s: int = 86400
     max_tombstones: int = 1000
     max_taus_per_timeline: int = 500
+    max_activity_bins: int = 2000
     evaluation_overlay: bool = False
 
     @property
@@ -102,4 +103,5 @@ def load_settings(path=SETTINGS_PATH):
                     _int(se["tombstone_ttl_s"], "sessions.tombstone_ttl_s", 60, 30 * 86400),
                     _int(se["max_tombstones"], "sessions.max_tombstones", 1, 100_000),
                     _int(se["max_taus_per_timeline"], "sessions.max_taus_per_timeline", 1, 500),
+                    _int(se["max_activity_bins"], "sessions.max_activity_bins", 1, 2000),
                     cfg["evaluation_overlay"])

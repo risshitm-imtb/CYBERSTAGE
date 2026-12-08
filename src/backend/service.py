@@ -7,12 +7,15 @@ excludes alerts at or after tau). Its result is returned unchanged inside an env
 Nothing here reads labels.csv or the reference overlay.
 """
 import hashlib
+import math
 import os
 import time
 
+import numpy as np
+
 from src.backend.audit import utc_now
 from src.backend.integrity import Cancelled, HashingOpener, IntegrityError, scenario_files, verify_before
-from src.backend.schemas import files_of
+from src.backend.schemas import RequestError, files_of
 from src.backend.sessions import JobError
 from src.data import raw_manifest as rm
 from src.data.raw_manifest import canonical_json
@@ -137,3 +140,45 @@ def timeline(predictor, session, frame, taus, request_id, audit, job):
             raise JobError("invalid_input", f"taus[{k}]: {e}", index=k) from None
         job.progress = {"done": k + 1, "total": len(taus)}
     return out
+
+
+# --- alert activity (Stage 4.8.0: the /activity endpoint approved in Stage 4.6 rev 2 §6.1 row 9, never implemented) --
+
+BIN_MIN_S, BIN_MAX_S = 60, 86400
+
+
+def n_bins(t_first, t_last, bin_s):
+    """Bins over [t0, t_last] with t0 = floor(t_first / bin_s) * bin_s (UTC-aligned); the last bin contains t_last."""
+    t0 = math.floor(t_first / bin_s) * bin_s
+    return int((t_last - t0) // bin_s) + 1
+
+
+def min_bin_s(t_first, t_last, cap):
+    """Exact smallest integer bin_s in [60, 86400] with n_bins(bin_s) <= cap (alignment can add a bin), or None."""
+    b = max(BIN_MIN_S, math.ceil((t_last - t_first) / cap))
+    while b <= BIN_MAX_S:
+        if n_bins(t_first, t_last, b) <= cap:
+            return b
+        b += 1
+    return None
+
+
+def activity(frame, bin_s, cap, session_id):
+    """Alert counts per half-open UTC-aligned bin and detector, from the session's de-duplicated alert frame
+    (only its t and source columns are read). Raises RequestError when bin_s gives more than `cap` bins."""
+    if len(frame) == 0:
+        return {"session_id": session_id, "bin_s": bin_s, "t0": None, "n_bins": 0, "sources": list(SOURCES),
+                "bins": []}
+    t = frame.t.to_numpy(dtype=np.float64)
+    t_first, t_last = float(t[0]), float(t[-1])            # the frame is sorted by t (normalise_alerts)
+    n = n_bins(t_first, t_last, bin_s)
+    if n > cap:
+        m = min_bin_s(t_first, t_last, cap)
+        raise RequestError(400, "invalid_request", f"bin_s too small: {n} bins > {cap}; use bin_s >= {m}",
+                           n_bins=n, min_bin_s=m, max_bins=cap)
+    t0 = float(math.floor(t_first / bin_s) * bin_s)
+    idx = np.floor_divide(t - t0, bin_s).astype(np.int64)   # t - t0 is exact here, so edges land in the later bin
+    src = frame.source.to_numpy()
+    counts = {s: np.bincount(idx[src == s], minlength=n) for s in SOURCES}
+    bins = [{"t_start": t0 + i * bin_s, **{s: int(counts[s][i]) for s in SOURCES}} for i in range(n)]
+    return {"session_id": session_id, "bin_s": bin_s, "t0": t0, "n_bins": n, "sources": list(SOURCES), "bins": bins}

@@ -24,8 +24,8 @@ from src.backend.audit import AuditLog, utc_now
 from src.backend import overlay, service
 from src.backend.integrity import scenario_files
 from src.backend.models import ModelSet
-from src.backend.schemas import (SCENARIO, RequestError, parse_json, prediction_request, session_request,
-                                 timeline_request)
+from src.backend.schemas import (SCENARIO, RequestError, activity_request, parse_json, prediction_request,
+                                 session_request, timeline_request)
 from src.backend.integrity import Cancelled
 from src.backend.sessions import SessionStore, StoreError, job_view, session_view, tombstone_view
 from src.backend.settings import load_settings
@@ -274,6 +274,16 @@ async def create_prediction(request):
         raise
 
 
+async def get_activity(request):
+    """Endpoint 9 (Stage 4.6 rev 2 §6.1; implemented in Stage 4.8.0): alert counts per UTC-aligned bin and detector."""
+    rt = _require_ready(request)
+    bin_s = activity_request(request.query_params.multi_items())
+    with rt.store.lock:
+        s = rt.store.ready_session(request.path_params["sid"])   # 4xx / 409 / 410 as every session route; refreshes TTL
+        frame = s.alerts                                          # immutable: computed outside the lock
+    return JSONResponse(service.activity(frame, bin_s, rt.settings.max_activity_bins, s.session_id))
+
+
 async def create_timeline(request):
     """Endpoint 11: predictions at 1..max_taus_per_timeline cut times as a background job (202 + job)."""
     rt = _require_ready(request)
@@ -357,6 +367,7 @@ def create_app(settings=None, models_dir=None, manifest_path=None, data_root=Non
                 Route(f"{API}/sessions", list_sessions, methods=["GET"]),
                 Route(f"{API}/sessions/{{sid}}", get_session, methods=["GET"]),
                 Route(f"{API}/sessions/{{sid}}", delete_session, methods=["DELETE"]),
+                Route(f"{API}/sessions/{{sid}}/activity", get_activity, methods=["GET"]),
                 Route(f"{API}/sessions/{{sid}}/predictions", create_prediction, methods=["POST"]),
                 Route(f"{API}/sessions/{{sid}}/timelines", create_timeline, methods=["POST"]),
                 Route(f"{API}/jobs/{{jid}}", get_job, methods=["GET"]),

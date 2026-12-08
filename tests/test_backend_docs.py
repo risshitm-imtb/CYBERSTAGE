@@ -73,7 +73,7 @@ def test_endpoint_table_equals_the_registered_routes():
     routes = {(m, r.path) for r in app.routes for m in r.methods if m != "HEAD"}
     doc = {(m.group(1), m.group(2)) for l in section("Endpoints")
            if (m := re.match(r"\| (GET|POST|DELETE|PUT|PATCH) \| `([^`]+)` \|", l))}
-    assert doc == routes and len(doc) == 12
+    assert doc == routes and len(doc) == 13             # Stage 4.8.0 added /activity
 
 
 def test_documented_error_codes_equal_the_codes_the_backend_can_emit():

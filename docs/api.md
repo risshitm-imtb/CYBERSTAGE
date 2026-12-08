@@ -53,6 +53,7 @@ python -m src.backend                           # http://127.0.0.1:8000, setting
 | GET | `/api/v1/sessions` | Live sessions and the most recent 50 tombstones | 200 |
 | GET | `/api/v1/sessions/{sid}` | Session detail: state, recipe, model, integrity, data summary, ingestion report | 200 |
 | DELETE | `/api/v1/sessions/{sid}` | Close a session (cancels its jobs); leaves a tombstone | 200 |
+| GET | `/api/v1/sessions/{sid}/activity` | Alert counts per time bin and detector, for the replay timeline | 200 |
 | POST | `/api/v1/sessions/{sid}/predictions` | One prediction at τ | 200 |
 | POST | `/api/v1/sessions/{sid}/timelines` | Predictions at 1–500 cut times, as a job | 202 |
 | GET | `/api/v1/jobs/{jid}` | Job state, progress, result or error | 200 |
@@ -86,6 +87,40 @@ one of its timelines is queued or running.
 **Reload.** Send `POST /sessions` with the recipe. If the recipe contains `expect`, the new session becomes ready
 only if its file hashes, manifest hash, `model_id` and `training_commit` are all identical. Otherwise it fails with
 `reload_mismatch`.
+
+### Activity (alert counts per bin)
+
+`GET /api/v1/sessions/{sid}/activity?bin_s=<int>`.
+
+**History.** This endpoint was approved in Stage 4.6 (design revision 2, endpoint 9) but was not implemented then.
+It was added in Stage 4.8.0 (`reports/stage4_8_frontend_design.md` §3).
+
+**The query.** `bin_s` is required: an integer from 60 to 86,400 (seconds). There is no default, and no other query
+key is accepted.
+
+**The session.** It must be `ready`; other states give the session errors (400 / 404 / 409 / 410). A request
+refreshes the session's idle TTL.
+
+**The bins:**
+- `t0 = floor(t_first / bin_s) × bin_s`, aligned to UTC epoch multiples of `bin_s`;
+- bin i covers the half-open interval `[t0 + i·bin_s, t0 + (i+1)·bin_s)`, so an alert exactly on an edge counts in
+  the later bin;
+- the last bin contains `t_last`;
+- empty bins are listed with zeros.
+
+**The cap.** At most `max_activity_bins` bins (2,000; the setting may lower it). If `bin_s` would give more, the
+response is `400 invalid_request` with `details: {n_bins, min_bin_s, max_bins}`. `min_bin_s` is the exact smallest
+bin size that fits.
+
+**What it counts:** the session's de-duplicated alert frame, i.e. the alerts the predictor sees. It reads only their
+time and detector, and returns no IPs, alert types or rows.
+
+```jsonc
+{"session_id": "…", "bin_s": 300, "t0": 1642992900.0, "n_bins": 1149,
+ "sources": ["wazuh", "suricata", "aminer"],
+ "bins": [{"t_start": 1642992900.0, "wazuh": 12, "suricata": 3, "aminer": 0}, …]}
+// an empty session: {"t0": null, "n_bins": 0, "bins": []}
+```
 
 ### Predictions
 
@@ -185,7 +220,7 @@ Design: `reports/stage4_7_reliability_design.md`.
 | Code | HTTP | When |
 |---|---|---|
 | `invalid_json` | 400 | Body is not valid strict JSON |
-| `invalid_request` | 400 | Unknown key, wrong type, bad id, too many cut times, invalid `Content-Length`, … |
+| `invalid_request` | 400 | Unknown key, wrong type, bad id, too many cut times, invalid `Content-Length`, a bad `bin_s` or too many activity bins (`details.min_bin_s`), … |
 | `invalid_host` | 400 | `Host` header is not exactly `127.0.0.1:<port>`, `localhost:<port>` or `[::1]:<port>` (DNS-rebinding defence) |
 | `origin_forbidden` | 403 | `Origin` header present and not exactly in `cors_origins` (every method) |
 | `not_found` | 404 | No such endpoint |

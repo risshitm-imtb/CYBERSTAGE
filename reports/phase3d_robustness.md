@@ -1,8 +1,12 @@
 # Phase 3D — Robustness to Missing, Delayed and Noisy Observations (results)
 
-Date: 2026-12-09. Protocol: `reports/phase3d_robustness_design.md` (approved D1–D7, commit `016d090`). Regime **R1
-only**: the eight frozen `rf_recency_v1` fold models meet perturbed test alerts. No model was refitted, and no frozen
-file changed: 111 preserved files were hashed before and after, and all were identical. R2 (retraining) was not run.
+Date: 2026-12-09. Protocol: `reports/phase3d_robustness_design.md` (approved D1–D7, commit `016d090`).
+- **Regime R1 (full grid):** the eight frozen `rf_recency_v1` fold models meet perturbed test alerts.
+- **Regime R2 (separately approved, §4b):** for the three pre-chosen conditions only, the folds are refit in memory on
+  perturbed training data.
+
+No frozen model was refitted or overwritten. In both runs the 111 preserved files were hashed before and after, and
+all were identical.
 
 This closes synopsis Objective 3b ("performance under controlled missing or noisy observations"). The claim wording
 follows D7: the model predicts from *partial, time-ordered IDS alert observations (network- and host-based)*.
@@ -33,8 +37,10 @@ follows D7: the model predicts from *partial, time-ordered IDS alert observation
 3. **Network-only (RQ2).**
    - **With Suricata alone, next-action skill is gone:** macro-F1 **0.029**, a drop of −0.688 with CI
      [−0.742, −0.617]. Next-stage macro-F1 is 0.136.
-   - On this dataset, the step-indicative evidence is host- and log-based. The network IDS alerts add nothing the
-     model uses.
+   - On this dataset, the step-indicative evidence is mainly host- and log-based. The deployed model uses
+     essentially nothing from the network IDS alerts.
+   - **A model retrained on Suricata alerts alone (R2) reaches 0.304**, CI of the gain over R1 [+0.167, +0.359]. That
+     is still −0.41 below all detectors. Network alerts carry some next-step information, but far less.
    - The title's "partial network behaviour" must therefore be read as *IDS alert observations from network and
      host sensors*, not network-only (D7).
 4. **Delay (RQ3).**
@@ -76,15 +82,18 @@ follows D7: the model predicts from *partial, time-ordered IDS alert observation
      - High-band accuracy falls from 0.85 to 0.22–0.42. The model is **confidently wrong**.
    - The served warnings catch only one of these: `detector_not_observed:<source>` fires on 100 % of F2 rows. No
      warning fires for delay, jitter, type corruption or spurious alerts.
-7. **R2 eligibility.** R1 shows large losses for all three pre-chosen R2 conditions:
+7. **Brittle model or missing information? (R2, §4b).** Retraining on equally perturbed data recovers part of each
+   R1 loss, but never all of it. Next-action macro-F1 (clean 0.716):
 
-   | Condition | Change in macro-F1 |
-   |---|---|
-   | Dropout 0.5 | −0.13 |
-   | Suricata-only | −0.69 |
-   | Type corruption 0.25 | −0.58 |
+   | Condition | R1 (frozen) | R2 (refit) | R2 − R1 [95 % CI] | Share of R1 loss recovered |
+   |---|---|---|---|---|
+   | Dropout 0.5 | 0.588 | 0.639 | +0.051 [−0.039, +0.145] | 40 % |
+   | Suricata-only | 0.029 | 0.304 | +0.275 [+0.167, +0.359] | 40 % |
+   | Type corruption 0.25 | 0.140 | 0.480 | +0.340 [+0.304, +0.376] | 59 % |
 
-   Under D1 the R2 run is therefore eligible. It needs your separate approval, because it means retraining.
+   - **Type corruption and Suricata-only:** the R1 collapse is largely brittleness of a clean-trained model.
+   - **Dropout 0.5:** the gain is not significant. Most of the loss is lost information.
+   - **In every condition R2 stays significantly below clean.** Some information is really gone.
 
 ## 1. What was run
 
@@ -264,6 +273,45 @@ The 900 s row rests on 17 rows only.
 - This concerns the evaluation geometry and the step lengths, not a defect in the features. It should be stated
   wherever checkpoint results are quoted.
 
+## 4b. R2: matched perturbation (separately approved)
+
+**Design.** Fixed before the run, in `src/experiments/phase3d_r2.py`:
+- **Same training code as the frozen models.** Each fold is refit with `run_phase3.build_context` and `RandomForest`,
+  using the `configs/models.yaml` parameters and seed and `recency_cap_s` 7200. Only the alert frames are perturbed;
+  labels and the bin sample set are unchanged.
+- **Refit gate.** A clean refit must reproduce the frozen fold models' 186 checkpoint predictions exactly. **It
+  passed.**
+- **Training data.** Every scenario's k = 0 perturbed frame, which is the same frame R1 used for k = 0. For type
+  corruption, each fold draws noise types from its own training vocabulary, as in R1.
+- **Test data.** The 20 R1 test frames per condition, with identical generator keys. Every R2 row therefore pairs
+  with its R1 row.
+- **Paired R2 − R1 bootstrap.** Same scenarios per replicate, seeds averaged within each replicate.
+- **No models saved.** The fold models live in memory only. The 111 preserved files were unchanged, and the run took
+  78 s.
+
+**Results.** Macro-F1 averaged over the three checkpoints. "Drop vs clean" is R2 against F0, with its 95 % CI.
+
+| Condition | Target | R1 | R2 | R2 − R1 [95 % CI] | R2 drop vs clean [95 % CI] | Recovered |
+|---|---|---|---|---|---|---|
+| Dropout 0.5 | action | 0.588 | 0.639 | +0.051 [−0.039, +0.145] | −0.077 [−0.113, −0.048] | 40 % |
+| Dropout 0.5 | stage | 0.727 | 0.787 | +0.061 [−0.002, +0.125] | −0.041 [−0.094, −0.003] | 60 % |
+| Suricata-only | action | 0.029 | 0.304 | +0.275 [+0.167, +0.359] | −0.413 [−0.537, −0.311] | 40 % |
+| Suricata-only | stage | 0.136 | 0.404 | +0.268 [+0.126, +0.380] | −0.425 [−0.577, −0.310] | 39 % |
+| Type corruption 0.25 | action | 0.140 | 0.480 | +0.340 [+0.304, +0.376] | −0.236 [−0.304, −0.173] | 59 % |
+| Type corruption 0.25 | stage | 0.186 | 0.656 | +0.470 [+0.417, +0.500] | −0.172 [−0.311, −0.027] | 73 % |
+
+**Interpretation:**
+- **Suricata-only.** A clean-trained model reads a Suricata-only input as nothing it knows. Retrained on Suricata
+  alerts, it reaches 0.304 for next action and 0.404 for next stage. That is far from clean, but well above R1's 0.029.
+  The network IDS carries a weak but real next-step signal on AIT-ADS. `privilege_escalation` recall remains 0.
+- **Type corruption.** Most of R1's collapse came from the clean model trusting rare, step-indicative types that the
+  noise injects. Trained on noisy data, the model learns to discount them.
+- **Dropout.** Retraining does not significantly help. Half the alerts carry less information, and the model was
+  already fairly robust to random loss.
+- **Confidence under R2.** For Suricata-only, mean vote share falls from 0.80 (R1) to 0.60, and 66 % of predictions
+  are now low band. The R2 model is less confidently wrong, but its high-band accuracy is still 0.16 (n = 37). Full
+  band tables are in `results/phase3d/r2/metrics.json`.
+
 ## 5. Expectations stated before the run
 
 | # | Expectation | Held? |
@@ -284,8 +332,11 @@ The 900 s row rests on 17 rows only.
      few benign types, so F5 and F6 are pessimistic bounds, not estimates.
 3. **"Network-only" means Suricata alerts,** not packets or flows. A flow-feature model might do better. That is
    outside the dataset's alert-level scope.
-4. **R1 measures one clean-trained model under shift.** A large R1 loss, e.g. for Suricata-only, does not prove the
-   information is absent. That is R2's question, and R2 was not run.
+4. **R1 measures one clean-trained model under shift.** R2 answers whether the information is absent, but only for
+   three conditions.
+   - Each R2 fold was trained on a single perturbed draw of its training scenarios (k = 0), so training-draw
+     variance is not in its intervals.
+   - R2 refits the same RF settings with no retuning. A model designed for degraded inputs might recover more.
 5. **The checkpoint precondition still holds.** Every τ lies inside an annotated attack step. §4 shows that results
    depend on how close τ is to the step start, and nothing here covers benign periods.
 6. **Diagnostic §4 is post hoc.** It explains a pre-registered result and does not replace it. No condition, level
@@ -296,6 +347,7 @@ The 900 s row rests on 17 rows only.
 ```bash
 /opt/miniconda3/envs/cyberstage/bin/python -m src.experiments.phase3d            # full grid, ~10 min
 /opt/miniconda3/envs/cyberstage/bin/python -m src.experiments.phase3d --replace  # overwrite results/phase3d/
+/opt/miniconda3/envs/cyberstage/bin/python -m src.experiments.phase3d_r2          # R2, ~80 s; needs results/phase3d/
 /opt/miniconda3/envs/cyberstage/bin/python -m pytest -q tests/test_phase3d.py
 ```
 
@@ -317,13 +369,15 @@ matching the model manifest.
 | `paired_drops.csv` | Per checkpoint and target: drop, CI, seed spread and flips. |
 | `run_info.json` | Commit, config hash, gate result, generator keys, runtime, and preservation hashes before and after. |
 
-The run recorded commit `016d090` with a dirty tree, because the Phase 3D files themselves were not yet committed.
+The R1 run recorded commit `016d090` with a dirty tree, because the Phase 3D files themselves were not yet committed.
+
+**R2 outputs in `results/phase3d/r2/`:** `predictions.parquet` (git-ignored, like every results parquet),
+`metrics.json`, `summary.csv` and `run_info.json`. The R2 files carry the same metrics as R1, plus `r2_vs_r1` and
+`*_r2_minus_r1*` / `*_share_recovered` columns; warning rates are not computed for R2. `run_info.json` records the
+refit gate, `models_saved: false` and the preservation hashes.
 
 ## 8. Next steps (need approval)
 
-- **R2** for the three pre-chosen conditions: dropout 0.5, Suricata-only, type corruption 0.25. It means 24 in-memory
-  RF fits, about 20–40 min. It would separate "the model is brittle" from "the information is gone". It needs
-  separate approval (D1).
 - **Product consequence, not done here.** The dashboard's reliability card quotes clean held-out band accuracies. In
   light of §3 it could state that these do not hold under detector loss or lag. Lag already has a natural warning
   input: the age of the newest alert per detector.

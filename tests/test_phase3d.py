@@ -233,3 +233,11 @@ def test_full_run_record():
     assert info["gate"]["passed"] and info["preservation"]["ok"] and not info["preservation"]["changed"]
     assert len(info["conditions_run"]) == 25 and info["n_seeds"] == 20
     assert all(len(v) == 20 * 8 for v in info["generator_keys"].values()) and len(info["generator_keys"]) == 14
+
+
+@pytest.mark.skipif(not os.path.isfile(os.path.join(p3d.OUT_ROOT, "r2", "run_info.json")), reason="no R2 run yet")
+def test_r2_run_record():
+    info = json.load(open(os.path.join(p3d.OUT_ROOT, "r2", "run_info.json")))
+    assert info["gate"]["clean_refit_equals_frozen_fold_models"] and info["models_saved"] is False
+    assert info["preservation"]["ok"] and not info["preservation"]["changed"]
+    assert info["conditions"] == p3d.load_pcfg()["r2_subset_not_run"]

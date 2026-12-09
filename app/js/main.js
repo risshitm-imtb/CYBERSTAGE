@@ -4,9 +4,9 @@ import { EXPECTED_ORIGIN, FIXTURES, SID_RE, STATUS_POLL_MS, pageOrigin } from ".
 import { h, replace } from "./components/dom.js";
 import { describe } from "./model/errors.js";
 import { liveCount } from "./model/sessions.js";
+import * as model from "./views/model.js";
 import * as replay from "./views/replay.js";
 import * as sessions from "./views/sessions.js";
-import { pending } from "./views/pending.js";
 
 const ctx = { status: null, statusErr: null, instanceId: null, restarted: false };
 const main = document.getElementById("main");
@@ -19,7 +19,7 @@ let view = null;
 const ROUTES = {
   sessions: () => sessions,
   replay: () => replay,
-  model: () => pending("Model", "4.8.3", "The model's metadata and its nine held-out reliability tables."),
+  model: () => model,
 };
 
 function parseRoute() {

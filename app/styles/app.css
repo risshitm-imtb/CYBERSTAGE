@@ -155,3 +155,26 @@ tr.detail-row td { background: var(--surface); padding-top: 4px; }
   .replay-title .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .votes { grid-template-columns: 1fr; }
 }
+
+/* ---------- Model screen (design §10) ---------- */
+.segmented.wrap { flex-wrap: wrap; margin-bottom: 16px; }
+.scope .precondition { margin-top: 0; padding-top: 0; border-top: 0; font-size: var(--fs-body); color: var(--text); }
+.scope .precondition + p { margin-top: 8px; font-size: var(--fs-small); }
+.scope .classes { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.kind { max-width: 80ch; margin-bottom: 20px; font-size: var(--fs-small); }
+.band-block h3 { font-size: var(--fs-body); font-weight: 500; margin-bottom: 8px; }
+.band-block + .band-block { margin-top: 24px; }
+table.bands td .pill + .pill { margin-left: 6px; }
+.caption-line { max-width: 80ch; margin-top: 12px; }
+.prov-kv { padding: 16px var(--card-pad); border-top: 1px solid var(--rule); }
+table.bands { table-layout: fixed; }                       /* both targets' tables share column positions */
+table.bands td .pill { white-space: normal; height: auto; padding: 2px 8px; }
+table.bands th:first-child { width: 19%; } table.bands th:nth-child(7) { width: 21%; }
+table.bands td.num, table.bands td.lead { white-space: nowrap; }
+@media (max-width: 640px) {
+  .segmented.wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .segmented.wrap button:first-child { grid-column: 1 / -1; }
+  table.prov tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+  table.prov td.lead { grid-column: 1 / -1; }
+  table.prov td.n { width: auto; }
+}

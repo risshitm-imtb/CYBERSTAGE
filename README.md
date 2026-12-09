@@ -90,6 +90,14 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1         # ter
   - **The strip's activity lanes** are each on their own linear scale, labelled with their maximum.
   - **Reading the numbers.** Vote share is not a probability. The reliability band is historical accuracy on other
     scenarios.
+- **Model** (`#/model`) answers "what model is this, and how reliable has its training procedure been on held-out
+  scenarios?". It shows the precondition, the vote-share note, the classes, the nine reliability tables
+  (`GET /model` → `reliability`) and their provenance hashes.
+  - **Choosing a table.** "Final (procedure, all 8)" is procedure-level: the final model saw every scenario and has
+    no reliability of its own. A scenario's table (e.g. `russellmitchell`) is the one Replay shows for that
+    scenario's fold model. It is built from the other 7 scenarios only.
+  - **Reading a row.** Every row shows n, correct, accuracy and the 95 % scenario-bootstrap interval. Small samples
+    are flagged, never hidden.
 - **The ground-truth overlay** appears only with `evaluation_overlay: true` in `configs/backend.yaml`. It is
   reference-only:
   - it draws grey bands in its own lane;

@@ -3,6 +3,10 @@
     "file": "jobs_Fx7Tq2Lm_job-timeline__________.json",
     "status": 200
   },
+  "GET /model": {
+    "file": "model.json",
+    "status": 200
+  },
   "GET /reference/fox": {
     "file": "reference_fox.json",
     "status": 200

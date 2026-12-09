@@ -46,7 +46,7 @@ def body_key(body):
 
 
 def record(tmp_path_factory):
-    """Every response the Sessions and Replay screens read, in the states they must show. Keys are
+    """Every response the Sessions, Replay and Model screens read, in the states they must show. Keys are
     "GET <path>" or "POST <path> <body>" (fixture mode replays a POST only for the exact recorded body)."""
     root = tmp_path_factory.mktemp("data")
     make_root(root, bad_line_in=SC[6], labels=LABELS)              # the overlay test's synthetic reference steps
@@ -65,7 +65,7 @@ def record(tmp_path_factory):
         try:
             queued = post(c, {"scenario": SC[3]}).json()               # queued behind the busy worker
             get = lambda path: (f"GET {path}", c.get(f"/api/v1{path}"))
-            for key, r in [get("/status"), get("/scenarios"), get("/sessions")] + \
+            for key, r in [get("/status"), get("/model"), get("/scenarios"), get("/sessions")] + \
                     [get(f"/sessions/{s['session_id']}") for s in (ready, final, failed, queued)] + \
                     [get(f"/sessions/{gone['session_id']}"), get(f"/sessions/{app.state.instance_id}.{'A' * 22}")]:
                 out[key] = (r.status_code, r.json())

@@ -1,0 +1,29 @@
+{
+  "error": {
+    "code": "session_closed",
+    "details": {
+      "ended_utc": "2026-12-08T13:00:03.000+00:00",
+      "reason": "deleted by client",
+      "recipe": {
+        "expect": {
+          "files_sha256": {
+            "russellmitchell.yaml": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2",
+            "russellmitchell_aminer.json": "692c66c73207ea01aac6c0e1757caa82526c5c6ab0c7529c80dd5163ccc22cf4",
+            "russellmitchell_wazuh.json": "f83b8c2eaaf08335e9565ac4229d3870b59947292375179ba5ea31cf918523d3"
+          },
+          "model_id": "rf_recency_v1",
+          "raw_data_manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+          "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+        },
+        "model": "held_out",
+        "on_error": "raise",
+        "scenario": "russellmitchell"
+      },
+      "reload": "POST /api/v1/sessions with details.recipe as the body",
+      "session_id": "Fx7Tq2Lm.session-deleted_______",
+      "state": "closed"
+    },
+    "message": "session closed at 2026-12-08T13:00:03.000+00:00",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

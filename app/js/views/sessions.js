@@ -1,0 +1,282 @@
+// Sessions screen (design §9): "Which verified scenario am I investigating, and is it ready?"
+// Blocks: scenarios (manifest-verified files, start form) · live sessions (state, integrity) · ended and lost sessions
+// (reload from the recipe). Each block renders on its own, so polling never steals focus from the start form.
+import * as api from "../api.js";
+import { LIST_POLL_MS, SESSION_POLL_MS, now } from "../config.js";
+import { h, replace } from "../components/dom.js";
+import { emptyRow, errorFrame, loadingRows } from "../components/state.js";
+import { MISSING, shortHash } from "../model/format.js";
+import { ACTIVE, lostRows, reloadBody, scenarioRows, sessionRow, tombstoneRow } from "../model/sessions.js";
+import { forgetRecipe, loadRecipes, rememberRecipe } from "../store.js";
+
+export function mount(root, ctx) {
+  const st = { scenarios: null, scenErr: null, list: null, listErr: null, form: null, formErr: null,
+               expanded: new Set(), details: new Map(), actionErr: null, timer: null, alive: true };
+
+  const live = h("tbody"), ended = h("tbody"), scen = h("tbody");
+  const liveFrame = h("div"), endedFrame = h("div"), scenFrame = h("div"), notice = h("div", { "aria-live": "polite" });
+  const sub = h("p", { class: "sub" });
+  const side = h("div", { class: "side" });
+
+  replace(root,
+    h("div", { class: "title-row" },
+      h("div", {}, h("h1", { text: "Sessions" }), sub),
+      side),
+    notice,
+    h("section", { "aria-labelledby": "h-scen" },
+      h("div", { class: "section-head" }, h("h2", { id: "h-scen", text: "Verified scenarios" }),
+        h("span", { class: "muted small", text: "Raw files are re-hashed against the trusted manifest before every read" })),
+      h("div", { class: "panel flush" }, scenFrame,
+        h("table", { class: "stack" },
+          h("thead", {}, h("tr", {}, h("th", { text: "Scenario" }), h("th", { class: "n", text: "Wazuh lines" }),
+            h("th", { class: "n", text: "AMiner lines" }), h("th", { text: "Files" }),
+            h("th", { class: "hide-tablet", text: "Wazuh SHA-256" }), h("th", { class: "n" }, h("span", { class: "visually-hidden", text: "Action" })))),
+          scen))),
+    h("section", { "aria-labelledby": "h-live" },
+      h("div", { class: "section-head" }, h("h2", { id: "h-live", text: "Live sessions" }),
+        h("span", { class: "muted small", text: "Expire after 1 h without use" })),
+      h("div", { class: "panel flush" }, liveFrame,
+        h("table", { class: "stack" },
+          h("thead", {}, h("tr", {}, h("th", { text: "Scenario" }), h("th", { text: "Model" }), h("th", { text: "State" }),
+            h("th", { class: "hide-tablet", text: "Created" }), h("th", { class: "hide-tablet", text: "Expires" }),
+            h("th", { class: "n" }, h("span", { class: "visually-hidden", text: "Actions" })))),
+          live))),
+    h("section", { "aria-labelledby": "h-ended" },
+      h("div", { class: "section-head" }, h("h2", { id: "h-ended", text: "Ended and lost sessions" }),
+        h("span", { class: "muted small", text: "Reload replays the same verified bytes with the same model" })),
+      h("div", { class: "panel flush" }, endedFrame,
+        h("table", { class: "stack" },
+          h("thead", {}, h("tr", {}, h("th", { text: "Scenario" }), h("th", { text: "Ended" }), h("th", { text: "Reason" }),
+            h("th", { class: "n" }, h("span", { class: "visually-hidden", text: "Action" })))),
+          ended))));
+
+  // ---------- header ----------
+  function renderHeader() {
+    const s = ctx.status;
+    replace(sub, !s ? "Server status unknown"
+      : s.raw_data_manifest?.ok
+        ? ["Raw-data manifest ", h("span", { class: "mono", text: shortHash(s.raw_data_manifest.manifest_sha256) }),
+           " verified at server start"]
+        : "Raw-data manifest not verified: data endpoints are unavailable");
+    const n = st.list?.sessions?.length;
+    replace(side, s ? [`Instance `, h("span", { class: "mono", text: s.instance_id }), n === undefined ? "" : ` · ${n} live`] : "");
+  }
+
+  function say(text) { replace(notice, text ? h("p", { class: "notice", text }) : null); }
+
+  // ---------- scenarios ----------
+  function renderScenarios() {
+    replace(scenFrame, st.scenErr && errorFrame(st.scenErr, { retry: { label: "Retry", run: loadScenarios } }));
+    if (!st.scenarios) return replace(scen, st.scenErr ? [] : loadingRows(6, 4));
+    const rows = scenarioRows(st.scenarios);
+    if (!rows.length) return replace(scen, emptyRow(6, "No scenarios in the trusted manifest."));
+    replace(scen, rows.flatMap((r) => [
+      h("tr", {},
+        h("td", { class: "lead" }, r.scenario,
+          h("span", { class: "sub compact mono", title: r.wazuhSha ?? "", text: `Wazuh SHA-256 ${r.wazuhShaShort}` })),
+        h("td", { class: "n num", "data-label": "Wazuh lines", text: r.wazuhLines }),
+        h("td", { class: "n num", "data-label": "AMiner lines", text: r.aminerLines }),
+        h("td", { "data-label": "Files" }, r.present === r.total ? `${r.present} of ${r.total} present`
+          : h("span", { class: "pill neg", text: `${r.present} of ${r.total} present` })),
+        h("td", { class: "hide-tablet mono", title: r.wazuhSha ?? "", text: r.wazuhShaShort }),
+        h("td", { class: "n" }, h("div", { class: "actions" },
+          h("button", { class: "btn small", type: "button", "aria-expanded": String(st.form?.scenario === r.scenario),
+                        on: { click: () => toggleForm(r.scenario) } }, st.form?.scenario === r.scenario ? "Cancel" : "Start")))),
+      st.form?.scenario === r.scenario && formRow(r.scenario),
+    ]));
+  }
+
+  function seg(label, key, options) {
+    return h("div", { class: "field" }, h("span", { class: "muted small", text: label }),
+      h("div", { class: "segmented", role: "group", "aria-label": label },
+        options.map(([value, text]) => h("button", { type: "button", "aria-pressed": String(st.form[key] === value),
+          on: { click: () => { st.form[key] = value; renderScenarios(); } } }, text))));
+  }
+
+  function formRow(scenario) {
+    return h("tr", { class: "form-row" }, h("td", { colspan: 6 },
+      h("div", { class: "start-form" },
+        seg("Model", "model", [["held_out", "Held-out (default)"], ["final", "Final: in-sample"]]),
+        seg("Malformed raw lines", "on_error", [["raise", "Stop (default)"], ["skip", "Skip and report"]]),
+        h("button", { class: "btn primary", type: "button", on: { click: () => start(scenario) } }, "Start session"),
+        st.form.model === "final" && h("p", { class: "warn", text: "The final model was trained on all eight scenarios, including this one: every prediction will be in-sample and flagged as such." }),
+        st.form.on_error === "skip" && h("p", { class: "warn", text: "Skipped records are reported; skipping a Suricata alert can leave its fast.log mirror unpaired." }),
+        st.formErr && errorFrame(st.formErr))));
+  }
+
+  function toggleForm(scenario) {
+    st.form = st.form?.scenario === scenario ? null : { scenario, model: "held_out", on_error: "raise" };
+    st.formErr = null;
+    renderScenarios();
+  }
+
+  async function start(scenario) {
+    const r = await api.createSession({ scenario, model: st.form.model, on_error: st.form.on_error });
+    if (!r.ok) { st.formErr = r; return renderScenarios(); }
+    rememberRecipe(r.data);
+    st.form = null; st.formErr = null;
+    say(`Session started for ${scenario}: verifying and reading the raw files.`);
+    renderScenarios();
+    await loadList();
+  }
+
+  // ---------- live, ended and lost sessions ----------
+  function renderSessions() {
+    renderHeader();
+    replace(liveFrame, st.listErr && errorFrame(st.listErr, { retry: { label: "Retry", run: loadList } }),
+                       st.actionErr && errorFrame(st.actionErr));
+    if (!st.list) {
+      replace(live, st.listErr ? [] : loadingRows(6, 2));
+      replace(ended, st.listErr ? emptyRow(4, "Unavailable until the session list loads (see above).") : loadingRows(4, 1));
+      return;
+    }
+    const rows = st.list.sessions.map((v) => sessionRow(st.details.get(v.session_id) ?? v, now()));
+    replace(live, rows.length ? rows.flatMap(liveRow) : emptyRow(6, "No live sessions. Start one from a verified scenario above."));
+    const tombs = st.list.tombstones.map(tombstoneRow).reverse();
+    const known = new Set([...st.list.sessions.map((s) => s.session_id), ...tombs.map((t) => t.id)]);
+    const lost = lostRows(loadRecipes(), ctx.status?.instance_id, known);
+    const endedRows = [
+      ...lost.map((l) => h("tr", {}, h("td", { class: "lead", text: l.scenario }),
+        h("td", { "data-label": "Ended", text: "Earlier server instance" }),
+        h("td", { "data-label": "Reason", text: "Lost on restart (recipe saved in this browser)" }),
+        h("td", { class: "n" }, h("div", { class: "actions" },
+          reloadButton(l.recipe, l.verified),
+          h("button", { class: "btn small ghost", type: "button", on: { click: () => { forgetRecipe(l.id); renderSessions(); } } }, "Forget"))))),
+      ...tombs.slice(0, 50).map((t) => h("tr", {}, h("td", { class: "lead", text: t.scenario }),
+        h("td", { class: "num", "data-label": "Ended", text: `${t.state} · ${t.ended}` }),
+        h("td", { "data-label": "Reason", text: t.reason }),
+        h("td", { class: "n" }, h("div", { class: "actions" }, t.recipe && reloadButton(t.recipe, t.verified))))),
+    ];
+    replace(ended, endedRows.length ? endedRows : emptyRow(4, "No ended sessions."));
+  }
+
+  function reloadButton(recipe, verified) {
+    return h("button", { class: "btn small", type: "button", title: verified ? "Checks the same file hashes, manifest and model" : "No saved hashes: reloads unverified",
+                         on: { click: () => reload(recipe) } }, verified ? "Reload" : "Reload (unverified)");
+  }
+
+  function liveRow(r) {
+    const open = st.expanded.has(r.id);
+    const stateCell = h("td", { "data-label": "State" },
+      h("span", { class: `pill ${r.pill}`, text: r.state }),
+      r.activeText && h("span", { class: "sub", text: r.activeText }),
+      r.error && h("span", { class: "sub", text: `${r.error.code}: ${r.error.message}` }),
+      h("span", { class: "sub compact num", text: `Created ${r.created} · expires ${r.expires}` }));
+    return [
+      h("tr", {},
+        h("td", { class: "lead" }, r.scenario, h("span", { class: "sub mono id", title: r.id, text: r.id })),
+        h("td", { "data-label": "Model" }, r.model, r.inSample && h("span", { class: "sub", text: "every prediction flagged in-sample" })),
+        stateCell,
+        h("td", { class: "hide-tablet num", text: r.created }),
+        h("td", { class: "hide-tablet num", text: r.expires }),
+        h("td", { class: "n" }, h("div", { class: "actions" },
+          r.canOpen && h("a", { class: "btn small primary", href: `#/replay/${r.id}` }, "Open replay"),
+          r.state === "ready" && h("button", { class: "btn small", type: "button", "aria-expanded": String(open),
+                                              on: { click: () => toggleDetail(r.id) } }, open ? "Hide integrity" : "Integrity"),
+          r.state === "failed" && r.recipe && h("button", { class: "btn small", type: "button", on: { click: () => reload(r.recipe) } },
+            r.error?.retryable ? "Retry" : "Start again"),
+          h("button", { class: "btn small ghost", type: "button", on: { click: () => remove(r) } }, "Delete")))),
+      open && h("tr", { class: "detail-row" }, h("td", { colspan: 6 }, detail(r))),
+    ];
+  }
+
+  function detail(r) {
+    const full = st.details.get(r.id);
+    const rep = full ? sessionRow(full).report : null;
+    return h("div", {},
+      h("dl", { class: "kv" },
+        h("dt", { text: "Alerts after de-duplication" }), h("dd", { class: "num", text: r.alerts }),
+        h("dt", { text: "Manifest" }), h("dd", { class: "mono", text: r.manifest }),
+        rep ? [h("dt", { text: "Rejected raw records" }), h("dd", { class: "num", text: rep.rejected }),
+               h("dt", { text: "fast.log mirrors removed / kept unpaired" }), h("dd", { class: "num", text: `${rep.dropped} / ${rep.unpaired}` }),
+               h("dt", { text: "Content duplicates kept" }), h("dd", { class: "num", text: rep.dups })]
+            : [h("dt", { text: "Ingestion report" }), h("dd", { class: "muted", text: "loading…" })]),
+      h("table", { class: "files" },
+        h("thead", {}, h("tr", {}, h("th", { text: "File" }), h("th", { text: "SHA-256" }), h("th", { class: "n", text: "Bytes" }),
+          h("th", { class: "n", text: "Lines" }), h("th", { text: "Verified" }))),
+        h("tbody", {}, r.files.map((f) => h("tr", {},
+          h("td", { text: f.name }), h("td", { class: "mono", title: f.sha256, text: f.shaShort }),
+          h("td", { class: "n num", text: f.bytes }), h("td", { class: "n num", text: f.lines }),
+          h("td", { text: [f.before && "before read", f.during && "during read", f.afterParse && "after parse"].filter(Boolean).join(", ") || MISSING }))))));
+  }
+
+  async function toggleDetail(id) {
+    if (st.expanded.has(id)) st.expanded.delete(id); else st.expanded.add(id);
+    renderSessions();
+    if (st.expanded.has(id) && !st.details.get(id)?.ingestion) {
+      const r = await api.getSession(id);
+      if (r.ok) { st.details.set(id, r.data); rememberRecipe(r.data); }
+      renderSessions();
+    }
+  }
+
+  async function reload(recipe) {
+    const r = await api.createSession(reloadBody(recipe));
+    st.actionErr = r.ok ? null : r;
+    if (r.ok) { rememberRecipe(r.data); say(`Reloading ${recipe.scenario} from its recipe.`); }
+    await loadList();
+  }
+
+  async function remove(row) {
+    if (!globalThis.confirm(`Delete the ${row.scenario} session? Its alerts are released; you can reload it from its recipe.`)) return;
+    const r = await api.deleteSession(row.id);
+    st.actionErr = r.ok ? null : r;
+    if (r.ok) say(`Session for ${row.scenario} ${r.data.state}.`);
+    await loadList();
+  }
+
+  // ---------- loading and polling ----------
+  async function loadScenarios() {
+    st.scenErr = null; renderScenarios();
+    const r = await api.getScenarios();
+    if (!st.alive) return;
+    if (r.ok) st.scenarios = r.data; else st.scenErr = r;
+    renderScenarios();
+  }
+
+  async function loadList() {
+    const r = await api.listSessions();
+    if (!st.alive) return;
+    if (r.ok) {
+      st.list = r.data; st.listErr = null;
+      for (const v of r.data.sessions) rememberRecipe(v);
+      for (const t of r.data.tombstones) if (t.recipe) rememberRecipe({ session_id: t.session_id, recipe: t.recipe });
+    } else st.listErr = r;
+    renderSessions();
+    schedule();
+  }
+
+  async function pollActive() {
+    const active = (st.list?.sessions ?? []).filter((v) => ACTIVE.includes((st.details.get(v.session_id) ?? v).state));
+    for (const v of active) {
+      const r = await api.getSession(v.session_id);
+      if (!st.alive) return;
+      if (r.ok) { st.details.set(v.session_id, r.data); rememberRecipe(r.data); }
+    }
+    const anyActive = active.length > 0;
+    if (anyActive) {
+      const done = active.filter((v) => !ACTIVE.includes(st.details.get(v.session_id)?.state));
+      if (done.length) return loadList();
+      renderSessions();
+    }
+    return anyActive;
+  }
+
+  function schedule() {
+    clearTimeout(st.timer);
+    if (!st.alive || document.hidden) return;
+    const busy = (st.list?.sessions ?? []).some((v) => ACTIVE.includes((st.details.get(v.session_id) ?? v).state));
+    st.timer = setTimeout(async () => { if (busy) { await pollActive(); schedule(); } else loadList(); },
+                          busy ? SESSION_POLL_MS : LIST_POLL_MS);
+  }
+
+  const onVisible = () => { if (!document.hidden) loadList(); };
+  document.addEventListener("visibilitychange", onVisible);
+  renderScenarios(); renderSessions();
+  loadScenarios(); loadList();
+
+  return {
+    onStatus() { renderHeader(); renderSessions(); },
+    unmount() { st.alive = false; clearTimeout(st.timer); document.removeEventListener("visibilitychange", onVisible); },
+  };
+}

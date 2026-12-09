@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "session_not_found",
+    "message": "no such session",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

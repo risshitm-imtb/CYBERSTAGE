@@ -1,0 +1,189 @@
+{
+  "raw_data_manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+  "scenarios": [
+    {
+      "files": {
+        "fox.yaml": {
+          "bytes": 114,
+          "lines": null,
+          "present": true,
+          "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2"
+        },
+        "fox_aminer.json": {
+          "bytes": 402,
+          "lines": 2,
+          "present": true,
+          "sha256": "bed3c7528ceae78162de5c39858902c58b74bd3564c6c3449fcbead632de5930"
+        },
+        "fox_wazuh.json": {
+          "bytes": 1276,
+          "lines": 5,
+          "present": true,
+          "sha256": "f26ad317c6fb1ec8c4e1eee22ccdfe8603fabb8817ed162af95e78dd4c568e56"
+        }
+      },
+      "scenario": "fox"
+    },
+    {
+      "files": {
+        "harrison.yaml": {
+          "bytes": 114,
+          "lines": null,
+          "present": true,
+          "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2"
+        },
+        "harrison_aminer.json": {
+          "bytes": 402,
+          "lines": 2,
+          "present": true,
+          "sha256": "3d0b782f3384075d86f5207926ef74a81afec823d82c67d8475a8e5384e64134"
+        },
+        "harrison_wazuh.json": {
+          "bytes": 1276,
+          "lines": 5,
+          "present": true,
+          "sha256": "a2e97d59d474033930a6f2bd78a4507d67184a3d123a4ce95fc1ba4204716da4"
+        }
+      },
+      "scenario": "harrison"
+    },
+    {
+      "files": {
+        "russellmitchell.yaml": {
+          "bytes": 114,
+          "lines": null,
+          "present": true,
+          "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2"
+        },
+        "russellmitchell_aminer.json": {
+          "bytes": 402,
+          "lines": 2,
+          "present": true,
+          "sha256": "692c66c73207ea01aac6c0e1757caa82526c5c6ab0c7529c80dd5163ccc22cf4"
+        },
+        "russellmitchell_wazuh.json": {
+          "bytes": 1276,
+          "lines": 5,
+          "present": true,
+          "sha256": "f83b8c2eaaf08335e9565ac4229d3870b59947292375179ba5ea31cf918523d3"
+        }
+      },
+      "scenario": "russellmitchell"
+    },
+    {
+      "files": {
+        "santos.yaml": {
+          "bytes": 114,
+          "lines": null,
+          "present": true,
+          "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2"
+        },
+        "santos_aminer.json": {
+          "bytes": 402,
+          "lines": 2,
+          "present": true,
+          "sha256": "5097fb167c623cd0d9d2f0d9b70dd0bc42d8e2bff5f395a10b0cadf748144f6d"
+        },
+        "santos_wazuh.json": {
+          "bytes": 1276,
+          "lines": 5,
+          "present": true,
+          "sha256": "a13e825a10a98562de473bab53c8bc112c40a41dbde43e100d7d3fcc59e80808"
+        }
+      },
+      "scenario": "santos"
+    },
+    {
+      "files": {
+        "shaw.yaml": {
+          "bytes": 114,
+          "lines": null,
+          "present": true,
+          "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2"
+        },
+        "shaw_aminer.json": {
+          "bytes": 402,
+          "lines": 2,
+          "present": true,
+          "sha256": "8a336930d72a946d90e5d3605aac5420948dc2739ba1a04b9433094d94b81a58"
+        },
+        "shaw_wazuh.json": {
+          "bytes": 1276,
+          "lines": 5,
+          "present": true,
+          "sha256": "610a7290ce84cc973002f04f98986354f7d708cad6043fde994bd3b67afae3c5"
+        }
+      },
+      "scenario": "shaw"
+    },
+    {
+      "files": {
+        "wardbeck.yaml": {
+          "bytes": 114,
+          "lines": null,
+          "present": true,
+          "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2"
+        },
+        "wardbeck_aminer.json": {
+          "bytes": 402,
+          "lines": 2,
+          "present": true,
+          "sha256": "128a31fa44d839f10eb0c28b4f79082e30b81c962dbb1bb94d98e7061b6792d7"
+        },
+        "wardbeck_wazuh.json": {
+          "bytes": 1276,
+          "lines": 5,
+          "present": true,
+          "sha256": "ae38cc1f835ac8b0676b231caf7c4148014e0a1a6a8ab42fc7d022ee7c037001"
+        }
+      },
+      "scenario": "wardbeck"
+    },
+    {
+      "files": {
+        "wheeler.yaml": {
+          "bytes": 114,
+          "lines": null,
+          "present": true,
+          "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2"
+        },
+        "wheeler_aminer.json": {
+          "bytes": 402,
+          "lines": 2,
+          "present": true,
+          "sha256": "77bbe40a98db746cf72c82e85f695ce4ec6b1894db61d18ef2b5c9cba0ce9481"
+        },
+        "wheeler_wazuh.json": {
+          "bytes": 1294,
+          "lines": 6,
+          "present": true,
+          "sha256": "a4918d9506633bdb8ad95b34aedbf1bfd1f7674482e06ae6ef80d66ab5aba69b"
+        }
+      },
+      "scenario": "wheeler"
+    },
+    {
+      "files": {
+        "wilson.yaml": {
+          "bytes": 114,
+          "lines": null,
+          "present": true,
+          "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2"
+        },
+        "wilson_aminer.json": {
+          "bytes": 402,
+          "lines": 2,
+          "present": true,
+          "sha256": "a7045d385671f717596be5e969d142db9eb2b6f48a135b603db96240c10ec509"
+        },
+        "wilson_wazuh.json": {
+          "bytes": 1276,
+          "lines": 5,
+          "present": true,
+          "sha256": "0a4ba0014dcef624e070b73b98ea0d303c8c818e31d94d5c97be2aa6d569c447"
+        }
+      },
+      "scenario": "wilson"
+    }
+  ]
+}

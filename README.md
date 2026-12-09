@@ -36,6 +36,7 @@ pip install -r requirements.txt    # only if recreating the env
 | `src/data/raw_manifest.py` | Trusted SHA-256 manifest of the raw data (`configs/raw_data_manifest.json`) |
 | `src/backend/` | Localhost HTTP/JSON API: sessions, predictions, timelines, reference overlay (`docs/api.md`) |
 | `docs/api.md` | Backend API reference |
+| `app/` | Local dashboard: vanilla HTML/CSS/ES modules, no build step (`reports/stage4_8_frontend_design.md`) |
 | `configs/` | Pipeline settings, stage mapping, server_configs manifest |
 | `reports/` | Audit, label mapping, sequence feasibility, per-step statistics |
 | `results/` | Lightweight machine-readable audit outputs |
@@ -56,3 +57,33 @@ RAW_ADAPTER_FULL=1 BACKEND_FULL=1 python -m pytest -q tests/test_raw_adapter.py 
 ```
 
 The official `server_configs/*.yaml` go in `data/raw/server_configs/` (see `configs/server_configs_manifest.csv`).
+
+## Dashboard (Stage 4.8)
+
+A local, read-only dashboard for the backend. It needs no build step and installs nothing. Two processes, both bound
+to loopback:
+
+```
+python -m src.backend                                   # terminal 1: API on http://127.0.0.1:8000
+python -m http.server 5173 -d app -b 127.0.0.1          # terminal 2: dashboard files (keep -b 127.0.0.1)
+```
+
+- **Open exactly http://127.0.0.1:5173.** The backend allows only that origin (`cors_origins` in
+  `configs/backend.yaml`), so `http://localhost:5173` is refused, and the page says so.
+- **Stop** either process with Ctrl+C. The backend cancels its jobs and audits the shutdown; the page shows "Server
+  unreachable" until it is back.
+- **Sessions live in server memory and are lost on a restart.** The browser keeps each session's recipe, and
+  Sessions → "Ended and lost sessions" reloads them. A recipe with saved hashes is verified on reload.
+- **The ground-truth overlay** (Replay, Stage 4.8.2) appears only with `evaluation_overlay: true` in
+  `configs/backend.yaml`. It is reference-only.
+- **Fixture mode:** `http://127.0.0.1:5173/?fixtures=1` renders recorded responses from `app/test/fixtures/`, with no
+  backend. It is used for screenshots and the taste inspector.
+- **Tests:**
+  - `node --test "app/test/*.test.mjs"` for the dashboard's view models;
+  - `python -m pytest -q tests/test_frontend_fixtures.py` checks that the fixtures still match the live API. Re-record
+    them with `FRONTEND_FIXTURES_WRITE=1`.
+- **Third-party files:**
+  - `app/vendor/`: taste-skill `app.css` and `charts.js`, MIT, Copyright (c) 2026 Leonxlnx;
+  - `app/fonts/`: Geist and Geist Mono, SIL OFL 1.1, Copyright (c) 2023 Vercel, in collaboration with basement.studio.
+
+  Their sources, pinned versions and hashes are in each folder's `README.md`.

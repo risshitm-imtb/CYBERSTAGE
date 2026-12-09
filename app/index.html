@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next-stage replay</title>
+  <meta name="description" content="Local dashboard for replaying AIT-ADS scenarios with the rf_recency_v1 next-stage model.">
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/app.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <script src="vendor/charts.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="#/sessions" aria-label="Next-stage replay, home">
+        <svg class="mark" viewBox="0 0 22 22" aria-hidden="true">
+          <rect x="1" y="13" width="4" height="8" rx="1" fill="#141414"/>
+          <rect x="7" y="9" width="4" height="12" rx="1" fill="#141414"/>
+          <rect x="13" y="5" width="4" height="16" rx="1" fill="#141414"/>
+          <rect x="19" y="1" width="2" height="20" rx="1" fill="#1d5fbf"/>
+        </svg>
+        <span>Next-stage replay</span>
+      </a>
+      <nav id="nav" class="nav" aria-label="Screens">
+        <a href="#/replay" data-route="replay">Replay</a>
+        <a href="#/sessions" data-route="sessions">Sessions</a>
+        <a href="#/model" data-route="model">Model</a>
+      </nav>
+      <div id="server" class="server" role="status" aria-live="polite"></div>
+      <button id="menu-btn" class="btn ghost menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">Menu</button>
+    </div>
+  </header>
+  <div class="column">
+    <div id="banner" aria-live="polite"></div>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <noscript><p class="column">This dashboard needs JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-12-08T13:00:00.000+00:00",
+  "data": null,
+  "error": null,
+  "expires_utc": null,
+  "ingestion": null,
+  "instance_id": "Fx7Tq2Lm",
+  "integrity": null,
+  "job_id": "Fx7Tq2Lm.job-queued____________",
+  "last_used_utc": "2026-12-08T13:00:05.000+00:00",
+  "model": {
+    "in_sample": false,
+    "key": "fold:santos",
+    "model_id": "rf_recency_v1",
+    "selection": "held_out",
+    "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+  },
+  "recipe": {
+    "model": "held_out",
+    "on_error": "raise",
+    "scenario": "santos"
+  },
+  "session_id": "Fx7Tq2Lm.session-queued________",
+  "state": "queued"
+}

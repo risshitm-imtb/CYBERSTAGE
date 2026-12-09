@@ -1,0 +1,223 @@
+{
+  "sessions": [
+    {
+      "created_utc": "2026-12-08T13:00:00.000+00:00",
+      "data": {
+        "alerts": 6,
+        "alerts_by_source": {
+          "aminer": 2,
+          "suricata": 1,
+          "wazuh": 3
+        },
+        "t_first": 1642724400.000001,
+        "t_last": 1642724520.5
+      },
+      "error": null,
+      "expires_utc": "2026-12-08T14:00:05.000+00:00",
+      "instance_id": "Fx7Tq2Lm",
+      "integrity": {
+        "files": {
+          "fox.yaml": {
+            "bytes": 114,
+            "lines": null,
+            "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2",
+            "verified_after_parse": true,
+            "verified_before_read": true,
+            "verified_during_read": false
+          },
+          "fox_aminer.json": {
+            "bytes": 402,
+            "lines": 2,
+            "sha256": "bed3c7528ceae78162de5c39858902c58b74bd3564c6c3449fcbead632de5930",
+            "verified_after_parse": false,
+            "verified_before_read": true,
+            "verified_during_read": true
+          },
+          "fox_wazuh.json": {
+            "bytes": 1276,
+            "lines": 5,
+            "sha256": "f26ad317c6fb1ec8c4e1eee22ccdfe8603fabb8817ed162af95e78dd4c568e56",
+            "verified_after_parse": false,
+            "verified_before_read": true,
+            "verified_during_read": true
+          }
+        },
+        "manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+        "verified_utc": "2026-12-08T13:00:04.000+00:00"
+      },
+      "job_id": "Fx7Tq2Lm.job-ready_____________",
+      "last_used_utc": "2026-12-08T13:00:05.000+00:00",
+      "model": {
+        "in_sample": false,
+        "key": "fold:fox",
+        "model_id": "rf_recency_v1",
+        "selection": "held_out",
+        "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+      },
+      "recipe": {
+        "expect": {
+          "files_sha256": {
+            "fox.yaml": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2",
+            "fox_aminer.json": "bed3c7528ceae78162de5c39858902c58b74bd3564c6c3449fcbead632de5930",
+            "fox_wazuh.json": "f26ad317c6fb1ec8c4e1eee22ccdfe8603fabb8817ed162af95e78dd4c568e56"
+          },
+          "model_id": "rf_recency_v1",
+          "raw_data_manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+          "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+        },
+        "model": "held_out",
+        "on_error": "raise",
+        "scenario": "fox"
+      },
+      "session_id": "Fx7Tq2Lm.session-ready_________",
+      "state": "ready"
+    },
+    {
+      "created_utc": "2026-12-08T13:00:00.000+00:00",
+      "data": {
+        "alerts": 6,
+        "alerts_by_source": {
+          "aminer": 2,
+          "suricata": 1,
+          "wazuh": 3
+        },
+        "t_first": 1642810800.000001,
+        "t_last": 1642810920.5
+      },
+      "error": null,
+      "expires_utc": "2026-12-08T14:00:05.000+00:00",
+      "instance_id": "Fx7Tq2Lm",
+      "integrity": {
+        "files": {
+          "harrison.yaml": {
+            "bytes": 114,
+            "lines": null,
+            "sha256": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2",
+            "verified_after_parse": true,
+            "verified_before_read": true,
+            "verified_during_read": false
+          },
+          "harrison_aminer.json": {
+            "bytes": 402,
+            "lines": 2,
+            "sha256": "3d0b782f3384075d86f5207926ef74a81afec823d82c67d8475a8e5384e64134",
+            "verified_after_parse": false,
+            "verified_before_read": true,
+            "verified_during_read": true
+          },
+          "harrison_wazuh.json": {
+            "bytes": 1276,
+            "lines": 5,
+            "sha256": "a2e97d59d474033930a6f2bd78a4507d67184a3d123a4ce95fc1ba4204716da4",
+            "verified_after_parse": false,
+            "verified_before_read": true,
+            "verified_during_read": true
+          }
+        },
+        "manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+        "verified_utc": "2026-12-08T13:00:04.000+00:00"
+      },
+      "job_id": "Fx7Tq2Lm.job-final_____________",
+      "last_used_utc": "2026-12-08T13:00:05.000+00:00",
+      "model": {
+        "in_sample": true,
+        "key": "final",
+        "model_id": "rf_recency_v1",
+        "selection": "final",
+        "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+      },
+      "recipe": {
+        "expect": {
+          "files_sha256": {
+            "harrison.yaml": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2",
+            "harrison_aminer.json": "3d0b782f3384075d86f5207926ef74a81afec823d82c67d8475a8e5384e64134",
+            "harrison_wazuh.json": "a2e97d59d474033930a6f2bd78a4507d67184a3d123a4ce95fc1ba4204716da4"
+          },
+          "model_id": "rf_recency_v1",
+          "raw_data_manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+          "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+        },
+        "model": "final",
+        "on_error": "raise",
+        "scenario": "harrison"
+      },
+      "session_id": "Fx7Tq2Lm.session-final_________",
+      "state": "ready"
+    },
+    {
+      "created_utc": "2026-12-08T13:00:00.000+00:00",
+      "data": null,
+      "error": {
+        "code": "adapter_input_error",
+        "message": "wazuh:3: invalid JSON",
+        "retryable": false
+      },
+      "expires_utc": "2026-12-08T14:00:05.000+00:00",
+      "instance_id": "Fx7Tq2Lm",
+      "integrity": null,
+      "job_id": "Fx7Tq2Lm.job-failed____________",
+      "last_used_utc": "2026-12-08T13:00:05.000+00:00",
+      "model": {
+        "in_sample": false,
+        "key": "fold:wheeler",
+        "model_id": "rf_recency_v1",
+        "selection": "held_out",
+        "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+      },
+      "recipe": {
+        "model": "held_out",
+        "on_error": "raise",
+        "scenario": "wheeler"
+      },
+      "session_id": "Fx7Tq2Lm.session-failed________",
+      "state": "failed"
+    },
+    {
+      "created_utc": "2026-12-08T13:00:00.000+00:00",
+      "data": null,
+      "error": null,
+      "expires_utc": null,
+      "instance_id": "Fx7Tq2Lm",
+      "integrity": null,
+      "job_id": "Fx7Tq2Lm.job-queued____________",
+      "last_used_utc": "2026-12-08T13:00:05.000+00:00",
+      "model": {
+        "in_sample": false,
+        "key": "fold:santos",
+        "model_id": "rf_recency_v1",
+        "selection": "held_out",
+        "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+      },
+      "recipe": {
+        "model": "held_out",
+        "on_error": "raise",
+        "scenario": "santos"
+      },
+      "session_id": "Fx7Tq2Lm.session-queued________",
+      "state": "queued"
+    }
+  ],
+  "tombstones": [
+    {
+      "ended_utc": "2026-12-08T13:00:03.000+00:00",
+      "reason": "deleted by client",
+      "recipe": {
+        "expect": {
+          "files_sha256": {
+            "russellmitchell.yaml": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2",
+            "russellmitchell_aminer.json": "692c66c73207ea01aac6c0e1757caa82526c5c6ab0c7529c80dd5163ccc22cf4",
+            "russellmitchell_wazuh.json": "f83b8c2eaaf08335e9565ac4229d3870b59947292375179ba5ea31cf918523d3"
+          },
+          "model_id": "rf_recency_v1",
+          "raw_data_manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+          "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+        },
+        "model": "held_out",
+        "on_error": "raise",
+        "scenario": "russellmitchell"
+      },
+      "session_id": "Fx7Tq2Lm.session-deleted_______",
+      "state": "closed"
+    }
+  ]
+}

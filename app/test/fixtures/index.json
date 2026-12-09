@@ -1,0 +1,38 @@
+{
+  "GET /scenarios": {
+    "file": "scenarios.json",
+    "status": 200
+  },
+  "GET /sessions": {
+    "file": "sessions.json",
+    "status": 200
+  },
+  "GET /sessions/Fx7Tq2Lm.missing_______________": {
+    "file": "sessions_Fx7Tq2Lm_missing_______________.json",
+    "status": 404
+  },
+  "GET /sessions/Fx7Tq2Lm.session-deleted_______": {
+    "file": "sessions_Fx7Tq2Lm_session-deleted_______.json",
+    "status": 410
+  },
+  "GET /sessions/Fx7Tq2Lm.session-failed________": {
+    "file": "sessions_Fx7Tq2Lm_session-failed________.json",
+    "status": 200
+  },
+  "GET /sessions/Fx7Tq2Lm.session-final_________": {
+    "file": "sessions_Fx7Tq2Lm_session-final_________.json",
+    "status": 200
+  },
+  "GET /sessions/Fx7Tq2Lm.session-queued________": {
+    "file": "sessions_Fx7Tq2Lm_session-queued________.json",
+    "status": 200
+  },
+  "GET /sessions/Fx7Tq2Lm.session-ready_________": {
+    "file": "sessions_Fx7Tq2Lm_session-ready_________.json",
+    "status": 200
+  },
+  "GET /status": {
+    "file": "status.json",
+    "status": 200
+  }
+}

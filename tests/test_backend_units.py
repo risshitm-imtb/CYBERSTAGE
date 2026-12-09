@@ -30,9 +30,10 @@ def with_(**kw):
     return c
 
 
-def test_committed_config_is_loopback_only_with_no_origins():
+def test_committed_config_is_loopback_only_with_one_dashboard_origin():
     s = st.load_settings()
-    assert (s.host, s.port, s.cors_origins, s.model_id) == ("127.0.0.1", 8000, (), "rf_recency_v1")
+    assert (s.host, s.port, s.model_id) == ("127.0.0.1", 8000, "rf_recency_v1")
+    assert s.cors_origins == ("http://127.0.0.1:5173",)                # Stage 4.8.1: the dashboard, exactly one origin
     assert s.allowed_hosts == frozenset({"127.0.0.1:8000", "localhost:8000", "[::1]:8000"})
     assert s.audit_path.endswith("logs/backend_audit.jsonl")
     assert (s.max_sessions, s.max_queued_jobs, s.idle_ttl_s, s.job_result_ttl_s, s.tombstone_ttl_s,

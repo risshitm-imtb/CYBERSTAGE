@@ -1,0 +1,40 @@
+{
+  "instance_id": "Fx7Tq2Lm",
+  "jobs": {
+    "done": 3,
+    "failed": 1,
+    "queued": 1
+  },
+  "models": {
+    "error": null,
+    "load_seconds": 0.95,
+    "loaded": [
+      "final",
+      "fold:fox",
+      "fold:harrison",
+      "fold:russellmitchell",
+      "fold:santos",
+      "fold:shaw",
+      "fold:wardbeck",
+      "fold:wheeler",
+      "fold:wilson"
+    ],
+    "model_id": "rf_recency_v1",
+    "ready": true
+  },
+  "raw_data_manifest": {
+    "error": null,
+    "files": 25,
+    "manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+    "ok": true
+  },
+  "ready": true,
+  "sessions": {
+    "failed": 1,
+    "queued": 1,
+    "ready": 2
+  },
+  "started_utc": "2026-12-08T12:59:00.000+00:00",
+  "tombstones": 1,
+  "worker_busy": false
+}

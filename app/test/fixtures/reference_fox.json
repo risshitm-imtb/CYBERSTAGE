@@ -1,0 +1,146 @@
+{
+  "checkpoints": [
+    {
+      "checkpoint": 0.25,
+      "current_action": "network_scans",
+      "current_stage": "RECON",
+      "next_action": "service_scans",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724340.0,
+      "tau": 1642724362.5
+    },
+    {
+      "checkpoint": 0.5,
+      "current_action": "network_scans",
+      "current_stage": "RECON",
+      "next_action": "service_scans",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724340.0,
+      "tau": 1642724385.0
+    },
+    {
+      "checkpoint": 0.75,
+      "current_action": "network_scans",
+      "current_stage": "RECON",
+      "next_action": "service_scans",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724340.0,
+      "tau": 1642724407.5
+    },
+    {
+      "checkpoint": 0.25,
+      "current_action": "service_scans",
+      "current_stage": "RECON",
+      "next_action": "dirb",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724430.0,
+      "tau": 1642724445.0
+    },
+    {
+      "checkpoint": 0.5,
+      "current_action": "service_scans",
+      "current_stage": "RECON",
+      "next_action": "dirb",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724430.0,
+      "tau": 1642724460.0
+    },
+    {
+      "checkpoint": 0.75,
+      "current_action": "service_scans",
+      "current_stage": "RECON",
+      "next_action": "dirb",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724430.0,
+      "tau": 1642724475.0
+    },
+    {
+      "checkpoint": 0.25,
+      "current_action": "dirb",
+      "current_stage": "RECON",
+      "next_action": "cracking",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724490.0,
+      "tau": 1642724505.0
+    },
+    {
+      "checkpoint": 0.5,
+      "current_action": "dirb",
+      "current_stage": "RECON",
+      "next_action": "cracking",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724490.0,
+      "tau": 1642724520.0
+    },
+    {
+      "checkpoint": 0.75,
+      "current_action": "dirb",
+      "current_stage": "RECON",
+      "next_action": "cracking",
+      "next_stage": "CREDENTIAL_ACCESS",
+      "step_start": 1642724490.0,
+      "tau": 1642724535.0
+    },
+    {
+      "checkpoint": 0.25,
+      "current_action": "cracking",
+      "current_stage": "CREDENTIAL_ACCESS",
+      "next_action": "END",
+      "next_stage": "END",
+      "step_start": 1642724550.0,
+      "tau": 1642724562.5
+    },
+    {
+      "checkpoint": 0.5,
+      "current_action": "cracking",
+      "current_stage": "CREDENTIAL_ACCESS",
+      "next_action": "END",
+      "next_stage": "END",
+      "step_start": 1642724550.0,
+      "tau": 1642724575.0
+    },
+    {
+      "checkpoint": 0.75,
+      "current_action": "cracking",
+      "current_stage": "CREDENTIAL_ACCESS",
+      "next_action": "END",
+      "next_stage": "END",
+      "step_start": 1642724550.0,
+      "tau": 1642724587.5
+    }
+  ],
+  "labels_sha256": "8daa1d59f4751c9f8b41f13a33fe658ddab0a24639d0d489dd8e0222983f751d",
+  "note": "Ground truth from labels.csv for comparison only. It is never an input to ingestion or prediction.",
+  "reference_only": true,
+  "scenario": "fox",
+  "steps": [
+    {
+      "attack": "network_scans",
+      "case": "A",
+      "end": 1642724430.0,
+      "stage": "RECON",
+      "start": 1642724340.0
+    },
+    {
+      "attack": "service_scans",
+      "case": "A",
+      "end": 1642724490.0,
+      "stage": "RECON",
+      "start": 1642724430.0
+    },
+    {
+      "attack": "dirb",
+      "case": "A",
+      "end": 1642724550.0,
+      "stage": "RECON",
+      "start": 1642724490.0
+    },
+    {
+      "attack": "cracking",
+      "case": "A",
+      "end": 1642724600.0,
+      "stage": "CREDENTIAL_ACCESS",
+      "start": 1642724550.0
+    }
+  ]
+}

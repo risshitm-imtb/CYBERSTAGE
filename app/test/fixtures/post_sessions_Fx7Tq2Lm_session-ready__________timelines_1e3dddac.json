@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-12-08T13:00:00.000+00:00",
+  "error": null,
+  "finished_utc": null,
+  "job_id": "Fx7Tq2Lm.job-timeline__________",
+  "kind": "timeline",
+  "progress": {
+    "done": 0,
+    "total": 121
+  },
+  "result": null,
+  "session_id": "Fx7Tq2Lm.session-ready_________",
+  "state": "queued"
+}

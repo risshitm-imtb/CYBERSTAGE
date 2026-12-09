@@ -64,9 +64,15 @@ A local, read-only dashboard for the backend. It needs no build step and install
 to loopback:
 
 ```
-python -m src.backend                                   # terminal 1: API on http://127.0.0.1:8000
-python -m http.server 5173 -d app -b 127.0.0.1          # terminal 2: dashboard files (keep -b 127.0.0.1)
+python -m src.backend                                                      # terminal 1: API on http://127.0.0.1:8000
+python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1         # terminal 2: dashboard files
 ```
+
+- **Keep both flags on the dashboard server.**
+  - `-b 127.0.0.1` keeps it off the local network.
+  - `--protocol HTTP/1.1` turns on keep-alive. The default HTTP/1.0 opens one connection per file. The page loads about
+    30 module files at once, which overflows `http.server`'s listen backlog of 5. Some module requests are then reset,
+    and the page stays blank (seen on 3 of 10 cold loads; 0 of 20 with the flag).
 
 - **Open exactly http://127.0.0.1:5173.** The backend allows only that origin (`cors_origins` in
   `configs/backend.yaml`), so `http://localhost:5173` is refused, and the page says so.
@@ -74,8 +80,21 @@ python -m http.server 5173 -d app -b 127.0.0.1          # terminal 2: dashboard 
   unreachable" until it is back.
 - **Sessions live in server memory and are lost on a restart.** The browser keeps each session's recipe, and
   Sessions → "Ended and lost sessions" reloads them. A recipe with saved hashes is verified on reload.
-- **The ground-truth overlay** (Replay, Stage 4.8.2) appears only with `evaluation_overlay: true` in
-  `configs/backend.yaml`. It is reference-only.
+- **Replay** (`#/replay/<session id>`, or "Open replay" in Sessions) answers "at this cut time τ, what does the model
+  expect next, and how far can I trust it?".
+  - **Moving τ.** Click or drag the strip, or focus the τ handle: ← / → move one bin, Shift moves 10 bins, and
+    Home / End jump to the first alert or just after the last one.
+  - **Predictions.** One prediction is sent after 250 ms of quiet, with at most one in flight.
+  - **Run timeline** predicts at 200 evenly spaced cut times. It took 13 s on russellmitchell, and it fills the
+    "Predicted next stage" lane. There are no partial results.
+  - **The strip's activity lanes** are each on their own linear scale, labelled with their maximum.
+  - **Reading the numbers.** Vote share is not a probability. The reliability band is historical accuracy on other
+    scenarios.
+- **The ground-truth overlay** appears only with `evaluation_overlay: true` in `configs/backend.yaml`. It is
+  reference-only:
+  - it draws grey bands in its own lane;
+  - it can supply its checkpoints as cut times;
+  - it is never compared with a prediction.
 - **Fixture mode:** `http://127.0.0.1:5173/?fixtures=1` renders recorded responses from `app/test/fixtures/`, with no
   backend. It is used for screenshots and the taste inspector.
 - **Tests:**

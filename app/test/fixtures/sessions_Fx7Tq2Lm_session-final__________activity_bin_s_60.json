@@ -1,0 +1,31 @@
+{
+  "bin_s": 60,
+  "bins": [
+    {
+      "aminer": 1,
+      "suricata": 1,
+      "t_start": 1642810800.0,
+      "wazuh": 1
+    },
+    {
+      "aminer": 1,
+      "suricata": 0,
+      "t_start": 1642810860.0,
+      "wazuh": 1
+    },
+    {
+      "aminer": 0,
+      "suricata": 0,
+      "t_start": 1642810920.0,
+      "wazuh": 1
+    }
+  ],
+  "n_bins": 3,
+  "session_id": "Fx7Tq2Lm.session-final_________",
+  "sources": [
+    "wazuh",
+    "suricata",
+    "aminer"
+  ],
+  "t0": 1642810800.0
+}

@@ -5,7 +5,7 @@ const T = {
   // client-side (api.js)
   unreachable: ["Server unreachable", "Cannot reach the backend at 127.0.0.1:8000. Start it with `python -m src.backend`, and open this page at exactly http://127.0.0.1:5173 (the only origin the backend allows).", "retry"],
   timeout: ["Server did not answer in time", "The request timed out; the server may be busy with an ingestion.", "retry"],
-  fixture_read_only: ["Fixture data", "This page is showing recorded fixture data; start the backend to change sessions.", null],
+  fixture_read_only: ["Fixture data", "This page shows recorded fixture data: only the recorded requests replay. Start the backend for live predictions and session changes.", null],
   // HTTP
   invalid_json: ["Request rejected", "The server could not read the request.", null],
   invalid_request: ["Request rejected", null, null],

@@ -1,0 +1,44 @@
+{
+  "checkpoints": [
+    {
+      "checkpoint": 0.25,
+      "current_action": "wpscan",
+      "current_stage": "RECON",
+      "next_action": "END",
+      "next_stage": "END",
+      "step_start": 1642810800.0,
+      "tau": 1642810815.0
+    },
+    {
+      "checkpoint": 0.5,
+      "current_action": "wpscan",
+      "current_stage": "RECON",
+      "next_action": "END",
+      "next_stage": "END",
+      "step_start": 1642810800.0,
+      "tau": 1642810830.0
+    },
+    {
+      "checkpoint": 0.75,
+      "current_action": "wpscan",
+      "current_stage": "RECON",
+      "next_action": "END",
+      "next_stage": "END",
+      "step_start": 1642810800.0,
+      "tau": 1642810845.0
+    }
+  ],
+  "labels_sha256": "8daa1d59f4751c9f8b41f13a33fe658ddab0a24639d0d489dd8e0222983f751d",
+  "note": "Ground truth from labels.csv for comparison only. It is never an input to ingestion or prediction.",
+  "reference_only": true,
+  "scenario": "harrison",
+  "steps": [
+    {
+      "attack": "wpscan",
+      "case": "A",
+      "end": 1642810860.0,
+      "stage": "RECON",
+      "start": 1642810800.0
+    }
+  ]
+}

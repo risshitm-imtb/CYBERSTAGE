@@ -19,3 +19,15 @@ export const FIXTURES = !!loc && new URLSearchParams(loc.search).has("fixtures")
 export const FIXTURE_NOW_MS = Date.parse("2026-12-08T13:00:30Z");
 export const now = () => (FIXTURES ? FIXTURE_NOW_MS : Date.now());
 export const pageOrigin = () => (loc ? loc.origin : EXPECTED_ORIGIN);
+// Replay (design §11, §12). Server limits are config-only (not in any response), so they are mirrored here; a lowered
+// max_activity_bins is still handled, from the 400's details.min_bin_s.
+export const MAX_ACTIVITY_BINS = 2000;
+export const MAX_TAUS_PER_TIMELINE = 500;
+export const TIMELINE_CUTS = Math.min(200, MAX_TAUS_PER_TIMELINE);
+export const BIN_LADDER = [60, 120, 300, 600, 900, 1800, 3600, 7200, 21600, 43200, 86400];
+export const PREDICT_DEBOUNCE_MS = 250;
+export const WORKER_WAIT_NOTE_MS = 1_000;       // after this, an unanswered prediction says it waits for the worker
+export const JOB_POLL_MS = 1_000;
+export const JOB_POLL_SLOW_MS = 2_000;          // after 30 s
+export const JOB_KEEPALIVE_EVERY = 10;          // every 10th job poll also GETs the session (GET /jobs does not refresh it)
+export const N_SCENARIOS = 8;                   // AIT-ADS: a fold model's bands come from the other N - 1

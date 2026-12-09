@@ -5,15 +5,22 @@ import { API_BASE, FIXTURES, TIMEOUT_GET_MS, TIMEOUT_POST_MS } from "./config.js
 
 let fixtureIndex = null;
 
-async function fromFixtures(method, path) {
-  if (method !== "GET") {
-    return { ok: false, status: 0, code: "fixture_read_only", message: "Fixture data is read-only: start the backend to change sessions.", requestId: null, details: null };
-  }
+async function fromFixtures(method, path, body) {
   fixtureIndex ??= await (await fetch("test/fixtures/index.json")).json();
+  // recorded POSTs replay only for the exact recorded body (e.g. the default cut time and the recorded timeline grid)
+  const posted = body !== undefined && fixtureIndex[`${method} ${path} ${JSON.stringify(body)}`];
+  if (posted) return fromEntry(posted);
+  if (method !== "GET") {
+    return { ok: false, status: 0, code: "fixture_read_only", message: "This page shows recorded fixture data: only the recorded requests replay. Start the backend for live predictions and session changes.", requestId: null, details: null };
+  }
   const entry = fixtureIndex[`GET ${path}`];
   if (!entry) return { ok: false, status: 404, code: "not_found", message: `No fixture for GET ${path}`, requestId: null, details: null };
-  const body = await (await fetch(`test/fixtures/${entry.file}`)).json();
-  return entry.status < 400 ? { ok: true, status: entry.status, data: body } : normaliseError(entry.status, body);
+  return fromEntry(entry);
+}
+
+async function fromEntry(entry) {
+  const data = await (await fetch(`test/fixtures/${entry.file}`)).json();
+  return entry.status < 400 ? { ok: true, status: entry.status, data } : normaliseError(entry.status, data);
 }
 
 export function normaliseError(status, body) {
@@ -28,7 +35,7 @@ export function normaliseError(status, body) {
 }
 
 export async function request(method, path, body) {
-  if (FIXTURES) return fromFixtures(method, path);
+  if (FIXTURES) return fromFixtures(method, path, body);
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), method === "GET" ? TIMEOUT_GET_MS : TIMEOUT_POST_MS);
   try {

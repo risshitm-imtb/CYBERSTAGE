@@ -4,7 +4,7 @@ host: 127.0.0.1
 port: 8000
 # Exact browser origins allowed to call the API, e.g. [http://127.0.0.1:5173]. Loopback only, explicit port,
 # no "*", no "null". Empty = no browser origin is allowed (same-machine tools without an Origin header still work).
-cors_origins: ["http://127.0.0.1:5173"]   # the Stage 4.8 dashboard (python -m http.server 5173 -d app -b 127.0.0.1)
+cors_origins: ["http://127.0.0.1:5173"]   # the Stage 4.8 dashboard (python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1)
 model_id: rf_recency_v1
 max_body_bytes: 65536
 # Reference-only ground-truth overlay (GET /api/v1/reference/{scenario}). Off: labels.csv is never opened.

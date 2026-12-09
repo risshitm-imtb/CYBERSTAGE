@@ -1,0 +1,40 @@
+# Phase 3D robustness grid (reports/phase3d_robustness_design.md §4, approved D1-D7). Fixed before any run.
+# condition_index = position in `conditions` (0-based); it enters the seed formula, so never reorder this list.
+model_id: rf_recency_v1            # frozen fold models only (regime R1: test-time perturbation, no refitting)
+regime: R1
+checkpoints: [0.25, 0.50, 0.75]
+seeds:
+  base: 20261129                   # seed_k = base + 1000 * condition_index + k
+  stride: 1000
+  n: 20                            # k = 0..19 for every stochastic condition; generator default_rng([seed_k, scenario_index])
+bootstrap: {reps: 2000, seed: 20261129}
+abstain_label: __ABSTAIN__         # counts as a miss; never an averaged class (§5.1)
+gate: {vote_share_tol: 1.0e-12, reference: results/phase3c/fixed_B_recency/predictions.csv}
+conditions:
+  - {name: F0_clean,            family: F0, kind: clean}
+  - {name: F1_dropout_0.10,     family: F1, kind: dropout, p: 0.10}
+  - {name: F1_dropout_0.25,     family: F1, kind: dropout, p: 0.25}
+  - {name: F1_dropout_0.50,     family: F1, kind: dropout, p: 0.50}
+  - {name: F1_dropout_0.75,     family: F1, kind: dropout, p: 0.75}
+  - {name: F1_dropout_0.90,     family: F1, kind: dropout, p: 0.90}
+  - {name: F2_minus_wazuh,      family: F2, kind: keep_sources, sources: [suricata, aminer]}
+  - {name: F2_minus_suricata,   family: F2, kind: keep_sources, sources: [wazuh, aminer]}
+  - {name: F2_minus_aminer,     family: F2, kind: keep_sources, sources: [wazuh, suricata]}
+  - {name: F2_suricata_only,    family: F2, kind: keep_sources, sources: [suricata]}
+  - {name: F3_delay_60,         family: F3, kind: delay, d: 60}
+  - {name: F3_delay_300,        family: F3, kind: delay, d: 300}
+  - {name: F3_delay_900,        family: F3, kind: delay, d: 900}
+  - {name: F3_lag_wazuh_300,    family: F3, kind: delay, d: 300, sources: [wazuh]}
+  - {name: F3_lag_suricata_300, family: F3, kind: delay, d: 300, sources: [suricata]}
+  - {name: F3_lag_aminer_300,   family: F3, kind: delay, d: 300, sources: [aminer]}
+  - {name: F4_jitter_10,        family: F4, kind: jitter, sigma: 10}
+  - {name: F4_jitter_60,        family: F4, kind: jitter, sigma: 60}
+  - {name: F4_jitter_300,       family: F4, kind: jitter, sigma: 300}
+  - {name: F5_typecorrupt_0.10, family: F5, kind: type_corrupt, q: 0.10}
+  - {name: F5_typecorrupt_0.25, family: F5, kind: type_corrupt, q: 0.25}
+  - {name: F5_typecorrupt_0.50, family: F5, kind: type_corrupt, q: 0.50}
+  - {name: F6_spurious_0.10,    family: F6, kind: spurious, r: 0.10}
+  - {name: F6_spurious_0.50,    family: F6, kind: spurious, r: 0.50}
+  - {name: F6_spurious_1.00,    family: F6, kind: spurious, r: 1.00}
+# R2 (matched perturbation with refitting) is NOT run here; it needs separate approval (D1).
+r2_subset_not_run: [F1_dropout_0.50, F2_suricata_only, F5_typecorrupt_0.25]

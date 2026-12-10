@@ -3,7 +3,16 @@
 Engineering mini project: *Machine Learning-Based Prediction of the Next Stage of an Ongoing Cyberattack from
 Partial Network Behaviour.*
 
-**Status:** Phases 1–3C done: audit, data pipeline, LOSO baselines + RF + HMM (`reports/phase3_experiments.md`), robustness analysis (`reports/phase3b_robustness.md`), nested validation (`reports/phase3c_nested_validation.md`). Phase 4 done through Stage 4.6: final model `rf_recency_v1` (`models/rf_recency_v1/MODEL_CARD.md`), prediction engine, raw-alert adapter (`reports/stage4_5_raw_adapter_design.md`), trusted raw-data manifest, a localhost backend API (`reports/stage4_6_backend_design.md`, `docs/api.md`) and descriptive held-out reliability bands (`reports/stage4_7_reliability_design.md`). No LSTM/GRU, no UI yet.
+**Status:** Phases 1–4 done.
+
+- **Phases 1–3D:** dataset audit, data pipeline, LOSO baselines + RF + HMM (`reports/phase3_experiments.md`),
+  robustness (`reports/phase3b_robustness.md`), nested validation (`reports/phase3c_nested_validation.md`), and
+  robustness to missing, delayed and noisy alerts (`reports/phase3d_robustness.md`).
+- **Phase 4:** frozen model `rf_recency_v1` (`models/rf_recency_v1/MODEL_CARD.md`), prediction engine, raw-alert
+  adapter, trusted raw-data manifest, localhost backend API (`docs/api.md`), held-out reliability bands and a local
+  dashboard. Stage-by-stage summary: `reports/phase4_summary.md`. From a fresh clone to a running dashboard:
+  `docs/reproduce.md`.
+- **Not built:** no LSTM/GRU.
 
 ## Dataset
 
@@ -12,10 +21,11 @@ Partial Network Behaviour.*
 Place the extracted files in `data/raw/ait_ads/` (git-ignored, ~2.9 GB). Cite:
 Landauer, Skopik, Wurzenberger (2024), *Introducing a New Alert Data Set for Multi-Step Attack Analysis*, CSET '24.
 
-## Planned models
+## Models
 
-Majority-class baseline · transition-probability baseline · Random Forest · Hidden Markov Model,
-evaluated with leave-one-scenario-out validation.
+Majority-class baseline · transition-probability baseline · Random Forest · Hidden Markov Model, evaluated with
+leave-one-scenario-out validation (Phase 3). The deployed model is the Phase 3C-selected Random Forest,
+`rf_recency_v1`: one final model and 8 fold models, each without its held-out scenario.
 
 ## Environment
 
@@ -32,27 +42,46 @@ pip install -r requirements.txt    # only if recreating the env
 | `src/preprocessing/` | Streaming alert extraction, Suricata dedup, host roles |
 | `src/sequence/` | Bins, case-A segments, causal prefix samples and targets |
 | `src/training/folds.py` | LOSO folds and fold-fitted feature transform |
-| `src/predict/` | Phase 4 predictor and raw-alert adapter (`reports/stage4_5_raw_adapter_design.md`) |
+| `src/training/run_phase3.py` | Phase 3 models and shared training context |
+| `src/experiments/` | Phase 3B, 3C and 3D experiments (`phase3b.py`, `phase3c.py`, `phase3d.py`, `phase3d_r2.py`) |
+| `src/predict/` | Phase 4: model training (`train.py`), artifacts, predictor, raw-alert adapter, reliability bands |
 | `src/data/raw_manifest.py` | Trusted SHA-256 manifest of the raw data (`configs/raw_data_manifest.json`) |
 | `src/backend/` | Localhost HTTP/JSON API: sessions, predictions, timelines, reference overlay (`docs/api.md`) |
 | `docs/api.md` | Backend API reference |
+| `docs/reproduce.md` | Runbook: fresh clone → verified data → models → backend → dashboard |
 | `app/` | Local dashboard: vanilla HTML/CSS/ES modules, no build step (`reports/stage4_8_frontend_design.md`) |
 | `configs/` | Pipeline settings, stage mapping, server_configs manifest |
-| `reports/` | Audit, label mapping, sequence feasibility, per-step statistics |
-| `results/` | Lightweight machine-readable audit outputs |
+| `models/rf_recency_v1/` | Manifest, model card and reliability bands (tracked); the `*.joblib` binaries are git-ignored |
+| `reports/` | Audit, label mapping and statistics; Phase 3–3D results; Phase 4 designs, training report and summary |
+| `results/` | Lightweight machine-readable outputs of Phases 1–3D (`*.parquet` is git-ignored) |
 | `tests/` | `pytest -q tests` |
 
 ## Reproduce
 
+Commands marked **writes** regenerate outputs or retrain models. None of them is needed to run the dashboard on the
+frozen models: see `docs/reproduce.md`.
+
 ```
+# Phases 1–3 (writes data/processed, data/sequences, reports, results)
 python -I src/data/audit_ait_ads.py data/raw/ait_ads reports results   # Phase 1 audit
 python -m src.preprocessing.extract_alerts                              # Phase 2 extraction
 python -m src.pipeline                                                  # bins/samples, 10 s + 1/30/60 s
-python -m src.training.run_phase3                                      # Phase 3 models
+python -m src.training.run_phase3                                      # Phase 3 models (writes, trains)
+python -m src.experiments.phase3b {ablation | binsize-all | errors}     # Phase 3B (writes results/phase3b/)
+python -m src.experiments.phase3c                                      # Phase 3C, ~4 min (writes results/phase3c/)
+python -m src.experiments.phase3d                                      # Phase 3D R1, ~10 min (refuses to overwrite; --replace)
+python -m src.experiments.phase3d_r2                                   # Phase 3D R2, ~80 s (refits in memory, saves no model)
+
+# Phase 4
+python -m src.predict.train                                            # retrains the 9 models (writes; refuses if models/rf_recency_v1 exists)
 python -m src.data.raw_manifest verify                                  # re-verify raw data against the trusted manifest
 python -m src.predict.reliability verify                                # re-verify the reliability bands (~40 s)
 python -m src.backend                                                   # backend API on http://127.0.0.1:8000
+python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1      # dashboard on http://127.0.0.1:5173
+
+# Tests
 python -m pytest -q tests
+node --test "app/test/*.test.mjs"
 RAW_ADAPTER_FULL=1 BACKEND_FULL=1 python -m pytest -q tests/test_raw_adapter.py tests/test_backend_predictions.py  # opt-in: all 186 checkpoints (~1 h)
 ```
 

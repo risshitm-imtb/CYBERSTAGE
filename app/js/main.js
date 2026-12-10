@@ -1,9 +1,10 @@
 // Boot: shell, hash router, /status polling with restart detection (design §7, §21).
 import * as api from "./api.js";
-import { EXPECTED_ORIGIN, FIXTURES, SID_RE, STATUS_POLL_MS, pageOrigin } from "./config.js";
+import { EXPECTED_ORIGIN, FIXTURES, FIXTURE_STATE, SID_RE, STATUS_POLL_MS, pageOrigin } from "./config.js";
 import { h, replace } from "./components/dom.js";
 import { describe } from "./model/errors.js";
-import { liveCount } from "./model/sessions.js";
+import { liveCount, pendingReloads } from "./model/sessions.js";
+import { loadRecipes } from "./store.js";
 import * as model from "./views/model.js";
 import * as replay from "./views/replay.js";
 import * as sessions from "./views/sessions.js";
@@ -40,8 +41,12 @@ function route() {
 }
 
 function renderServer() {
+  // a restart stays flagged while a session lost to it can still be reloaded; once the backend is ready and every
+  // stored recipe from an earlier instance has been reloaded or forgotten, the warning is stale and clears
+  if (ctx.restarted && ctx.status?.ready && !ctx.statusErr && !pendingReloads(loadRecipes(), ctx.instanceId).length)
+    ctx.restarted = false;
   let dot = "", label;
-  if (FIXTURES) label = "Fixture data";
+  if (FIXTURES) label = FIXTURE_STATE ? `Fixture data · state ${FIXTURE_STATE}` : "Fixture data";
   else if (ctx.statusErr) { dot = "bad"; label = describe(ctx.statusErr).title; }
   else if (!ctx.status) label = "Connecting…";
   else if (ctx.restarted) { dot = "bad"; label = "Restarted"; }
@@ -75,11 +80,20 @@ menuBtn.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", String(open));
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); }
+  if (!nav.classList.contains("open")) return;
+  if (e.key === "Escape") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); }
+  if (e.key === "Tab") {                    // §20: the open phone sheet traps focus (menu button + its 3 links)
+    const ring = [menuBtn, ...nav.querySelectorAll("a")];
+    const i = ring.indexOf(document.activeElement);
+    const next = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + ring.length) % ring.length;
+    e.preventDefault();
+    ring[next].focus();
+  }
 });
 const bar = document.querySelector(".bar");
 addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 0), { passive: true });
 addEventListener("hashchange", route);
+addEventListener("recipes", renderServer);
 
 renderServer();
 route();

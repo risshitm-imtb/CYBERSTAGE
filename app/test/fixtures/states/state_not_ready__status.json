@@ -1,0 +1,22 @@
+{
+  "instance_id": "Fx7Tq2Lm",
+  "jobs": {},
+  "models": {
+    "error": "ArtifactError: no manifest for model 'rf_recency_v1' in '/tmp/no_models'",
+    "load_seconds": 0.95,
+    "loaded": [],
+    "model_id": "rf_recency_v1",
+    "ready": false
+  },
+  "raw_data_manifest": {
+    "error": null,
+    "files": 25,
+    "manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+    "ok": true
+  },
+  "ready": false,
+  "sessions": {},
+  "started_utc": "2026-12-08T12:59:00.000+00:00",
+  "tombstones": 0,
+  "worker_busy": false
+}

@@ -30,11 +30,12 @@ function kindText(t, key) {
 
 function row(name, spec, x, nScen) {
   const empty = !x || !x.n;
-  const flags = [];
-  if (empty) flags.push("No checkpoints in this band");
+  const flags = [];                       // short: the label in the table; text: the full sentence (name, tooltip)
+  if (empty) flags.push({ short: "Empty band", text: "No checkpoints in this band" });
   else {
-    if (x.small_sample) flags.push(`Small sample (n = ${x.n}, ${x.scenarios_with_data} scenarios)`);
-    if (!x.ci95) flags.push(`Interval not computed (${x.ci_note ?? "too few non-empty bootstrap replicates"})`);
+    if (x.small_sample) flags.push({ short: "Small sample", text: `Small sample (n = ${x.n}, ${x.scenarios_with_data} scenarios)` });
+    if (!x.ci95) flags.push({ short: "No interval",
+      text: `Interval not computed (${x.ci_note ?? "too few non-empty bootstrap replicates"})` });
   }
   return {
     band: `${cap(name)} (${bandRange(spec)})`,

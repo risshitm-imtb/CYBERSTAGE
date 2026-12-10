@@ -1,6 +1,7 @@
 // Model screen (design §10): "What model is this, and how reliable has its training procedure been on held-out
 // scenarios?" Metadata, the nine reliability tables from GET /model -> reliability, and provenance.
 import * as api from "../api.js";
+import { now } from "../config.js";
 import { h, replace } from "../components/dom.js";
 import { errorFrame, loadingRows } from "../components/state.js";
 import { modelScreen, reliabilityTable, tableLabel } from "../model/modelscreen.js";
@@ -22,13 +23,13 @@ export function mount(root) {
         h("thead", {}, h("tr", {}, COLS.map((c, i) => h("th", { class: i && i < 6 ? "n" : null, text: c })))),
         h("tbody", {}, t.rows.map((r) => h("tr", {},
           h("td", { class: "lead", text: r.band }),
-          h("td", { class: "n num", "data-label": "n", text: r.n }),
-          h("td", { class: "n num", "data-label": "Correct", text: r.correct }),
-          h("td", { class: "n num", "data-label": "Accuracy", text: r.accuracy }),
-          h("td", { class: "n num", "data-label": "95 % interval", text: r.interval }),
-          h("td", { class: "n num", "data-label": "Scenarios", text: r.scenarios }),
-          h("td", { "data-label": "Flag" }, r.flags.length
-            ? r.flags.map((f) => h("span", { class: `pill ${r.warn ? "warn" : ""}`, text: f }))
+          h("td", { class: "n num c-n", "data-label": "n", text: r.n }),
+          h("td", { class: "n num c-correct", "data-label": "Correct", text: r.correct }),
+          h("td", { class: "n num c-acc", "data-label": "Accuracy", text: r.accuracy }),
+          h("td", { class: "n num c-ci", "data-label": "95 % interval", text: r.interval }),
+          h("td", { class: "n num c-scen", "data-label": "Scenarios", text: r.scenarios }),
+          h("td", { class: "c-flag", "data-label": "Flag" }, r.flags.length
+            ? r.flags.map((f) => h("span", { class: `pill ${r.warn ? "warn" : ""}`, title: f.text, "aria-label": f.text, text: f.short }))
             : h("span", { class: "muted", text: "—" })))))));
   }
 
@@ -44,7 +45,8 @@ export function mount(root) {
       }, tableLabel(k))));
     return h("section", { "aria-labelledby": "h-rel" }, head, seg,
       h("p", { class: "kind" }, h("strong", { text: t.final ? "Final model table. " : `Table fold:${t.key.slice(5)}. ` }), t.kind),
-      t.targets.map((x) => h("div", { class: "band-block" }, h("h3", { text: x.name }), bandTable(x))),
+      h("div", { class: "band-grid" },               // §18: targets side by side at desktop, stacked below
+        t.targets.map((x) => h("div", { class: "band-block" }, h("h3", { text: x.name }), bandTable(x)))),
       h("p", { class: "muted small caption-line", text: v.reliability.caption }));
   }
 
@@ -84,7 +86,7 @@ export function mount(root) {
     replace(title, `Model ${v.title}`);
     replace(sub, v.sub);
     replace(body,
-      st.err && errorFrame(st.err, { retry: { label: "Retry", run: load } }),
+      st.err && errorFrame(st.err, { retry: { label: "Retry", run: load } }, st.at),
       h("section", { "aria-labelledby": "h-scope" },
         h("div", { class: "section-head" }, h("h2", { id: "h-scope", text: "What it predicts" })),
         h("div", { class: "panel scope" },
@@ -99,7 +101,7 @@ export function mount(root) {
   async function load() {
     const r = await api.getModel();
     if (!st.alive) return;
-    if (r.ok) { st.data = r.data; st.err = null; } else st.err = r;   // the last good data stays visible
+    if (r.ok) { st.data = r.data; st.err = null; st.at = now(); } else st.err = r;   // the last good data stays visible
     render();
   }
 

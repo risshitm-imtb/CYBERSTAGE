@@ -175,7 +175,7 @@ def test_fixtures_match_the_live_api(tmp_path_factory):
 def test_fixtures_cover_every_session_state_the_screen_shows():
     with open(os.path.join(FIXTURES, "sessions.json")) as fh:
         listing = json.load(fh)
-    raw_all = "".join(open(os.path.join(FIXTURES, f)).read() for f in sorted(os.listdir(FIXTURES)))
+    raw_all = "".join(open(os.path.join(d, f)).read() for d, _, fs in sorted(os.walk(FIXTURES)) for f in sorted(fs))
     assert not re.search(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])", raw_all)  # no IPs in any fixture
     states = {s["state"] for s in listing["sessions"]}
     assert {"ready", "failed", "queued"} <= states
@@ -183,3 +183,194 @@ def test_fixtures_cover_every_session_state_the_screen_shows():
     assert listing["tombstones"] and listing["tombstones"][0]["state"] == "closed"
     raw = json.dumps(listing)
     assert not re.search(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])", raw)      # no IPs in fixtures
+
+
+# --- Stage 4.8.4: state fixtures (design §17, §23.5) -------------------------------------------------------------
+# Fixture mode with "&state=<name>" overlays these responses on the main fixtures, so every §17 state can be rendered
+# and screenshotted without a backend. Bodies are recorded from the live app wherever the state can be produced there;
+# "paired" marks a recorded body served for a request that cannot itself produce it (documented in the 4.8.4 report),
+# and client states (no response at all) are marked as such.
+READY = f"/sessions/{INSTANCE}.{'session-ready':_<22}"
+JOB = f"/jobs/{INSTANCE}.{'job-timeline':_<22}"
+REPLAY = f"#/replay/{INSTANCE}.{'session-ready':_<22}"     # the route a Replay state opens
+RESTARTED = "Rs7Tq2Lm"                                         # the "new" instance in restart states
+
+
+class _Boom(dict):
+    def values(self):
+        raise RuntimeError("forced failure for the internal_error fixture")
+
+
+def _norm(body, pairs):
+    text = json.dumps(body, sort_keys=True)
+    for real, fake in pairs:
+        text = text.replace(real, fake)
+    return _fix(json.loads(text))
+
+
+def record_states(tmp_path_factory):
+    root = tmp_path_factory.mktemp("states")
+    make_root(root, labels=LABELS)
+    bad = tmp_path_factory.mktemp("states_bad_labels")
+    make_root(bad, labels=LABELS)
+    (bad / rm.LABELS).write_bytes(LABELS + b"fox,dirb,1,2\n")      # labels.csv no longer matches the trusted manifest
+
+    def app_for(data=root, models_dir=None, **kw):
+        kw.setdefault("evaluation_overlay", True)
+        return create_app(settings(tmp_path_factory.mktemp("audit"), **kw), models_dir=models_dir,
+                          manifest_path=str(data / rm.MANIFEST_PATH), data_root=str(data))
+
+    def ready(c):
+        s, _ = session(c, SC[0])
+        return s["session_id"], c.get(f"/api/v1/sessions/{s['session_id']}").json()["data"]
+
+    def ids(app, sid=None, jid=None, extra=()):
+        pairs = [(sid, f"{INSTANCE}.{'session-ready':_<22}")] if sid else []
+        pairs += [(jid, f"{INSTANCE}.{'job-timeline':_<22}")] if jid else []
+        return pairs + list(extra) + [(app.state.instance_id, INSTANCE)]
+
+    def grid_key(data):
+        return f"POST {READY}/timelines {body_key({'taus': tau_grid(data)})}"
+
+    rec, notes = {}, {}
+
+    def put_state(name, route, note, entries):
+        rec[name], notes[name] = entries, {"route": route, "note": note}
+
+    # restart: session and timeline job of instance A, read from a new instance B on the same data
+    a = app_for()
+    with client(a) as c:
+        sid, data = ready(c)
+        jid = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data)}),
+                     headers=JSON).json()["job_id"]
+        wait(c, jid)
+    b = app_for()
+    with client(b) as c:
+        pairs = ids(a, sid, jid, [(b.state.instance_id, RESTARTED)])
+        put_state("session_lost_on_restart", REPLAY, "recorded: GET from a new server instance",
+                  {f"GET {READY}": (410, _norm(c.get(f"/api/v1/sessions/{sid}").json(), pairs))})
+        put_state("job_lost_on_restart", REPLAY, "recorded; click Run timeline",
+                  {f"GET {JOB}": (410, _norm(c.get(f"/api/v1/jobs/{jid}").json(), pairs))})
+
+    # expiry: the session store's clock moved 2 h on (past idle_ttl_s and job_result_ttl_s, inside tombstone_ttl_s)
+    e = app_for()
+    with client(e) as c:
+        sid, data = ready(c)
+        jid = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data)}),
+                     headers=JSON).json()["job_id"]
+        wait(c, jid)
+        store = e.state.sessions
+        real = store.clock
+        store.clock = lambda: real() + 7200
+        try:
+            pairs = ids(e, sid, jid)
+            put_state("job_expired", REPLAY, "recorded (clock +2 h); click Run timeline",
+                      {f"GET {JOB}": (410, _norm(c.get(f"/api/v1/jobs/{jid}").json(), pairs))})
+            put_state("session_expired", REPLAY, "recorded (clock +2 h)",
+                      {f"GET {READY}": (410, _norm(c.get(f"/api/v1/sessions/{sid}").json(), pairs))})
+        finally:
+            store.clock = real
+
+    # limits
+    lim = app_for(max_sessions=1, max_queued_jobs=1)
+    with client(lim) as c:
+        sid, data = ready(c)
+        start = {"scenario": SC[0], "model": "held_out", "on_error": "raise"}      # the Start form's default body
+        r = post(c, start)
+        put_state("session_limit", "#/sessions", "recorded (max_sessions 1); click Start on the first scenario",
+                  {f"POST /sessions {body_key(start)}": (r.status_code, _norm(r.json(), ids(lim, sid)))})
+        gate = threading.Event()
+        lim.state.sessions.executor.submit(gate.wait)
+        try:
+            first = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data)}), headers=JSON)
+            r = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data)}), headers=JSON)
+        finally:
+            gate.set()
+        wait(c, first.json()["job_id"])
+        put_state("job_queue_full", REPLAY, "recorded (max_queued_jobs 1); click Run timeline",
+                  {grid_key(data): (r.status_code, _norm(r.json(), ids(lim, sid)))})
+        r = c.post(f"/api/v1/sessions/{sid}/predictions", content=body_key({"tau": 0}), headers=JSON)
+        put_state("invalid_input", REPLAY,
+                  "paired: the 422 recorded for tau 0, served for the default cut time (the page cannot send a bad tau)",
+                  {f"POST {READY}/predictions {body_key({'tau': math.floor(data['t_last']) + 1})}":
+                   (r.status_code, _norm(r.json(), ids(lim, sid)))})
+        r = c.get("/api/v1/nope")
+        put_state("programming_error", "#/model", "paired: the 404 of an unknown endpoint, served for GET /model",
+                  {"GET /model": (r.status_code, _norm(r.json(), ids(lim)))})
+        hdr = {"Origin": "http://localhost:5173"}
+        put_state("origin_forbidden", "#/sessions", "recorded with Origin http://localhost:5173 (a real browser "
+                  "sees no body: the 403 has no CORS headers, so the page reports unreachable plus the origin banner)",
+                  {f"GET {p}": (403, _norm(c.get(f"/api/v1{p}", headers=hdr).json(), ids(lim)))
+                   for p in ("/status", "/scenarios", "/sessions", "/model")})
+        store = lim.state.sessions
+        keep, store.sessions = store.sessions, _Boom(store.sessions)
+        try:
+            r = c.get("/api/v1/sessions")
+        finally:
+            store.sessions = keep
+        put_state("internal_error", "#/sessions", "recorded: the session table raised during GET /sessions",
+                  {"GET /sessions": (r.status_code, _norm(r.json(), ids(lim)))})
+
+    off = app_for(evaluation_overlay=False)
+    with client(off) as c:
+        put_state("overlay_disabled", REPLAY, "recorded (evaluation_overlay false)",
+                  {f"GET /reference/{SC[0]}": (503, _norm(c.get(f"/api/v1/reference/{SC[0]}").json(), ids(off)))})
+    mis = app_for(data=bad)
+    with client(mis) as c:
+        put_state("overlay_integrity_mismatch", REPLAY, "recorded (labels.csv changed after the manifest)",
+                  {f"GET /reference/{SC[0]}": (503, _norm(c.get(f"/api/v1/reference/{SC[0]}").json(), ids(mis)))})
+    nomodels = tmp_path_factory.mktemp("no_models")
+    nr = app_for(models_dir=str(nomodels))
+    with client(nr) as c:
+        got = {p: c.get(f"/api/v1{p}") for p in ("/status", "/scenarios", "/sessions", "/model")}
+        put_state("not_ready", "#/model", "recorded (no model files)",
+                  {f"GET {p}": (r.status_code, _norm(r.json(), ids(nr) + [(str(nomodels), "/tmp/no_models")]))
+                   for p, r in got.items()})
+    return rec, notes
+
+
+CLIENT_STATES = {       # no response at all: what the browser reports (api.js client codes)
+    "loading": ("#/sessions", "client: every request stays pending", {"*": {"client": "pending"}}),
+    "unreachable": ("#/sessions", "client: every request fails to connect", {"*": {"client": "unreachable"}}),
+    "stale": ("#/sessions", "client: the first load succeeds, then polls (the queued session's 1 s poll) cannot connect",
+              {"GET /sessions": {"sequence": ["main", {"client": "unreachable"}]},
+               "GET /status": {"sequence": ["main", {"client": "unreachable"}]},
+               f"GET /sessions/{INSTANCE}.{'session-queued':_<22}": {"client": "unreachable"}}),
+}
+
+
+def state_file(state, key):
+    return f"state_{state}__{name_of(key)}"
+
+
+def test_state_fixtures_match_the_live_api(tmp_path_factory):
+    rec, notes = record_states(tmp_path_factory)
+    index = {name: {**notes[name], "entries": {k: {"file": state_file(name, k), "status": s}
+                                               for k, (s, _) in entries.items()}}
+             for name, entries in rec.items()}
+    index.update({name: {"route": r, "note": n, "entries": e} for name, (r, n, e) in CLIENT_STATES.items()})
+    index = dict(sorted(index.items()))
+    sdir = os.path.join(FIXTURES, "states")
+    if os.environ.get("FRONTEND_FIXTURES_WRITE") == "1":
+        os.makedirs(sdir, exist_ok=True)
+        for name, entries in rec.items():
+            for k, (s, body) in entries.items():
+                with open(os.path.join(sdir, state_file(name, k)), "w") as fh:
+                    json.dump(body, fh, indent=2, sort_keys=True)
+                    fh.write("\n")
+        with open(os.path.join(FIXTURES, "states.json"), "w") as fh:
+            json.dump(index, fh, indent=2, sort_keys=True)
+            fh.write("\n")
+    with open(os.path.join(FIXTURES, "states.json")) as fh:
+        assert json.load(fh) == index
+    for name, entries in rec.items():
+        for k, (s, body) in entries.items():
+            with open(os.path.join(sdir, state_file(name, k))) as fh:
+                assert structure(json.load(fh)) == structure(body), (name, k)
+            if s >= 400:
+                assert body["error"]["code"] in (name, "not_found", "invalid_input", "internal_error", "not_ready",
+                                                 "origin_forbidden"), (name, body)
+    main = json.load(open(os.path.join(FIXTURES, "index.json")))
+    for name, st in index.items():                             # every overlaid key is one the page really requests
+        for k in st["entries"]:
+            assert k == "*" or k in main or k.startswith("POST /sessions "), (name, k)

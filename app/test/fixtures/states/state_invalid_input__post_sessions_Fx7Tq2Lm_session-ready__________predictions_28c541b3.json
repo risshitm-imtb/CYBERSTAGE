@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "tau: 0 is outside 1990-01-01..2100-01-01 UTC",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

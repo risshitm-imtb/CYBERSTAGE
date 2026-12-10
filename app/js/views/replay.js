@@ -146,9 +146,10 @@ export function mount(root, ctx, sid) {
     const d = st.view.data;
     if (!d.alerts) { st.activity = { t0: null, n_bins: 0, bins: [], bin_s: 60 }; return redraw(); }
     const binS = pickBinS(d.t_first, d.t_last, st.el.stripEl.clientWidth, { minBinS });
+    const seq = st.actSeq = (st.actSeq ?? 0) + 1;     // bumped even when no request goes out: answers for older widths lose
     if (st.activity?.bin_s === binS) return;
     const r = await api.getActivity(sid, binS);
-    if (!st.alive) return;
+    if (!st.alive || seq !== st.actSeq) return;
     if (r.ok) { st.activity = r.data; return redraw(); }
     if (r.code === "invalid_request" && r.details?.min_bin_s && !minBinS) return activity(r.details.min_bin_s);
     if (r.status === 410 || r.code === "session_not_found") return gone(r);

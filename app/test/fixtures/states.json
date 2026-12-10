@@ -1,0 +1,199 @@
+{
+  "internal_error": {
+    "entries": {
+      "GET /sessions": {
+        "file": "state_internal_error__sessions.json",
+        "status": 500
+      }
+    },
+    "note": "recorded: the session table raised during GET /sessions",
+    "route": "#/sessions"
+  },
+  "invalid_input": {
+    "entries": {
+      "POST /sessions/Fx7Tq2Lm.session-ready_________/predictions {\"tau\":1642724521}": {
+        "file": "state_invalid_input__post_sessions_Fx7Tq2Lm_session-ready__________predictions_28c541b3.json",
+        "status": 422
+      }
+    },
+    "note": "paired: the 422 recorded for tau 0, served for the default cut time (the page cannot send a bad tau)",
+    "route": "#/replay/Fx7Tq2Lm.session-ready_________"
+  },
+  "job_expired": {
+    "entries": {
+      "GET /jobs/Fx7Tq2Lm.job-timeline__________": {
+        "file": "state_job_expired__jobs_Fx7Tq2Lm_job-timeline__________.json",
+        "status": 410
+      }
+    },
+    "note": "recorded (clock +2 h); click Run timeline",
+    "route": "#/replay/Fx7Tq2Lm.session-ready_________"
+  },
+  "job_lost_on_restart": {
+    "entries": {
+      "GET /jobs/Fx7Tq2Lm.job-timeline__________": {
+        "file": "state_job_lost_on_restart__jobs_Fx7Tq2Lm_job-timeline__________.json",
+        "status": 410
+      }
+    },
+    "note": "recorded; click Run timeline",
+    "route": "#/replay/Fx7Tq2Lm.session-ready_________"
+  },
+  "job_queue_full": {
+    "entries": {
+      "POST /sessions/Fx7Tq2Lm.session-ready_________/timelines {\"taus\":[1642724401,1642724402,1642724403,1642724404,1642724405,1642724406,1642724407,1642724408,1642724409,1642724410,1642724411,1642724412,1642724413,1642724414,1642724415,1642724416,1642724417,1642724418,1642724419,1642724420,1642724421,1642724422,1642724423,1642724424,1642724425,1642724426,1642724427,1642724428,1642724429,1642724430,1642724431,1642724432,1642724433,1642724434,1642724435,1642724436,1642724437,1642724438,1642724439,1642724440,1642724441,1642724442,1642724443,1642724444,1642724445,1642724446,1642724447,1642724448,1642724449,1642724450,1642724451,1642724452,1642724453,1642724454,1642724455,1642724456,1642724457,1642724458,1642724459,1642724460,1642724461,1642724462,1642724463,1642724464,1642724465,1642724466,1642724467,1642724468,1642724469,1642724470,1642724471,1642724472,1642724473,1642724474,1642724475,1642724476,1642724477,1642724478,1642724479,1642724480,1642724481,1642724482,1642724483,1642724484,1642724485,1642724486,1642724487,1642724488,1642724489,1642724490,1642724491,1642724492,1642724493,1642724494,1642724495,1642724496,1642724497,1642724498,1642724499,1642724500,1642724501,1642724502,1642724503,1642724504,1642724505,1642724506,1642724507,1642724508,1642724509,1642724510,1642724511,1642724512,1642724513,1642724514,1642724515,1642724516,1642724517,1642724518,1642724519,1642724520,1642724521]}": {
+        "file": "state_job_queue_full__post_sessions_Fx7Tq2Lm_session-ready__________timelines_1e3dddac.json",
+        "status": 429
+      }
+    },
+    "note": "recorded (max_queued_jobs 1); click Run timeline",
+    "route": "#/replay/Fx7Tq2Lm.session-ready_________"
+  },
+  "loading": {
+    "entries": {
+      "*": {
+        "client": "pending"
+      }
+    },
+    "note": "client: every request stays pending",
+    "route": "#/sessions"
+  },
+  "not_ready": {
+    "entries": {
+      "GET /model": {
+        "file": "state_not_ready__model.json",
+        "status": 503
+      },
+      "GET /scenarios": {
+        "file": "state_not_ready__scenarios.json",
+        "status": 503
+      },
+      "GET /sessions": {
+        "file": "state_not_ready__sessions.json",
+        "status": 200
+      },
+      "GET /status": {
+        "file": "state_not_ready__status.json",
+        "status": 200
+      }
+    },
+    "note": "recorded (no model files)",
+    "route": "#/model"
+  },
+  "origin_forbidden": {
+    "entries": {
+      "GET /model": {
+        "file": "state_origin_forbidden__model.json",
+        "status": 403
+      },
+      "GET /scenarios": {
+        "file": "state_origin_forbidden__scenarios.json",
+        "status": 403
+      },
+      "GET /sessions": {
+        "file": "state_origin_forbidden__sessions.json",
+        "status": 403
+      },
+      "GET /status": {
+        "file": "state_origin_forbidden__status.json",
+        "status": 403
+      }
+    },
+    "note": "recorded with Origin http://localhost:5173 (a real browser sees no body: the 403 has no CORS headers, so the page reports unreachable plus the origin banner)",
+    "route": "#/sessions"
+  },
+  "overlay_disabled": {
+    "entries": {
+      "GET /reference/fox": {
+        "file": "state_overlay_disabled__reference_fox.json",
+        "status": 503
+      }
+    },
+    "note": "recorded (evaluation_overlay false)",
+    "route": "#/replay/Fx7Tq2Lm.session-ready_________"
+  },
+  "overlay_integrity_mismatch": {
+    "entries": {
+      "GET /reference/fox": {
+        "file": "state_overlay_integrity_mismatch__reference_fox.json",
+        "status": 503
+      }
+    },
+    "note": "recorded (labels.csv changed after the manifest)",
+    "route": "#/replay/Fx7Tq2Lm.session-ready_________"
+  },
+  "programming_error": {
+    "entries": {
+      "GET /model": {
+        "file": "state_programming_error__model.json",
+        "status": 404
+      }
+    },
+    "note": "paired: the 404 of an unknown endpoint, served for GET /model",
+    "route": "#/model"
+  },
+  "session_expired": {
+    "entries": {
+      "GET /sessions/Fx7Tq2Lm.session-ready_________": {
+        "file": "state_session_expired__sessions_Fx7Tq2Lm_session-ready_________.json",
+        "status": 410
+      }
+    },
+    "note": "recorded (clock +2 h)",
+    "route": "#/replay/Fx7Tq2Lm.session-ready_________"
+  },
+  "session_limit": {
+    "entries": {
+      "POST /sessions {\"scenario\":\"fox\",\"model\":\"held_out\",\"on_error\":\"raise\"}": {
+        "file": "state_session_limit__post_sessions_d53af1ff.json",
+        "status": 429
+      }
+    },
+    "note": "recorded (max_sessions 1); click Start on the first scenario",
+    "route": "#/sessions"
+  },
+  "session_lost_on_restart": {
+    "entries": {
+      "GET /sessions/Fx7Tq2Lm.session-ready_________": {
+        "file": "state_session_lost_on_restart__sessions_Fx7Tq2Lm_session-ready_________.json",
+        "status": 410
+      }
+    },
+    "note": "recorded: GET from a new server instance",
+    "route": "#/replay/Fx7Tq2Lm.session-ready_________"
+  },
+  "stale": {
+    "entries": {
+      "GET /sessions": {
+        "sequence": [
+          "main",
+          {
+            "client": "unreachable"
+          }
+        ]
+      },
+      "GET /sessions/Fx7Tq2Lm.session-queued________": {
+        "client": "unreachable"
+      },
+      "GET /status": {
+        "sequence": [
+          "main",
+          {
+            "client": "unreachable"
+          }
+        ]
+      }
+    },
+    "note": "client: the first load succeeds, then polls (the queued session's 1 s poll) cannot connect",
+    "route": "#/sessions"
+  },
+  "unreachable": {
+    "entries": {
+      "*": {
+        "client": "unreachable"
+      }
+    },
+    "note": "client: every request fails to connect",
+    "route": "#/sessions"
+  }
+}

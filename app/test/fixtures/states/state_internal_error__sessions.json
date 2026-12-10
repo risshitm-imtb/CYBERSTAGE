@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "internal_error",
+    "message": "internal error; see the server log under this request_id",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

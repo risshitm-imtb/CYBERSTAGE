@@ -69,7 +69,7 @@ test("no text says probability except negated; the caption discloses method and 
   const v = modelScreen(model);
   const texts = [v.sub, v.precondition, v.voteShareNote, v.reliability.caption, v.reliability.source,
     ...v.reliability.keys.flatMap((k) => { const t = reliabilityTable(rel, k); return [t.kind, t.label,
-      ...t.targets.flatMap((x) => x.rows.flatMap((r) => [r.band, ...r.flags]))]; })];
+      ...t.targets.flatMap((x) => x.rows.flatMap((r) => [r.band, ...r.flags.map((f) => f.text)]))]; })];
   for (const s of texts) assert.equal(unnegated(s), false, s);
   const c = methodCaption(rel.method);
   assert.match(c, /scenario-cluster bootstrap/);
@@ -87,10 +87,11 @@ test("small sample, missing interval and an empty band keep their numbers or sho
   const [low, mid] = reliabilityTable(r, "final").targets[1].rows;
   assert.equal(low.n, String(fin.low.n));
   assert.equal(low.interval, "—");
-  assert.deepEqual(low.flags, [`Small sample (n = ${fin.low.n}, ${fin.low.scenarios_with_data} scenarios)`,
+  assert.deepEqual(low.flags.map((f) => f.text), [`Small sample (n = ${fin.low.n}, ${fin.low.scenarios_with_data} scenarios)`,
     "Interval not computed (too few non-empty bootstrap replicates)"]);
+  assert.deepEqual(low.flags.map((f) => f.short), ["Small sample", "No interval"]);
   assert.deepEqual([mid.n, mid.correct, mid.accuracy, mid.interval, mid.scenarios], ["0", "—", "—", "—", "—"]);
-  assert.deepEqual(mid.flags, ["No checkpoints in this band"]);
+  assert.deepEqual(mid.flags.map((f) => f.text), ["No checkpoints in this band"]);
 });
 
 test("no reliability artifact: the screen says so and draws no tables", () => {

@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "session_lost_on_restart",
+    "details": {
+      "current_instance_id": "Rs7Tq2Lm",
+      "instance_id": "Fx7Tq2Lm",
+      "reload": "POST /api/v1/sessions with details.recipe as the body"
+    },
+    "message": "this session belonged to an earlier server instance; the backend was restarted",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

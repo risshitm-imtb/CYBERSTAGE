@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { normaliseError } from "../js/api.js";
+import { clientError, normaliseError } from "../js/api.js";
+import { lastUpdated } from "../js/components/state.js";
 import { describe, KNOWN_CODES } from "../js/model/errors.js";
 import { elapsed, int, shortHash, utc } from "../js/model/format.js";
-import { liveCount, lostRows, modelLabel, reloadBody, scenarioRows, sessionRow, tombstoneRow } from "../js/model/sessions.js";
+import { liveCount, lostRows, pendingReloads, modelLabel, reloadBody, scenarioRows, sessionRow, tombstoneRow } from "../js/model/sessions.js";
 import { forgetRecipe, loadRecipes, rememberRecipe } from "../js/store.js";
 
 const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url)));
@@ -129,4 +130,42 @@ test("lost sessions with an identical recipe are listed once, newest first", () 
 test("live count sums the server's session states", () => {
   assert.equal(liveCount(byPath("/status").sessions), byPath("/sessions").sessions.length);
   assert.equal(liveCount(undefined), 0);
+});
+
+test("stale data says when it was fetched; unknown times say nothing", () => {
+  assert.equal(lastUpdated(Date.UTC(2026, 11, 8, 13, 5) ), "Last updated 13:05 UTC; the data below is from then.");
+  assert.equal(lastUpdated(null), null);
+});
+
+test("client errors (no response) have the API error shape and a known code", () => {
+  for (const c of ["unreachable", "timeout"]) {
+    const e = clientError(c);
+    assert.deepEqual(Object.keys(e).sort(), ["code", "details", "message", "ok", "requestId", "status"]);
+    assert.equal(e.ok, false); assert.equal(e.status, 0); assert.equal(e.code, c);
+    assert.ok(KNOWN_CODES.includes(e.code), c);
+  }
+});
+
+test("every state fixture serves a code the page can describe", () => {
+  const states = fx("states.json");
+  for (const [name, st] of Object.entries(states)) {
+    for (const e of Object.values(st.entries)) {
+      for (const x of e.sequence ?? [e]) {
+        if (x === "main" || x.client === "pending" || x.status < 400) continue;
+        const r = x.client ? clientError(x.client) : normaliseError(x.status, fx(`states/${x.file}`));
+        assert.ok(KNOWN_CODES.includes(r.code), `${name}: ${r.code}`);
+      }
+    }
+  }
+});
+
+test("a restart stays flagged until every session lost to it is reloaded or forgotten", () => {
+  const r = (id, scenario, extra = {}) => ({ session_id: id, scenario, recipe: { scenario, model: "held_out", on_error: "raise", ...extra } });
+  const old = [r("OLD.a", "fox"), r("OLD.b", "shaw", { expect: { x: 1 } })];
+  assert.deepEqual(pendingReloads(old, "NEW").map((x) => x.session_id), ["OLD.a", "OLD.b"]);
+  const afterOne = [...old, r("NEW.c", "fox", { expect: { x: 2 } })];          // reload gained expect after ingestion
+  assert.deepEqual(pendingReloads(afterOne, "NEW").map((x) => x.session_id), ["OLD.b"]);
+  assert.deepEqual(pendingReloads([...afterOne, r("NEW.d", "shaw", { expect: { x: 1 } })], "NEW"), []);
+  assert.deepEqual(pendingReloads([r("OLD.a", "fox", { model: "final" }), r("NEW.c", "fox")], "NEW").length, 1);  // other model: still lost
+  assert.deepEqual(pendingReloads(old, null), []);
 });

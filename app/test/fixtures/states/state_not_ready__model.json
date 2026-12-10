@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "not_ready",
+    "message": "models: ArtifactError: no manifest for model 'rf_recency_v1' in '/tmp/no_models'",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

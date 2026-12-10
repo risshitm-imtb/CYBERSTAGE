@@ -1,11 +1,40 @@
 // The ONLY module that talks to the backend (design §14). Every call resolves to
 //   { ok: true, status, data }  or  { ok: false, status, code, message, requestId, details }.
 // Response headers are not readable cross-origin (the backend exposes none), so request ids come from bodies.
-import { API_BASE, FIXTURES, TIMEOUT_GET_MS, TIMEOUT_POST_MS } from "./config.js";
+import { API_BASE, FIXTURES, FIXTURE_STATE, TIMEOUT_GET_MS, TIMEOUT_POST_MS } from "./config.js";
 
-let fixtureIndex = null;
+let fixtureIndex = null, stateIndex = null;
+const stateCalls = {};
+
+// What the page sees when no response arrives (also served by the client fixture states).
+export function clientError(code) {
+  return code === "timeout"
+    ? { ok: false, status: 0, code, message: "The server did not answer in time.", requestId: null, details: null }
+    : { ok: false, status: 0, code: "unreachable", message: "Cannot reach the backend at 127.0.0.1:8000.",
+        requestId: null, details: null };
+}
+
+// The §17 state overlay for this request, or null for the main fixture. A "sequence" answers call by call (the last
+// entry repeats); "main" inside one means "the main fixture this time".
+async function stateEntry(key) {
+  stateIndex ??= await (await fetch("test/fixtures/states.json")).json();
+  const st = stateIndex[FIXTURE_STATE];
+  if (!st) return { client: "unreachable" };
+  let e = st.entries[key] ?? st.entries["*"] ?? null;
+  if (e?.sequence) {
+    stateCalls[key] = (stateCalls[key] ?? -1) + 1;
+    e = e.sequence[Math.min(stateCalls[key], e.sequence.length - 1)];
+  }
+  return e === "main" ? null : e;
+}
 
 async function fromFixtures(method, path, body) {
+  if (FIXTURE_STATE) {
+    const e = await stateEntry(body === undefined ? `${method} ${path}` : `${method} ${path} ${JSON.stringify(body)}`);
+    if (e?.client === "pending") return new Promise(() => {});           // loading state: never answers
+    if (e?.client) return clientError(e.client);
+    if (e?.file) return fromEntry(e, "test/fixtures/states/");
+  }
   fixtureIndex ??= await (await fetch("test/fixtures/index.json")).json();
   // recorded POSTs replay only for the exact recorded body (e.g. the default cut time and the recorded timeline grid)
   const posted = body !== undefined && fixtureIndex[`${method} ${path} ${JSON.stringify(body)}`];
@@ -18,8 +47,8 @@ async function fromFixtures(method, path, body) {
   return fromEntry(entry);
 }
 
-async function fromEntry(entry) {
-  const data = await (await fetch(`test/fixtures/${entry.file}`)).json();
+async function fromEntry(entry, dir = "test/fixtures/") {
+  const data = await (await fetch(`${dir}${entry.file}`)).json();
   return entry.status < 400 ? { ok: true, status: entry.status, data } : normaliseError(entry.status, data);
 }
 
@@ -50,10 +79,7 @@ export async function request(method, path, body) {
   } catch (err) {
     // A refused connection, a CORS rejection (wrong page origin) and a guard error without CORS headers all look
     // the same to the page: the browser hides the response.
-    const timeout = err?.name === "AbortError";
-    return { ok: false, status: 0, code: timeout ? "timeout" : "unreachable",
-             message: timeout ? "The server did not answer in time." : "Cannot reach the backend at 127.0.0.1:8000.",
-             requestId: null, details: null };
+    return clientError(err?.name === "AbortError" ? "timeout" : "unreachable");
   } finally {
     clearTimeout(timer);
   }

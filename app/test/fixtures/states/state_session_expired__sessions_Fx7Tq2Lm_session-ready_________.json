@@ -1,0 +1,29 @@
+{
+  "error": {
+    "code": "session_expired",
+    "details": {
+      "ended_utc": "2026-12-08T13:00:03.000+00:00",
+      "reason": "idle for more than 3600 s",
+      "recipe": {
+        "expect": {
+          "files_sha256": {
+            "fox.yaml": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2",
+            "fox_aminer.json": "bed3c7528ceae78162de5c39858902c58b74bd3564c6c3449fcbead632de5930",
+            "fox_wazuh.json": "f26ad317c6fb1ec8c4e1eee22ccdfe8603fabb8817ed162af95e78dd4c568e56"
+          },
+          "model_id": "rf_recency_v1",
+          "raw_data_manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+          "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+        },
+        "model": "held_out",
+        "on_error": "raise",
+        "scenario": "fox"
+      },
+      "reload": "POST /api/v1/sessions with details.recipe as the body",
+      "session_id": "Fx7Tq2Lm.session-ready_________",
+      "state": "expired"
+    },
+    "message": "session expired at 2026-12-08T13:00:03.000+00:00",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

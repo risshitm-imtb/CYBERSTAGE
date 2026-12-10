@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "job_expired",
+    "details": {
+      "ended_utc": "2026-12-08T13:00:03.000+00:00",
+      "job_id": "Fx7Tq2Lm.job-timeline__________",
+      "state": "done"
+    },
+    "message": "job result expired at 2026-12-08T13:00:03.000+00:00",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

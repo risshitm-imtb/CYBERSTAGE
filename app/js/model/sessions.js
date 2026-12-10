@@ -62,6 +62,17 @@ export function lostRows(recipes, instanceId, knownIds) {
     .map((r) => ({ id: r.session_id, scenario: r.recipe.scenario, recipe: r.recipe, verified: !!r.recipe.expect }));
 }
 
+// Sessions lost to a restart that can still be reloaded: recipes from an earlier instance with no identical recipe
+// already reloaded on this one. The shell's "Restarted" warning stays while this is non-empty.
+export function pendingReloads(recipes, instanceId) {
+  if (!instanceId) return [];
+  const here = (r) => r.session_id.startsWith(`${instanceId}.`);
+  // expect is left out: the server adds it after ingestion, so a session lost while queued reloads with it
+  const key = (r) => { const b = reloadBody(r.recipe); return `${b.scenario}|${b.model}|${b.on_error}`; };
+  const reloaded = new Set(recipes.filter(here).map(key));
+  return recipes.filter((r) => !here(r) && !reloaded.has(key(r)));
+}
+
 // A recipe to POST: unknown keys are rejected by the server, so send exactly what it documents.
 export function reloadBody(recipe) {
   const b = { scenario: recipe.scenario, model: recipe.model ?? "held_out", on_error: recipe.on_error ?? "raise" };

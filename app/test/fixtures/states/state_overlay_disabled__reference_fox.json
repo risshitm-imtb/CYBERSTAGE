@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "overlay_disabled",
+    "message": "the reference overlay is disabled (evaluation_overlay: false)",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

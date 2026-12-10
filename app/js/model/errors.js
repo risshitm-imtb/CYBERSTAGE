@@ -10,7 +10,7 @@ const T = {
   invalid_json: ["Request rejected", "The server could not read the request.", null],
   invalid_request: ["Request rejected", null, null],
   invalid_host: ["Setup error", "The backend rejected the Host header. Call it as http://127.0.0.1:8000.", null],
-  origin_forbidden: ["Setup error", "The backend does not allow this page's origin. Add http://127.0.0.1:5173 to cors_origins in configs/backend.yaml.", null],
+  origin_forbidden: ["Setup error", "The backend does not allow this page's origin. Add http://127.0.0.1:5173 to cors_origins in configs/backend.yaml (see README.md, section Dashboard).", null],
   not_found: ["Not found", null, null],
   unknown_scenario: ["Unknown scenario", null, "sessions"],
   session_not_found: ["No such session", "This session does not exist in this server instance.", "sessions"],

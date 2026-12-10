@@ -79,7 +79,8 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1         # ter
 - **Stop** either process with Ctrl+C. The backend cancels its jobs and audits the shutdown; the page shows "Server
   unreachable" until it is back.
 - **Sessions live in server memory and are lost on a restart.** The browser keeps each session's recipe, and
-  Sessions → "Ended and lost sessions" reloads them. A recipe with saved hashes is verified on reload.
+  Sessions → "Ended and lost sessions" reloads them. A recipe with saved hashes is verified on reload. After a
+  restart, the top bar says "Restarted" until every lost session has been reloaded or forgotten.
 - **Replay** (`#/replay/<session id>`, or "Open replay" in Sessions) answers "at this cut time τ, what does the model
   expect next, and how far can I trust it?".
   - **Moving τ.** Click or drag the strip, or focus the τ handle: ← / → move one bin, Shift moves 10 bins, and
@@ -104,7 +105,12 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1         # ter
   - it can supply its checkpoints as cut times;
   - it is never compared with a prediction.
 - **Fixture mode:** `http://127.0.0.1:5173/?fixtures=1` renders recorded responses from `app/test/fixtures/`, with no
-  backend. It is used for screenshots and the taste inspector.
+  backend. It is used for screenshots and the taste inspector. The top bar says "Fixture data", so it cannot pass for
+  a live server.
+  - **Error and edge states:** add `&state=<name>`, for example `?fixtures=1&state=session_expired#/replay/<id>`.
+    `app/test/fixtures/states.json` lists every state with its route and a note on how it was made: recorded from a
+    live backend put in that state, or (for `loading`, `unreachable` and `stale`) a client-side network failure.
+    Requests that a state does not override fall through to the main fixtures.
 - **Tests:**
   - `node --test "app/test/*.test.mjs"` for the dashboard's view models;
   - `python -m pytest -q tests/test_frontend_fixtures.py` checks that the fixtures still match the live API. Re-record

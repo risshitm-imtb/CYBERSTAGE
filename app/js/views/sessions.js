@@ -123,7 +123,7 @@ export function mount(root, ctx) {
   // ---------- live, ended and lost sessions ----------
   function renderSessions() {
     renderHeader();
-    replace(liveFrame, st.listErr && errorFrame(st.listErr, { retry: { label: "Retry", run: loadList } }),
+    replace(liveFrame, st.listErr && errorFrame(st.listErr, { retry: { label: "Retry", run: loadList } }, st.list && st.listAt),
                        st.actionErr && errorFrame(st.actionErr));
     if (!st.list) {
       replace(live, st.listErr ? [] : loadingRows(6, 2));
@@ -238,7 +238,7 @@ export function mount(root, ctx) {
     const r = await api.listSessions();
     if (!st.alive) return;
     if (r.ok) {
-      st.list = r.data; st.listErr = null;
+      st.list = r.data; st.listErr = null; st.listAt = now();
       for (const v of r.data.sessions) rememberRecipe(v);
       for (const t of r.data.tombstones) if (t.recipe) rememberRecipe({ session_id: t.session_id, recipe: t.recipe });
     } else st.listErr = r;
@@ -252,6 +252,7 @@ export function mount(root, ctx) {
       const r = await api.getSession(v.session_id);
       if (!st.alive) return;
       if (r.ok) { st.details.set(v.session_id, r.data); rememberRecipe(r.data); }
+      else return loadList();                 // server gone or session ended: the list shows the error or the tombstone
     }
     const anyActive = active.length > 0;
     if (anyActive) {
@@ -265,7 +266,7 @@ export function mount(root, ctx) {
   function schedule() {
     clearTimeout(st.timer);
     if (!st.alive || document.hidden) return;
-    const busy = (st.list?.sessions ?? []).some((v) => ACTIVE.includes((st.details.get(v.session_id) ?? v).state));
+    const busy = !st.listErr && (st.list?.sessions ?? []).some((v) => ACTIVE.includes((st.details.get(v.session_id) ?? v).state));
     st.timer = setTimeout(async () => { if (busy) { await pollActive(); schedule(); } else loadList(); },
                           busy ? SESSION_POLL_MS : LIST_POLL_MS);
   }

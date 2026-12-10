@@ -15,6 +15,8 @@ export const MAX_RECIPES = 20;
 export const SID_RE = /^[A-Za-z0-9_-]{8}\.[A-Za-z0-9_-]{22}$/;
 // ?fixtures=1 reads recorded API responses from app/test/fixtures instead of the network (deterministic screenshots)
 export const FIXTURES = !!loc && new URLSearchParams(loc.search).has("fixtures");
+// &state=<name> (fixture mode only) overlays one recorded §17 state from app/test/fixtures/states.json
+export const FIXTURE_STATE = FIXTURES ? new URLSearchParams(loc.search).get("state") : null;
 // fixture mode freezes the clock just after the recorded times, so elapsed and expiry text reads true to the fixtures
 export const FIXTURE_NOW_MS = Date.parse("2026-12-08T13:00:30Z");
 export const now = () => (FIXTURES ? FIXTURE_NOW_MS : Date.now());

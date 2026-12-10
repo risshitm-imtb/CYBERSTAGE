@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "session_limit",
+    "message": "at most 1 live sessions; delete one first",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

@@ -5,32 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Next-stage replay</title>
   <meta name="description" content="Local dashboard for replaying AIT-ADS scenarios with the rf_recency_v1 next-stage model.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef2f8">
+  <script src="js/theme-init.js"></script>
   <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/app.css">
-  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/theme.css">
   <link rel="stylesheet" href="styles/app.css">
   <script src="vendor/charts.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <header class="bar">
+  <div class="ambient" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
+  <header class="bar glass-chrome">
     <div class="bar-inner">
       <a class="brand" href="#/sessions" aria-label="Next-stage replay, home">
         <svg class="mark" viewBox="0 0 22 22" aria-hidden="true">
-          <rect x="1" y="13" width="4" height="8" rx="1" fill="#141414"/>
-          <rect x="7" y="9" width="4" height="12" rx="1" fill="#141414"/>
-          <rect x="13" y="5" width="4" height="16" rx="1" fill="#141414"/>
-          <rect x="19" y="1" width="2" height="20" rx="1" fill="#1d5fbf"/>
+          <rect x="1" y="13" width="4" height="8" rx="1" fill="currentColor"/>
+          <rect x="7" y="9" width="4" height="12" rx="1" fill="currentColor"/>
+          <rect x="13" y="5" width="4" height="16" rx="1" fill="currentColor"/>
+          <rect x="19" y="1" width="2" height="20" rx="1" style="fill: var(--hue)"/>
         </svg>
         <span>Next-stage replay</span>
       </a>
-      <nav id="nav" class="nav" aria-label="Screens">
-        <a href="#/replay" data-route="replay">Replay</a>
-        <a href="#/sessions" data-route="sessions">Sessions</a>
-        <a href="#/model" data-route="model">Model</a>
-      </nav>
+      <div id="menu" class="menu">
+        <nav id="nav" class="nav" aria-label="Screens">
+          <a href="#/replay" data-route="replay">Replay</a>
+          <a href="#/sessions" data-route="sessions">Sessions</a>
+          <a href="#/model" data-route="model">Model</a>
+        </nav>
+        <div id="theme" class="segmented theme-ctl" role="radiogroup" aria-label="Theme">
+          <button type="button" role="radio" aria-checked="true" data-choice="system"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg><span class="tl">System</span></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-choice="light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="tl">Light</span></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-choice="dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tl">Dark</span></button>
+        </div>
+      </div>
       <div id="server" class="server" role="status" aria-live="polite"></div>
-      <button id="menu-btn" class="btn ghost menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">Menu</button>
+      <button id="menu-btn" class="btn ghost menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">Menu</button>
     </div>
   </header>
   <div class="column">

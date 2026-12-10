@@ -1,10 +1,12 @@
 // Boot: shell, hash router, /status polling with restart detection (design §7, §21).
 import * as api from "./api.js";
+import { initAmbient } from "./ambient.js";
 import { EXPECTED_ORIGIN, FIXTURES, FIXTURE_STATE, SID_RE, STATUS_POLL_MS, pageOrigin } from "./config.js";
 import { h, replace } from "./components/dom.js";
 import { describe } from "./model/errors.js";
 import { liveCount, pendingReloads } from "./model/sessions.js";
 import { loadRecipes } from "./store.js";
+import { initTheme } from "./theme.js";
 import * as model from "./views/model.js";
 import * as replay from "./views/replay.js";
 import * as sessions from "./views/sessions.js";
@@ -13,6 +15,7 @@ const ctx = { status: null, statusErr: null, instanceId: null, restarted: false 
 const main = document.getElementById("main");
 const serverEl = document.getElementById("server");
 const nav = document.getElementById("nav");
+const menu = document.getElementById("menu");          // the phone sheet: the 3 links and the theme control
 const menuBtn = document.getElementById("menu-btn");
 const bannerEl = document.getElementById("banner");
 let view = null;
@@ -34,8 +37,9 @@ function route() {
   view?.unmount();
   for (const a of nav.querySelectorAll("a")) a.toggleAttribute("aria-current", a.dataset.route === r.name);
   for (const a of nav.querySelectorAll("a[aria-current]")) a.setAttribute("aria-current", "page");
-  nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+  menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
   view = ROUTES[r.name]().mount(main, ctx, r.arg);
+  main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");   // restart the entrance (plan §7.2)
   document.title = `${r.name[0].toUpperCase()}${r.name.slice(1)} · Next-stage replay`;
   main.focus({ preventScroll: true });
 }
@@ -76,14 +80,14 @@ async function pollStatus() {
 }
 
 menuBtn.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
+  const open = menu.classList.toggle("open");
   menuBtn.setAttribute("aria-expanded", String(open));
 });
 document.addEventListener("keydown", (e) => {
-  if (!nav.classList.contains("open")) return;
-  if (e.key === "Escape") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); }
-  if (e.key === "Tab") {                    // §20: the open phone sheet traps focus (menu button + its 3 links)
-    const ring = [menuBtn, ...nav.querySelectorAll("a")];
+  if (!menu.classList.contains("open")) return;
+  if (e.key === "Escape") { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); }
+  if (e.key === "Tab") {                    // §20: the open phone sheet traps focus (menu button, its 3 links, the theme control's one tabbable radio)
+    const ring = [menuBtn, ...menu.querySelectorAll('a, [role="radio"][tabindex="0"]')];
     const i = ring.indexOf(document.activeElement);
     const next = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + ring.length) % ring.length;
     e.preventDefault();
@@ -94,6 +98,8 @@ const bar = document.querySelector(".bar");
 addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 0), { passive: true });
 addEventListener("hashchange", route);
 addEventListener("recipes", renderServer);
+initTheme(document.getElementById("theme"));
+initAmbient(document.querySelector(".ambient"));
 
 renderServer();
 route();

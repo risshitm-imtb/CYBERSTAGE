@@ -140,8 +140,19 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1         # ter
     `app/test/fixtures/states.json` lists every state with its route and a note on how it was made: recorded from a
     live backend put in that state, or (for `loading`, `unreachable` and `stale`) a client-side network failure.
     Requests that a state does not override fall through to the main fixtures.
+  - **Theme for screenshots:** add `&theme=light` or `&theme=dark`. It works only in fixture mode and is never stored.
+- **Themes (Phase 5.0):** the System · Light · Dark control in the top bar (inside the Menu sheet on a phone) picks the
+  theme. "System" follows the operating system, including live changes.
+  - The choice is kept in `localStorage` under `nsr.theme.v1` and is shared by every open tab. If storage is blocked,
+    the page follows the system.
+  - `js/theme-init.js` sets the theme before the first paint, so there is no light flash.
+  - **Motion:** a slow ambient background and a short entrance when the screen changes. Numbers are never animated.
+    With the system's *reduce motion* setting, nothing moves; with *reduce transparency*, the bar is opaque and the
+    background is plain.
+  - Colours, glass and contrast rules are in `app/styles/theme.css` and `reports/phase5_0_foundation.md`.
 - **Tests:**
-  - `node --test "app/test/*.test.mjs"` for the dashboard's view models;
+  - `node --test "app/test/*.test.mjs"` for the dashboard's view models and the theme (resolution, storage, contrast
+    of every text tier on the worst-case glass composite, token parity between themes);
   - `python -m pytest -q tests/test_frontend_fixtures.py` checks that the fixtures still match the live API. Re-record
     them with `FRONTEND_FIXTURES_WRITE=1`.
 - **Third-party files:**

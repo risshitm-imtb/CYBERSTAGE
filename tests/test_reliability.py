@@ -26,6 +26,10 @@ STAGES = ["INITIAL_ACCESS", "EXECUTION", "END"]
 REAL_ARTIFACT = os.path.join(art.MODELS_DIR, "rf_recency_v1", rl.FILE_NAME)
 HAVE_MODELS = os.path.isfile(os.path.join(art.MODELS_DIR, "rf_recency_v1", "model.joblib"))
 needs_models = pytest.mark.skipif(not (HAVE_MODELS and os.path.isfile(REAL_ARTIFACT)), reason="models not present")
+_CFG = load_config()
+needs_alerts = pytest.mark.skipif(
+    not all(os.path.isfile(os.path.join(_CFG["paths"]["alerts_dir"], f"{s}.parquet")) for s in _CFG["scenarios"]),
+    reason="run python -m src.preprocessing.extract_alerts first")
 
 
 # --- synthetic fixtures ------------------------------------------------------------------------------------------
@@ -484,6 +488,7 @@ def test_load_with_missing_present_invalid_and_unreadable_artifact(tmp_models, r
 
 
 @needs_models
+@needs_alerts
 def test_artifact_changes_nothing_but_its_field_on_all_186_checkpoints(real):
     cfg = load_config()
     cp = rl._checkpoint_rows(os.path.join(ROOT, rl.SOURCE))
@@ -552,6 +557,7 @@ def test_backend_model_endpoint_valid_missing_and_invalid_artifact(tmp_path, mon
 # --- verify ------------------------------------------------------------------------------------------------------
 
 @needs_models
+@needs_alerts
 def test_verify_passes_and_detects_a_changed_source(monkeypatch):
     report = rl.verify()
     assert report[-1] == "rebuild byte-identical: ok"
@@ -562,6 +568,7 @@ def test_verify_passes_and_detects_a_changed_source(monkeypatch):
 
 
 @needs_models
+@needs_alerts
 def test_verify_reports_environment_drift(monkeypatch):
     real_env = rl.environment()
     monkeypatch.setattr(rl, "environment", lambda: dict(real_env, numpy="9.9.9"))

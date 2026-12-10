@@ -386,12 +386,18 @@ def _scenarios():
     return CFG["scenarios"] if FULL else ["russellmitchell"]
 
 
+needs_processed = pytest.mark.skipif(
+    not all(os.path.isfile(os.path.join(CFG["paths"]["alerts_dir"], f"{sc}.parquet")) for sc in _scenarios()),
+    reason="run python -m src.preprocessing.extract_alerts first")
+
+
 def _processed(sc):
     a = pd.read_parquet(os.path.join(CFG["paths"]["alerts_dir"], f"{sc}.parquet"), columns=list(ra.PREDICTOR_COLUMNS))
     return a.sort_values("t", kind="stable").reset_index(drop=True)
 
 
 @needs_raw
+@needs_processed
 @pytest.mark.parametrize("sc", _scenarios())
 def test_raw_scenario_equals_processed_training_alerts(sc):
     res = ra.read_raw_alerts(ra.RawSource.for_scenario(sc), ra.load_roles(sc))
@@ -403,6 +409,7 @@ def test_raw_scenario_equals_processed_training_alerts(sc):
 
 
 @needs_raw
+@needs_processed
 @pytest.mark.parametrize("sc", _scenarios())
 def test_raw_prefix_at_random_taus_equals_processed_prefix(sc):
     full = _processed(sc)

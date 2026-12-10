@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.data.labels import ROOT
+from src.data.labels import ROOT, load_config
 from src.predict import artifacts as art
 from src.predict import train as tr
 from src.predict.config import final_inputs, load_final_config
@@ -156,9 +156,13 @@ def test_replay_detects_any_mismatch(toy_set):
 
 REAL = os.path.join(art.MODELS_DIR, "rf_recency_v1")
 real = pytest.mark.skipif(not os.path.isfile(os.path.join(REAL, "manifest.json")), reason="run src.predict.train first")
+_CFG = load_config()
+SAMPLES = os.path.join(_CFG["paths"]["sequences_dir"], f"bins_{_CFG['bins']['primary_s']}s", "samples.parquet")
+needs_samples = pytest.mark.skipif(not os.path.isfile(SAMPLES), reason="run python -m src.pipeline first")
 
 
 @real
+@needs_samples
 def test_real_manifest_is_complete_and_consistent():
     man = art.load_manifest("rf_recency_v1")
     eff = load_final_config()
@@ -185,6 +189,7 @@ def test_real_manifest_is_complete_and_consistent():
 
 
 @real
+@needs_samples
 def test_real_fold_models_reproduce_phase3c_independently():
     """Re-runs replay from scratch: every saved fold model vs results/phase3c/fixed_B_recency/predictions.csv."""
     eff, cfg, mcfg = final_inputs()
@@ -230,6 +235,7 @@ _sys.addaudithook(_audit)      # audit hooks cannot be removed; it only records 
 
 
 @pytest.mark.skipif(not os.path.isfile(tr.REFERENCE), reason="Phase 3C results missing")
+@needs_samples
 def test_training_never_reads_phase3c_predictions(tmp_path, monkeypatch):
     """Training with the Phase 3C held-out predictions available vs made unreachable gives identical models,
     and no predictions file is opened while the 9 models are fitted (they are read only afterwards, for replay)."""

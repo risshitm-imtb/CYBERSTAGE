@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from src.data.labels import load_config
 from src.predict import artifacts as art
 from src.predict import predictor as pr
 from src.predict.config import final_inputs
@@ -15,10 +16,14 @@ from src.training import run_phase3 as p3
 
 REF = os.path.join(art.MODELS_DIR, "rf_recency_v1", "manifest.json")
 pytestmark = pytest.mark.skipif(not os.path.isfile(REF), reason="run src.predict.train first")
+_CFG = load_config()
+SAMPLES = os.path.join(_CFG["paths"]["sequences_dir"], f"bins_{_CFG['bins']['primary_s']}s", "samples.parquet")
 
 
 @pytest.fixture(scope="module")
 def ctx():
+    if not os.path.isfile(SAMPLES):
+        pytest.skip("run python -m src.pipeline first")
     eff, cfg, mcfg = final_inputs()
     return p3.build_context(cfg, mcfg, recency_cap_s=eff["features"]["recency_cap_s"])
 

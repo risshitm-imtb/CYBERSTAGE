@@ -52,7 +52,8 @@ Phase 5.1.
 
   The other §2.3 values are as proposed.
 - **D6.** Chrome automated. Safari.app could not be automated, but its WebKit engine was tested through `WKWebView`;
-  the remaining gaps are listed in §6. Firefox untested.
+  the remaining gaps are listed in §6. Firefox untested. *Update, 10 December 2026:* the manual Safari.app checklist
+  passed (§6).
 - **Glass:** "glass frames, solid content".
   - The blur sits on `::before`, so the bar does not become a containing block for the fixed phone sheet.
   - Fallbacks:
@@ -180,8 +181,21 @@ Every budget is met. Caveats:
 
 ## 6. Browser compatibility
 
+**Summary: three separate kinds of evidence.**
+
+| Browser / engine | How it was verified | Status |
+|---|---|---|
+| Chrome 158 | Automated: headless Chrome over CDP (§3, B1–B7) | Pass |
+| WebKit 22625.2.8.11.9 through `WKWebView` | Automated: a Swift harness driving the system WebKit engine. Not Safari.app (below) | Pass, with the gaps listed below |
+| Safari.app 27.2 | Manual only: the 5-item checklist below, run by the project owner on 10 December 2026. No automated Safari testing took place | Pass (update below) |
+| Firefox | Not tested | Untested |
+
+The text below keeps the account as first written, before the manual Safari check. The dated update at the end of the
+Safari entry records the later result.
+
 - **Chrome 158:** fully automated (above).
-- **Safari.app 27.2 (build 22625.2.8.11.9): not tested.**
+- **Safari.app 27.2 (build 22625.2.8.11.9): not tested** at the time this report was first written. The manual
+  result came later (update below).
   - `safaridriver` refuses: "Could not create a session: You must enable 'Allow remote automation' in the Developer
     section of Safari Settings to control Safari via WebDriver."
   - No computer-use or in-app browser tool was available, and no Playwright or WebKit build is installed. Nothing was
@@ -240,6 +254,21 @@ Every budget is met. Caveats:
 
   Alternatively, enable "Allow remote automation" in Safari and the same CDP-equivalent checks can be scripted over
   WebDriver.
+
+  **Update, 10 December 2026: manual Safari.app verification.**
+  - The project owner ran the complete manual checklist above (items 1–5) in Safari.app 27.2. They reported that
+    every item passed.
+  - This was a manual check by a person. After the refusal above, `safaridriver` was not run again, and no automated
+    Safari testing took place. The automated evidence above is still Chrome (CDP) and WebKit (`WKWebView`) only.
+  - In Safari.app, the checklist covers:
+    - no flash of the wrong theme on reload;
+    - the glass blur as actually drawn;
+    - System mode following a live macOS appearance change;
+    - the Reduce motion and Reduce transparency fallbacks;
+    - the phone Menu sheet's focus trap and the theme control's arrow keys.
+  - Not covered by the agreed checklist, so not verified in Safari.app:
+    - forced colours or increased contrast;
+    - Safari's default Tab behaviour (WebKit-specific finding 1).
 - **Firefox: untested** (not installed; D6).
 - **Feature reliance:**
   - `translate` property: Safari 14.1+.
@@ -270,6 +299,8 @@ Every budget is met. Caveats:
    3 elements without modifying the vendored inspector. The lint and the D1 test cover the rest.
 9. **Not done:**
    - Safari.app itself (§6): WebKit is tested; Safari.app needs "Allow remote automation" or a person.
+     *Update, 10 December 2026:* the manual checklist has since passed in Safari.app; there was no automated Safari
+     test (§6).
    - In WebKit, the glass as drawn and the accessibility-preference fallbacks as drawn.
    - The hidden-tab test is simulated, not a real background tab.
 10. **Open question for 5.1:** with the ambient layer behind them, the solid panels read as flat cards on a lit

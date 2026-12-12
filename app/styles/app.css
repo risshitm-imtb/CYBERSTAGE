@@ -24,13 +24,13 @@ td .sub, .title-row .side { font-size: 13px; }   /* sublines at 13px: legible me
 .menu-btn { display: none; }
 /* theme control (plan §2.4): a System · Light · Dark radio group; the selection pill slides */
 .theme-ctl { display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; isolation: isolate; margin-left: auto; background: var(--active); }
-.theme-ctl::before { content: ""; position: absolute; z-index: -1; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 3); border-radius: 6px;
+.theme-ctl::before { content: ""; position: absolute; z-index: -1; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 3); border-radius: var(--radius-control);
+                     border: 1px solid var(--control);
                      background: var(--surface); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform var(--t-ui) var(--ease-spring); }
 .theme-ctl button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .theme-ctl button[aria-checked="true"] { color: var(--text); font-weight: 500; }
 .theme-ctl svg { width: 14px; height: 14px; flex: none; }
 #main.enter { animation: enter var(--t-enter) var(--ease-spring) backwards; }   /* backwards: nothing held after it ends */
-.switch::after { background: var(--surface); }   /* the vendor's #fff knob would vanish on the dark theme's light track */
 .column { padding: 32px 0 64px; }
 #main:focus { outline: none; }  /* focused by the router for screen readers; not a visible control */
 
@@ -46,12 +46,7 @@ section + section { margin-top: 48px; }
 td .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: nowrap; white-space: nowrap; }
 .id { display: block; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .compact, td .sub.compact { display: none; }
-.btn.small { height: 30px; font-size: 13px; }
 #banner .notice { margin-bottom: 16px; }
-.notice { padding: 12px 16px; border: 1px solid var(--notice-border); background: var(--pill-warning-bg); color: var(--pill-warning-ink); border-radius: var(--radius-control); font-size: var(--fs-small); }
-.frame-error { padding: 16px var(--card-pad); color: var(--text); }
-.frame-error .code { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.frame-error .btn { margin-top: 8px; }
 
 /* inline start form under a scenario row */
 tr.form-row td { background: var(--raised); }
@@ -182,7 +177,7 @@ tr.detail-row td { background: var(--surface); padding-top: 4px; }
 .band-block { display: flex; flex-direction: column; } .band-block > .panel { flex: 1; } .band-block table { height: 100%; }
 table.bands th, table.bands td { padding-left: 8px; padding-right: 8px; font-size: 13px; }
 table.bands th { font-size: var(--fs-small); }
-table.bands td .pill + .pill { margin-left: 6px; }
+table.bands td .tip + .tip { margin-left: 6px; }
 .caption-line { max-width: 80ch; margin-top: 12px; }
 .prov-kv { padding: 16px var(--card-pad); border-top: 1px solid var(--rule); }
 table.bands { table-layout: fixed; }                       /* both targets' tables share column positions */

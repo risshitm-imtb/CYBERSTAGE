@@ -150,6 +150,8 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1         # ter
     With the system's *reduce motion* setting, nothing moves; with *reduce transparency*, the bar is opaque and the
     background is plain.
   - Colours, glass and contrast rules are in `app/styles/theme.css` and `reports/phase5_0_foundation.md`.
+- **Shared components (Phase 5.1):** panels, buttons, switches, inputs, notices, skeletons, tooltips and the delete
+  confirmation dialog are styled once in `app/styles/components.css`; see `reports/phase5_1_components.md`.
 - **Tests:**
   - `node --test "app/test/*.test.mjs"` for the dashboard's view models and the theme (resolution, storage, contrast
     of every text tier on the worst-case glass composite, token parity between themes);

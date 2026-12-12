@@ -4,6 +4,7 @@ import * as api from "../api.js";
 import { now } from "../config.js";
 import { h, replace } from "../components/dom.js";
 import { errorFrame, loadingRows } from "../components/state.js";
+import { tip } from "../components/tip.js";
 import { modelScreen, reliabilityTable, tableLabel } from "../model/modelscreen.js";
 
 const COLS = ["Band", "n", "Correct", "Accuracy", "95 % interval", "Scenarios", "Flag"];
@@ -29,7 +30,7 @@ export function mount(root) {
           h("td", { class: "n num c-ci", "data-label": "95 % interval", text: r.interval }),
           h("td", { class: "n num c-scen", "data-label": "Scenarios", text: r.scenarios }),
           h("td", { class: "c-flag", "data-label": "Flag" }, r.flags.length
-            ? r.flags.map((f) => h("span", { class: `pill ${r.warn ? "warn" : ""}`, title: f.text, "aria-label": f.text, text: f.short }))
+            ? r.flags.map((f) => tip(f.short, f.text, { cls: `pill ${r.warn ? "warn" : ""}` }))
             : h("span", { class: "muted", text: "—" })))))));
   }
 

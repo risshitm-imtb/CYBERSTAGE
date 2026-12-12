@@ -4,6 +4,7 @@
 import * as api from "../api.js";
 import { LIST_POLL_MS, SESSION_POLL_MS, now } from "../config.js";
 import { h, replace } from "../components/dom.js";
+import { confirmDialog } from "../components/dialog.js";
 import { emptyRow, errorFrame, loadingRows } from "../components/state.js";
 import { MISSING, shortHash } from "../model/format.js";
 import { ACTIVE, lostRows, reloadBody, scenarioRows, sessionRow, tombstoneRow } from "../model/sessions.js";
@@ -33,7 +34,7 @@ export function mount(root, ctx) {
             h("th", { class: "hide-tablet", text: "Wazuh SHA-256" }), h("th", { class: "n" }, h("span", { class: "visually-hidden", text: "Action" })))),
           scen))),
     h("section", { "aria-labelledby": "h-live" },
-      h("div", { class: "section-head" }, h("h2", { id: "h-live", text: "Live sessions" }),
+      h("div", { class: "section-head" }, h("h2", { id: "h-live", tabindex: "-1", text: "Live sessions" }),
         h("span", { class: "muted small", text: "Expire after 1 h without use" })),
       h("div", { class: "panel flush" }, liveFrame,
         h("table", { class: "stack" },
@@ -175,7 +176,7 @@ export function mount(root, ctx) {
                                               on: { click: () => toggleDetail(r.id) } }, open ? "Hide integrity" : "Integrity"),
           r.state === "failed" && r.recipe && h("button", { class: "btn small", type: "button", on: { click: () => reload(r.recipe) } },
             r.error?.retryable ? "Retry" : "Start again"),
-          h("button", { class: "btn small ghost", type: "button", on: { click: () => remove(r) } }, "Delete")))),
+          h("button", { class: "btn small ghost", type: "button", dataset: { del: r.id }, on: { click: () => remove(r) } }, "Delete")))),
       open && h("tr", { class: "detail-row" }, h("td", { colspan: 6 }, detail(r))),
     ];
   }
@@ -218,11 +219,21 @@ export function mount(root, ctx) {
   }
 
   async function remove(row) {
-    if (!globalThis.confirm(`Delete the ${row.scenario} session? Its alerts are released; you can reload it from its recipe.`)) return;
+    const ok = await confirmDialog({ title: `Delete the ${row.scenario} session?`, text: "Its alerts are released; you can reload it from its recipe.",
+      confirmLabel: "Delete session", danger: true,
+      returnTo: () => document.querySelector(`[data-del="${CSS.escape(row.id)}"]`) });   // polling may have re-rendered the row
+    if (!ok) return;
+    const at = [...live.querySelectorAll("[data-del]")].findIndex((b) => b.dataset.del === row.id);
     const r = await api.deleteSession(row.id);
     st.actionErr = r.ok ? null : r;
     if (r.ok) say(`Session for ${row.scenario} ${r.data.state}.`);
     await loadList();
+    // the re-render replaced the button: failed → the same row's Delete; deleted → the next row's, else the previous, else the heading.
+    // Only when focus was lost with it: never take focus the user moved elsewhere (e.g. into a start form) during the request.
+    if (document.activeElement !== document.body) return;
+    const dels = [...live.querySelectorAll("[data-del]")];
+    const same = dels.find((b) => b.dataset.del === row.id);
+    (same ?? dels[at] ?? dels[at - 1] ?? dels.at(-1) ?? document.getElementById("h-live")).focus();
   }
 
   // ---------- loading and polling ----------

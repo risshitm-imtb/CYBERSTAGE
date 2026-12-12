@@ -104,6 +104,19 @@ for (const t of ["light", "dark"]) {
     need("theme control: unselected text on its track", col(t, "--muted"), [col(t, "--active")], 4.5);
     need("theme control: selected text on its pill", col(t, "--text"), [col(t, "--surface")], 4.5);
     need("primary button", col(t, "--primary-ink"), [col(t, "--primary")], 4.5);
+    // Phase 5.1 components (5.1 plan §3, §8.2): the panel tier is the panel tint over the worst ambient composite
+    const panel = B.bare.map((b) => over(col(t, "--glass-panel-tint"), b));
+    for (const n of ["--text", "--muted"]) need(`${n} on the panel tier`, col(t, n), panel, 4.5);
+    need("--hue as text on the panel tier", col(t, "--hue"), panel, 4.5);
+    for (const n of ["--chart-1", "--chart-2", "--hue", "--accent"]) need(`${n} mark or focus ring on the panel tier`, col(t, n), panel, 3);
+    for (const p of ["positive", "negative", "warning", "neutral"])
+      need(`pill ${p} background on the panel tier keeps its ink`, col(t, `--pill-${p}-ink`), [col(t, `--pill-${p}-bg`)], 4.5);
+    for (const n of ["--accent", "--accent-hover"]) need(`primary button text on ${n}`, col(t, "--accent-ink"), [col(t, n)], 4.5);
+    need("switch track on (accent) against the panel", col(t, "--accent"), panel, 3);
+    need("switch track off (--control-strong) against the panel", col(t, "--control-strong"), panel, 3);
+    for (const n of ["--accent", "--control-strong"]) need(`switch knob on its ${n} track`, col(t, "--surface"), [col(t, n)], 3);
+    need("danger label (--negative ink) on a dialog button", col(t, "--negative"), [col(t, "--surface")], 4.5);
+    need("loading skeleton visible on the panel tier and on solid surfaces", col(t, "--skeleton"), [...panel, col(t, "--surface")], 1.25);
     assert.deepEqual(fails, []);
   });
 }

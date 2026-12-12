@@ -9,8 +9,8 @@
 /* ---------- primitives ---------- */
 :root {
   --slate-0: #ffffff; --slate-25: #f6f8fb; --slate-50: #eef2f8; --slate-75: #e9edf3; --slate-100: #dde3ec; --slate-150: #c9d1dd;
-  --slate-400: #8892a3; --slate-500: #6b7587; --slate-600: #485162; --slate-750: #3a4659; --slate-800: #1b2230;
-  --slate-850: #1e2636; --slate-875: #1b2538; --slate-900: #151d2e; --slate-925: #172032; --slate-950: #0e1524;
+  --slate-400: #828c9e; --slate-500: #6b7587; --slate-600: #485162; --slate-750: #3a4659; --slate-800: #1b2230;
+  --slate-825: #2a3550; --slate-850: #1e2636; --slate-875: #1b2538; --slate-900: #151d2e; --slate-925: #172032; --slate-950: #0e1524;
   --slate-975: #0b0f17; --slate-990: #05070d; --slate-dark-ink: #f3f6fb; --slate-dark-muted: #a3adbd; --slate-dark-chart: #d7deea;
   --blue-600: #0a5cff; --blue-400: #4d8dff;
   /* ambient field colours, as rgb triplets so each theme sets its own alpha: electric blue, cyan, deep blue */
@@ -18,7 +18,9 @@
 
   --font: "Geist", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;   /* taste-skill-ignore: ids and hashes only (design §19) */
-  --radius-card: 8px; --radius-control: 6px; --row-height: 44px;
+  /* radii (5.1 plan §3.1, D-P2): soft cards, capsule controls, one inner radius for pills inside tracks and the tooltip */
+  --radius-card: 16px; --radius-control: 999px; --radius-inner: 10px; --row-height: 44px;
+  --panel-bg: var(--glass-panel-tint);   /* the panel tier (5.1 plan §3.2); the fallbacks below swap it for an opaque surface */
   --gap: 12px; --pad: 24px; --card-pad: 24px; --control-height: 36px;
   --fs-title: 24px; --fs-section: 16px; --fs-kpi: 30px; --fs-body: 14px; --fs-small: 12px;
   --column: 1152px;          /* 12 x 85 + 11 x 12 = 1152 */
@@ -47,6 +49,8 @@
   --glass-tint: rgb(255 255 255 / 0.72); --glass-panel-tint: rgb(255 255 255 / 0.82);
   --glass-border: rgb(11 15 23 / 0.08); --glass-highlight: rgb(255 255 255 / 0.6);
   --amb-1: rgb(var(--amb-blue) / 0.12); --amb-2: rgb(var(--amb-cyan) / 0.10); --amb-3: rgb(var(--amb-deep) / 0.09);
+  --accent-hover: #004fe0; --accent-ink: var(--slate-0); --control-strong: var(--slate-400); --skeleton: var(--slate-150);
+  --scrim: rgb(11 15 23 / 0.32); --elev-overlay: 0 12px 32px rgb(11 15 23 / 0.16);
 }
 
 /* ---------- semantic: dark ---------- */
@@ -67,6 +71,8 @@
   --glass-tint: rgb(14 21 36 / 0.64); --glass-panel-tint: rgb(14 21 36 / 0.76);
   --glass-border: rgb(255 255 255 / 0.10); --glass-highlight: rgb(255 255 255 / 0.06);
   --amb-1: rgb(var(--amb-blue-lit) / 0.24); --amb-2: rgb(var(--amb-cyan) / 0.14); --amb-3: rgb(var(--amb-deep) / 0.20);
+  --accent-hover: #6ea2ff; --accent-ink: var(--slate-990); --control-strong: var(--slate-500); --skeleton: var(--slate-825);
+  --scrim: rgb(0 0 0 / 0.56); --elev-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
 }
 
 /* ---------- no-JS fallback: a copy of the dark block, used only when js/theme-init.js did not run ---------- */
@@ -88,6 +94,8 @@
     --glass-tint: rgb(14 21 36 / 0.64); --glass-panel-tint: rgb(14 21 36 / 0.76);
     --glass-border: rgb(255 255 255 / 0.10); --glass-highlight: rgb(255 255 255 / 0.06);
     --amb-1: rgb(var(--amb-blue-lit) / 0.24); --amb-2: rgb(var(--amb-cyan) / 0.14); --amb-3: rgb(var(--amb-deep) / 0.20);
+    --accent-hover: #6ea2ff; --accent-ink: var(--slate-990); --control-strong: var(--slate-500); --skeleton: var(--slate-825);
+    --scrim: rgb(0 0 0 / 0.56); --elev-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
   }
 }
 
@@ -107,6 +115,11 @@ html.theme-switching .theme-ctl::before { transition: transform var(--t-ui) var(
 }
 /* the phone menu sheet lies over page text, so it takes the denser panel tint */
 .menu.open::before { background: var(--glass-panel-tint); }
+/* panel tier (5.1 plan §3.2, D-P1): the panel tint with no blur -- behind a panel there is only the soft ambient field, and
+   no content scrolls under it. Fill, border and radius are in components.css; only the highlight is a D1 line. */
+.panel { box-shadow: inset 0 1px 0 var(--glass-highlight); }   /* taste-skill-ignore: Phase 5 approved (D1), panel top highlight */
+/* overlays (5.1 plan §3.7, §3.9) are the only elements with a drop shadow; both are solid surfaces */
+.dialog, .tip-b { box-shadow: var(--elev-overlay); }   /* taste-skill-ignore: Phase 5 approved (D1), overlay elevation */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {   /* taste-skill-ignore: Phase 5 approved (D1), feature test for the opaque fallback */
   .glass-chrome::before, .menu.open::before { background: var(--surface); }
 }
@@ -137,10 +150,14 @@ html.theme-switching .theme-ctl::before { transition: transform var(--t-ui) var(
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass-chrome::before, .menu.open::before { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* taste-skill-ignore: Phase 5 approved (D1), fallback removes the blur */
+  :root, :root[data-theme] { --panel-bg: var(--surface); }
+  .panel { box-shadow: none; }   /* taste-skill-ignore: Phase 5 approved (D1), fallback removes the highlight */
   .ambient { display: none; }
 }
 @media (forced-colors: active) {
   .glass-chrome::before, .menu.open::before { background: Canvas; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }   /* taste-skill-ignore: Phase 5 approved (D1), fallback removes the blur */
   .bar { border-bottom-color: CanvasText; }
+  :root, :root[data-theme] { --panel-bg: Canvas; }
+  .panel { box-shadow: none; border-color: CanvasText; }   /* taste-skill-ignore: Phase 5 approved (D1), fallback removes the highlight */
   .ambient { display: none; }
 }

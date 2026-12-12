@@ -126,7 +126,7 @@ tr.form-row td, tr.detail-row td { background: var(--raised); padding-top: 4px; 
 .finding { color: var(--text); }
 .tau-box { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: var(--text); }
 .tau-box .mono { font-size: 14px; }
-.replay-grid { margin-top: var(--gap); }
+.replay-grid { margin-top: var(--gap); align-items: start; }      /* 5.3 D-R4: each panel as tall as its content */
 .span-8 { grid-column: span 8; } .span-4 { grid-column: span 4; }
 .strip { position: relative; margin-top: 8px; }
 .strip-svg { display: block; touch-action: none; cursor: crosshair; user-select: none; font-variant-numeric: tabular-nums; }
@@ -171,6 +171,19 @@ tr.form-row td, tr.detail-row td { background: var(--raised); padding-top: 4px; 
 .mono.xs { font-size: 12px; color: var(--muted); }
 .evp .inputs-h { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .frame-inline .frame-error { padding: 0 0 12px; }
+/* Phase 5.3 */
+.tau-err { max-width: 420px; }                                    /* D-R5: prediction errors under the τ readout (§17) */
+.tau-err:empty { display: none; }
+.tau-err .frame-inline .frame-error { padding: 4px 0 0; }
+.strip-skel { height: 294px; margin-top: 8px; }                     /* loading: the strip's real height (§17) */
+.clipped { margin-top: 8px; font-size: var(--fs-small); color: var(--muted); }   /* D-R1: exact counts of clipped bins */
+.clipped summary { cursor: pointer; width: fit-content; }
+.clipped .clip-list { margin-top: 8px; width: auto; }
+.clipped .clip-list th, .clipped .clip-list td { padding: 4px 16px 4px 0; font-size: var(--fs-small); }
+@media (pointer: coarse) {                                         /* D-R3: 44 px touch target, same 10 px mark */
+  .handle { width: 44px; height: 44px; margin: -17px 0 0 -22px; }
+  .handle::after { left: 17px; top: 17px; }
+}
 
 @media (max-width: 1100px) {
   .span-8, .span-4 { grid-column: span 12; }
@@ -182,7 +195,10 @@ tr.form-row td, tr.detail-row td { background: var(--raised); padding-top: 4px; 
   .replay-title .side { flex-direction: column; align-items: stretch; width: 100%; }
   .replay-title .actions .btn { width: 100%; justify-content: center; }
   .tau-box { align-items: flex-start; }
-  .replay-title .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .replay-title .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }   /* D-R2: two halves */
+  .replay-title .actions .btn.ghost { grid-column: 1 / -1; }
+  .strip + .tau-box { margin-top: 8px; }                         /* D-R2: τ readout under the strip (§18) */
+  .strip-skel { height: 246px; }
   .votes { grid-template-columns: 1fr; }
 }
 

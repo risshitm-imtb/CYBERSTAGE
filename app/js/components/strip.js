@@ -1,5 +1,6 @@
 // Kill-chain replay strip (design §11): one SVG, one UTC x-axis, lanes top to bottom: reference steps (overlay on
-// only), predicted next stage (timeline output), Wazuh / Suricata / AMiner activity (own linear scale each), time axis.
+// only), predicted next stage (timeline output), Wazuh / Suricata / AMiner activity (own linear scale each, topped at
+// the lane's p95 under a burst: Phase 5.3 D-R1, model/activity.js laneCap), time axis.
 // The one data hue marks only the τ line, its handle and the stage run containing τ. Built on vendor/charts.js
 // conventions (Charts.fmt, --grid / --chart-* tokens); it adds lane composition and never compares with the reference.
 import { binAt, binLabel, timeTicks } from "../model/activity.js";
@@ -23,6 +24,7 @@ export function strip(el, { onTau, onCommit, onStep }) {
   let m = null, svg = null, tauLine = null, runEls = [];
   const handle = h("div", { class: "handle", role: "slider", tabindex: "0", "aria-label": "Cut time τ" });
   const hidden = h("div", { class: "visually-hidden" });
+  const clippedBox = h("details", { class: "clipped" });
 
   function xOf(t) { return ((t - m.d0) / (m.d1 - m.d0)) * m.w; }
   function tOf(x) { return m.d0 + (Math.min(m.w, Math.max(0, x)) / m.w) * (m.d1 - m.d0); }
@@ -76,18 +78,33 @@ export function strip(el, { onTau, onCommit, onStep }) {
     }
     y += bandH + 8;
 
-    // activity: one lane per detector, own linear scale, max labelled; zero bins draw nothing
+    // activity: one lane per detector, own linear scale, max labelled; zero bins draw nothing. Under a burst the scale
+    // tops out at ln.cap (D-R1): the title says so, a clipped bin is drawn full height with a 2 px break near its top,
+    // and its exact count is in its tooltip, the "Clipped bins" list and the hidden table. Counts are never altered.
     const laneTop = y;
     const empty = !activity?.bins?.length;
+    const clippedRows = [];
     for (const ln of lanes) {
-      const none = notObserved?.includes(ln.src);
-      title(`${ln.name} · ${empty ? "0 alerts in this scenario" : `max ${int(ln.max)} per ${binLabel(activity.bin_s)}`}${none ? " · no alerts before τ" : ""}`, none);
+      const none = notObserved?.includes(ln.src), per = empty ? "" : binLabel(activity.bin_s), capped = ln.clipped > 0;
+      const tail = none ? " · no alerts before τ" : "";
+      const long = capped ? `${ln.name} · scale 0–${int(ln.cap)} per ${per} · max ${int(ln.max)} · ${int(ln.clipped)} bin${ln.clipped > 1 ? "s" : ""} clipped${tail}` : null;
+      title(empty ? `${ln.name} · 0 alerts in this scenario${tail}`
+        : capped ? (fits(long, w) ? long : `${ln.name} · 0–${int(ln.cap)} per ${per} · max ${int(ln.max)} · ${int(ln.clipped)} clipped${tail}`)
+        : `${ln.name} · max ${int(ln.max)} per ${per}${tail}`, none);
       const g = s("g", { class: `act${none ? " dim" : ""}` }, svg);
       if (!empty) activity.bins.forEach((b, i) => {
         const v = ln.values[i];
         if (!v) return;
         const x0 = xOf(b.t_start), bw = Math.max(1, xOf(b.t_start + activity.bin_s) - x0 - (activity.n_bins < 200 ? 1 : 0));
-        const hh = Math.max(1, (v / ln.max) * laneH);
+        if (v > ln.cap) {
+          const c = s("g", { class: "clip" }, g);
+          s("rect", { x: x0, y, width: bw, height: 2 }, c);
+          s("rect", { x: x0, y: y + 4, width: bw, height: laneH - 4 }, c);
+          s("title", {}, c, `${ln.name}: ${int(v)} alerts in the ${per} bin from ${utc(b.t_start)}, above the lane scale (0–${int(ln.cap)})`);
+          clippedRows.push([ln.name, b.t_start, v]);
+          return;
+        }
+        const hh = Math.max(1, (v / ln.cap) * laneH);
         s("rect", { x: x0, y: y + laneH - hh, width: bw, height: hh }, g);
       });
       s("line", { x1: 0, x2: w, y1: y + laneH + 0.5, y2: y + laneH + 0.5, class: "base" }, svg);
@@ -114,15 +131,7 @@ export function strip(el, { onTau, onCommit, onStep }) {
     tauLine = s("line", { y1: 0, y2: axisY, class: "tau" }, svg);
     m.axisY = axisY; m.laneTop = laneTop;
 
-    svg.addEventListener("pointerdown", (e) => {
-      svg.setPointerCapture(e.pointerId);
-      const at = (ev) => tOf(ev.clientX - svg.getBoundingClientRect().left);
-      onTau(at(e));
-      const move = (ev) => onTau(at(ev));
-      const up = (ev) => { svg.removeEventListener("pointermove", move); svg.removeEventListener("pointerup", up); onCommit(at(ev)); };
-      svg.addEventListener("pointermove", move);
-      svg.addEventListener("pointerup", up);
-    });
+    svg.addEventListener("pointerdown", drag);
 
     // screen readers: what the strip shows, as tables
     const nz = (activity?.bins ?? []).filter((b) => b.wazuh + b.suricata + b.aminer > 0);
@@ -133,8 +142,14 @@ export function strip(el, { onTau, onCommit, onStep }) {
       runs?.length ? h("table", {}, h("caption", { text: "Predicted next stage per run of cut times" }),
         h("tr", {}, ["From (UTC)", "To (UTC)", "Predicted next stage"].map((t) => h("th", { text: t }))),
         runs.map((r) => h("tr", {}, h("td", { text: utc(r.start) }), h("td", { text: utc(r.end) }), h("td", { text: r.stage ?? "no prediction" })))) : null);
+    // clipped bins as text: exact counts reachable by keyboard and touch, not only by hover
+    clippedRows.sort((a, b) => a[1] - b[1]);
+    replaceKids(clippedBox, ...(clippedRows.length ? [h("summary", { text: `Clipped bins (${int(clippedRows.length)}): exact counts` }),
+      h("table", { class: "clip-list" }, h("thead", {}, h("tr", {}, ["Detector", "Bin start (UTC)", `Alerts per ${binLabel(activity.bin_s)}`].map((t, i) => h("th", { class: i === 2 ? "n" : null, text: t })))),
+        h("tbody", {}, clippedRows.map(([n, t, v]) => h("tr", {}, h("td", { text: n }), h("td", { class: "mono", text: utc(t) }), h("td", { class: "n", text: int(v) })))))] : []));
+    clippedBox.hidden = !clippedRows.length;
     const focused = document.activeElement === handle;
-    el.replaceChildren(svg, handle, hidden);
+    el.replaceChildren(svg, handle, hidden, clippedBox);
     if (focused) handle.focus({ preventScroll: true });   // a redraw must not drop keyboard focus from τ
     setTau(tau);
   }
@@ -157,6 +172,26 @@ export function strip(el, { onTau, onCommit, onStep }) {
       + `${m.ref?.steps ? ", reference-only ground-truth steps" : ""}. Cut time τ ${utc(tau)}${now?.stage ? `, predicted stage there ${now.stage}` : ""}.`);
     return bin;
   }
+
+  // D-R3: a drag works from the SVG and from the handle (which covers the SVG where it sits); one path, one commit on
+  // release, so the debounced latest-only queue sees exactly what it saw before
+  function drag(e) {
+    if (!m || e.button > 0) return;
+    const t = e.currentTarget;
+    t.setPointerCapture(e.pointerId);
+    const at = (ev) => tOf(ev.clientX - svg.getBoundingClientRect().left);
+    let last = at(e);
+    onTau(last);
+    const move = (ev) => onTau(last = at(ev));
+    const up = (ev) => {                                    // a cancelled pointer has no usable position: commit the last one
+      t.removeEventListener("pointermove", move); t.removeEventListener("pointerup", up); t.removeEventListener("pointercancel", up);
+      onCommit(ev.type === "pointerup" ? at(ev) : last);
+    };
+    t.addEventListener("pointermove", move);
+    t.addEventListener("pointerup", up);
+    t.addEventListener("pointercancel", up);
+  }
+  handle.addEventListener("pointerdown", drag);
 
   handle.addEventListener("keydown", (e) => {
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1 }[e.key];

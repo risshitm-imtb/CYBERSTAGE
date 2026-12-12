@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
-import { binAt, lanes, nBins, pickBinS, timeTicks } from "../js/model/activity.js";
+import { binAt, laneCap, lanes, nBins, pickBinS, timeTicks } from "../js/model/activity.js";
 import { predictionView } from "../js/model/prediction.js";
 import { latestOnly } from "../js/model/queue.js";
 import { reliabilityCard } from "../js/model/reliability.js";
@@ -46,6 +46,23 @@ test("activity lanes: own max per detector; the bin containing τ may hold later
   assert.equal(binAt(act, act.t0 - 1), null);
   const empty = lanes({ bins: [] });
   assert.ok(empty.every((l) => l.max === 0 && l.values.length === 0));
+});
+
+test("lane scale cap (D-R1): p95 of non-zero bins only under a burst; counts never change", () => {
+  assert.deepEqual(laneCap([]), { cap: 0, clipped: 0 });
+  assert.deepEqual(laneCap([0, 0, 0]), { cap: 0, clipped: 0 });
+  assert.deepEqual(laneCap([0, 3, 5, 9, 0]), { cap: 9, clipped: 0 });            // no burst: the max is the top
+  const flat = Array.from({ length: 100 }, (_, i) => i + 1);                       // max 100 = 1.05 x p95: no cap
+  assert.deepEqual(laneCap(flat), { cap: 100, clipped: 0 });
+  const burst = [...Array.from({ length: 95 }, () => 10), 11, 12, 13, 14, 5000, ...Array(50).fill(0)];
+  assert.deepEqual(laneCap(burst), { cap: 11, clipped: 4 });                       // index floor(0.95 * 100) = 95 -> 11
+  const values = [...burst], copy = [...values];
+  const [ln] = lanes({ bins: values.map((v) => ({ wazuh: v, suricata: 0, aminer: 0 })) });
+  assert.deepEqual(values, copy);                                                  // input untouched
+  assert.deepEqual(ln.values, copy);                                               // exact counts kept
+  assert.equal(ln.max, 5000);
+  assert.equal(ln.clipped, ln.values.filter((v) => v > ln.cap).length);
+  assert.deepEqual(laneCap([1, 1, 1, 7]), { cap: 7, clipped: 0 });                 // p95 of 4 values is the max itself
 });
 
 test("time axis: one round step, 4–8 labels, UTC, dated when the span crosses days", () => {

@@ -21,8 +21,19 @@ export function binLabel(s) {
 export function lanes(activity) {
   return SOURCES.map((src) => {
     const values = (activity?.bins ?? []).map((b) => b[src] ?? 0);
-    return { src, name: SOURCE_NAME[src], values, max: values.length ? Math.max(...values) : 0 };
+    return { src, name: SOURCE_NAME[src], values, max: values.length ? Math.max(...values) : 0, ...laneCap(values) };
   });
+}
+
+// Phase 5.3 (D-R1, amends design §11): one burst must not flatten a lane. When the maximum is more than CAP_RATIO times
+// the CAP_Q quantile of the non-zero bins, the lane's linear scale tops out at that quantile and the bins above it are
+// "clipped": drawn full height and marked. Display only: the counts are never changed (values and max stay exact).
+export const CAP_Q = 0.95, CAP_RATIO = 2;
+export function laneCap(values) {
+  const nz = values.filter((v) => v > 0).sort((a, b) => a - b);
+  if (!nz.length) return { cap: 0, clipped: 0 };
+  const max = nz.at(-1), q = nz[Math.min(nz.length - 1, Math.floor(CAP_Q * nz.length))];
+  return max > CAP_RATIO * q ? { cap: q, clipped: nz.filter((v) => v > q).length } : { cap: max, clipped: 0 };
 }
 
 // the bin containing tau, and whether it may hold alerts at or after tau (bins are [t, t + bin_s): alerts after tau

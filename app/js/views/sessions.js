@@ -4,7 +4,7 @@
 // back on the replacement of the control that had it (keepFocus), so neither polling nor an action loses keyboard focus.
 import * as api from "../api.js";
 import { LIST_POLL_MS, SESSION_POLL_MS, now } from "../config.js";
-import { h, replace } from "../components/dom.js";
+import { h, keepFocus, replace } from "../components/dom.js";
 import { confirmDialog } from "../components/dialog.js";
 import { emptyRow, errorFrame, loadingRows } from "../components/state.js";
 import { MISSING, shortHash } from "../model/format.js";
@@ -66,16 +66,6 @@ export function mount(root, ctx) {
   }
 
   function say(text) { replace(notice, text ? h("p", { class: "notice", text }) : null); }
-
-  // A re-render replaces a block's buttons. If one of them had focus, focus its replacement (same data-key), else
-  // `fallback`. Focus the user has moved outside these blocks is never taken.
-  function keepFocus(blocks, draw, fallback) {
-    const a = document.activeElement, k = blocks.some((b) => b.contains(a)) ? a.dataset.key : null;
-    draw();
-    if (!k || document.activeElement !== document.body) return;
-    const find = (key) => key && blocks.map((b) => b.querySelector(`[data-key="${CSS.escape(key)}"]`)).find(Boolean);
-    (find(k) ?? find(fallback))?.focus();
-  }
 
   // ---------- scenarios ----------
   function renderScenarios(fallback) { keepFocus([scenFrame, scen], drawScenarios, fallback); }

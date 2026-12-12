@@ -14,8 +14,11 @@ export function scenarioRows(resp) {
     const w = files?.[`${scenario}_wazuh.json`] ?? {};
     const a = files?.[`${scenario}_aminer.json`] ?? {};
     const all = Object.values(files ?? {});
-    return { scenario, wazuhLines: int(w.lines), aminerLines: int(a.lines), present: all.filter((f) => f.present).length,
-             total: all.length, wazuhSha: w.sha256 ?? null, wazuhShaShort: shortHash(w.sha256) };
+    const present = all.filter((f) => f.present).length;
+    return { scenario, wazuhLines: int(w.lines), aminerLines: int(a.lines), present, total: all.length,
+             wazuhSha: w.sha256 ?? null, wazuhShaShort: shortHash(w.sha256),
+             // phone subline (5.2, D-S2): every column of the desktop row, in one line
+             summary: `Wazuh ${int(w.lines)} · AMiner ${int(a.lines)} lines · ${present} of ${all.length} files · SHA ${shortHash(w.sha256, 8)}` };
   });
 }
 
@@ -36,7 +39,7 @@ export function sessionRow(v, nowMs = Date.now()) {
     state: v.state, pill: PILL[v.state] ?? "", active, activeText: active ? `${STATE_TEXT[v.state]} · ${elapsed(v.created_utc, nowMs)}` : null,
     created: utc(v.created_utc), expires: utc(v.expires_utc), canOpen: v.state === "ready",
     error: v.error ? { code: v.error.code, message: v.error.message, retryable: !!v.error.retryable } : null,
-    alerts: v.data ? int(v.data.alerts) : MISSING, files, manifest: shortHash(v.integrity?.manifest_sha256),
+    alerts: v.data ? int(v.data.alerts) : MISSING, files, manifest: shortHash(v.integrity?.manifest_sha256), manifestSha: v.integrity?.manifest_sha256 ?? null,
     report: report && {
       rejected: int(report.rejected_total),
       dropped: int(report.stats?.dropped_fast_mirror ?? 0), unpaired: int(report.stats?.unpaired_fast ?? 0),

@@ -46,18 +46,25 @@ section + section { margin-top: 48px; }
 td .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: nowrap; white-space: nowrap; }
 .id { display: block; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .compact, td .sub.compact { display: none; }
+.nw { white-space: nowrap; }
+/* live sessions (5.2, D-S4): created and expiry in one cell, one line each */
+table.live td.dates > span { display: block; white-space: nowrap; }
 #banner .notice { margin-bottom: 16px; }
+/* verified scenarios (5.2, D-S3): the hash and its Copy button share the hash column */
+.hash { display: inline-flex; align-items: center; gap: 8px; }
+@media (min-width: 1101px) { table.scen tr.scen-row td { padding-block: 7px; vertical-align: middle; } }   /* --row-height rows with a 30 px button */
+@media (min-width: 641px) { .phone-only { display: none !important; } }
 
 /* inline start form under a scenario row */
-tr.form-row td { background: var(--raised); }
+tr.form-row td, tr.detail-row td { background: var(--raised); padding-top: 4px; }   /* one inner tier for both expansion rows (5.2, P9) */
 .start-form { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 4px 0; }
 .start-form .field { grid-auto-flow: column; align-items: center; gap: 10px; }
 .start-form .warn { flex-basis: 100%; color: var(--pill-warning-ink); font-size: var(--fs-small); }
 
 /* expandable integrity detail under a session row */
-tr.detail-row td { background: var(--surface); padding-top: 4px; }
 .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: var(--fs-small); }
 .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+.kv dd.mono { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* hashes stay on one line; the full value is in title (5.2, P7) */
 .files { width: 100%; margin-top: 8px; }
 .files th, .files td { height: auto; padding: 6px 12px 6px 0; font-size: var(--fs-small); }
 
@@ -68,6 +75,11 @@ tr.detail-row td { background: var(--surface); padding-top: 4px; }
   .theme-ctl .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* icons only; the name stays */   /* these fields move to a .compact subline; never dropped */
   .compact, td .sub.compact { display: block; }
   td .actions { flex-wrap: wrap; white-space: normal; }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  table.live td .actions { min-width: 11.5rem; }   /* wraps as a row of two, never a vertical stack (5.2, P4) */
+  table.live td .id { width: 0; min-width: 100%; }   /* the id fills its cell but no longer sets the column width */
+  table.live td > .nw { white-space: normal; }       /* the model may wrap; dates still break only at the dot */
 }
 
 /* ---------- phone: menu sheet; tables become two-line rows (design §18) ---------- */
@@ -97,7 +109,15 @@ tr.detail-row td { background: var(--surface); padding-top: 4px; }
   table.stack td.lead { font-weight: 500; }
   table.stack td .actions { justify-content: flex-start; margin-top: 8px; }
   .btn { min-height: 44px; }
-  .start-form .field { grid-auto-flow: row; }
+  .start-form .field { grid-auto-flow: row; width: 100%; }
+  /* each choice is two equal halves on one line, at touch size (5.2, P6) */
+  .start-form .segmented { display: flex; width: 100%; }
+  .start-form .segmented button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+  /* scenario rows (5.2, D-S2): name and Start on line 1, every other column in one subline on line 2 */
+  table.scen tr.scen-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+  table.scen tr.scen-row td[data-label], table.scen td .sub.compact { display: none; }
+  table.scen td .actions { margin-top: 0; }
+  table.scen td .pill { margin-left: 8px; }
 }
 
 /* ---------- Replay (design §8, §11, §18) ---------- */

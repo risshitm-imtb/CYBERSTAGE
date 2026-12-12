@@ -62,7 +62,10 @@ test("scenario rows come from the manifest entries", () => {
     assert.equal(r.total, 3);
     assert.ok(r.present <= r.total);
     assert.match(r.wazuhShaShort, /^[0-9a-f]{12}…$/);
+    assert.match(r.summary, /^Wazuh [\d,]+ · AMiner [\d,]+ lines · \d of 3 files · SHA [0-9a-f]{8}…$/);
   }
+  const gone = scenarioRows({ scenarios: [{ scenario: "x", files: { "x.yaml": { present: false } } }] })[0];
+  assert.equal(gone.summary, "Wazuh — · AMiner — lines · 0 of 1 files · SHA —");
 });
 
 test("session rows show every state honestly", () => {

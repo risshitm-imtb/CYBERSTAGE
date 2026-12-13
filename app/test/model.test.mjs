@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { bandRange, methodCaption, modelScreen, reliabilityTable, tableLabel } from "../js/model/modelscreen.js";
+import { bandRange, methodCaption, modelScreen, reliabilityTable, selectorNote, tableLabel } from "../js/model/modelscreen.js";
 
 const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url)));
 const index = fx("index.json");
@@ -101,4 +101,60 @@ test("no reliability artifact: the screen says so and draws no tables", () => {
   assert.deepEqual(v.reliability, { available: false,
     text: "No reliability artifact for this model set: predictions carry no reliability band." });
   assert.equal(v.title, "rf_recency_v1");
+});
+
+test("selector note: fold count from the response; one training procedure, no probability or algorithm wording", () => {
+  const v = modelScreen(model);
+  assert.equal(v.reliability.nFolds, 8);
+  assert.equal(v.reliability.nFolds, v.reliability.keys.filter((k) => k.startsWith("fold:")).length);
+  const s = selectorNote(v.reliability.nFolds);
+  assert.match(s, /^Final is the model trained on all 8 scenarios\. Each of the other 8 buttons is a fold model /);
+  assert.match(s, /leave-one-scenario-out evaluation: the same training procedure, run without the scenario it is named after\.$/);
+  assert.equal(unnegated(s), false);
+  assert.ok(!/algorithm|confidence|held-out final/i.test(s), s);
+  const m = clone(model);                                   // fewer folds served -> the note follows the data
+  m.models = ["final", "fold:fox", "fold:shaw", "fold:wilson"];
+  assert.equal(modelScreen(m).reliability.nFolds, 3);
+  assert.match(selectorNote(3), /all 3 scenarios\. Each of the other 3 buttons/);
+});
+
+test("caption states the Small sample rule from GET /model -> method, follows changed values, omits it when absent", () => {
+  const m = rel.method;
+  const rule = (n, k) => `A band is flagged Small sample when n < ${n} or when fewer than ${k} scenarios have checkpoints in it.`;
+  const c = methodCaption(m);
+  assert.ok(c.includes(rule(m.small_sample_n, m.small_sample_min_scenarios)), c);
+  assert.ok(c.includes(rule(30, 4)), c);                                  // the committed artifact's values
+  assert.match(c, /checkpoints in it\. Historical accuracy, not a probability\.$/);
+  assert.equal(unnegated(c), false);
+  assert.ok(!/confidence/i.test(c), c);
+  assert.ok(methodCaption({ ...m, small_sample_n: 20, small_sample_min_scenarios: 3 }).includes(rule(20, 3)));
+  const without = { ...m }; delete without.small_sample_n;
+  const plain = "Accuracy = correct / n within each vote-share band (low < 0.6, mid 0.6–0.8, high ≥ 0.8); 95 % interval: " +
+    `${m.interval}, 2,000 replicates, seed 20261129. The band edges were chosen after inspecting these results. ` +
+    "Historical accuracy, not a probability.";
+  assert.equal(methodCaption(without), plain);                            // the pre-5.4 caption, unchanged
+  assert.equal(methodCaption({ ...m, small_sample_min_scenarios: undefined }), plain);
+  // every flagged band in the artifact satisfies the stated rule, and every unflagged non-empty band does not
+  for (const t of Object.values(rel.tables)) for (const tg of Object.values(t.targets)) for (const x of Object.values(tg))
+    if (x.n) assert.equal(x.small_sample, x.n < m.small_sample_n || x.scenarios_with_data < m.small_sample_min_scenarios);
+});
+
+test("provenance: two evaluation hashes shown, the model files listed apart, same 11 rows in the same order", () => {
+  const r = modelScreen(model).reliability;
+  assert.deepEqual(r.provenance.map((p) => p.label), ["Reliability artifact", `Source predictions (${rel.source.path})`]);
+  assert.deepEqual(r.modelFiles.map((p) => p.label), Object.keys(rel.model_files_sha256).map((m) => `Model file ${m}`));
+  assert.equal(r.modelFiles.length, 9);
+  const all = [...r.provenance, ...r.modelFiles];
+  assert.deepEqual(all.map((p) => p.value), [rel.reliability_sha256, rel.source.sha256, ...Object.values(rel.model_files_sha256)]);
+  for (const p of all) assert.equal(p.short, p.value.slice(0, 12) + "…");
+});
+
+test("artifact note: verbatim from GET /model, every 'probability' in it negated, absent when not served", () => {
+  const r = modelScreen(model).reliability;
+  assert.equal(r.note, rel.note);
+  assert.ok(r.note.startsWith("Descriptive only:"), r.note);
+  for (const m of r.note.matchAll(/probability/g))                // the artifact's own wording: "Not a calibrated probability and not the probability …"
+    assert.match(r.note.slice(0, m.index), /(not a calibrated|not the) $/i, r.note.slice(Math.max(0, m.index - 30), m.index + 11));
+  const m = clone(model); delete m.reliability.note;
+  assert.equal(modelScreen(m).reliability.note, null);
 });

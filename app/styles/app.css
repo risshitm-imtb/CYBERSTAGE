@@ -204,8 +204,9 @@ tr.form-row td, tr.detail-row td { background: var(--raised); padding-top: 4px; 
 
 /* ---------- Model screen (design §10) ---------- */
 .segmented.wrap { flex-wrap: wrap; margin-bottom: 16px; }
+.seg-note { max-width: 80ch; margin: -4px 0 12px; }
 .scope .precondition { margin-top: 0; padding-top: 0; border-top: 0; font-size: var(--fs-body); color: var(--text); }
-.scope .precondition + p { margin-top: 8px; font-size: var(--fs-small); }
+.scope .precondition + p { margin-top: 8px; font-size: var(--fs-body); }   /* D-M5: the vote-share warning at body size, still muted */
 .scope .classes { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .kind { max-width: 80ch; margin-bottom: 20px; font-size: var(--fs-small); }
 .band-block h3 { font-size: var(--fs-body); font-weight: 500; margin-bottom: 8px; }
@@ -216,11 +217,47 @@ table.bands th { font-size: var(--fs-small); }
 table.bands td .tip + .tip { margin-left: 6px; }
 .caption-line { max-width: 80ch; margin-top: 12px; }
 .prov-kv { padding: 16px var(--card-pad); border-top: 1px solid var(--rule); }
+.prov-kv dd.note { max-width: 80ch; }
+/* D-M1: "Model files (n)" disclosure -- a row-height summary with the native marker (it shows the open state); the
+   model-file table under it keeps its header row for screen readers only */
+details.model-files { border-top: 1px solid var(--rule); }
+details.model-files > summary { display: list-item; min-height: var(--row-height); padding: 12px var(--card-pad); cursor: pointer; }
+details.model-files > summary:hover { background: var(--active); }
+details.model-files > table { border-top: 1px solid var(--rule); }
+table.prov.quiet thead th { height: 0; padding-top: 0; padding-bottom: 0; border: 0; }
+/* both hash tables share column positions: the hash (12 hex + "…", 101 px) and Copy columns are fixed, File takes the rest */
+table.prov { table-layout: fixed; } table.prov th:nth-child(2) { width: 136px; } table.prov th:nth-child(3) { width: 96px; }
 table.bands { table-layout: fixed; }                       /* both targets' tables share column positions */
 table.bands th:first-child { width: 20%; } table.bands th:nth-child(5) { width: 19%; } table.bands th:nth-child(6) { width: 13%; } table.bands th:nth-child(7) { width: 19%; }
 table.bands td.num, table.bands td.lead { white-space: nowrap; }
+/* D-M4 loading placeholder: the loaded screen's frames at its loaded heights (measured with the committed artifact at
+   1440 / 768 / 390); bars are 12 px on a 20 px line, static (D3: no shimmer, no pulse) */
+.skel { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.skel-line { display: block; height: 12px; margin: 4px 0; max-width: 100%; }
+.skel > .skel-line { margin: 0; }
+.skel-sub { width: 320px; height: 14px; margin: 3px 0; } .skel-sub2 { display: none; width: 120px; height: 14px; margin: 3px 0; }
+.panel.flush.skel { padding: 16px var(--card-pad); justify-content: space-around; }
+.skel-scope { height: 197px; } .skel-segnote { height: 40px; } .skel-kind { height: 60px; } .skel-table { height: 173px; }
+.skel-cap { height: 80px; } .skel-prov { height: 384px; }
+.band-block > .skel-table { flex: none; }                  /* the loaded panel's flex: 1 would ignore the height */
+/* one bar per text line of the loaded block: desktop shows the first few, tablet one more in the scope panel, phone all */
+.skel-scope > :nth-child(n+6), .skel-segnote > :nth-child(n+3), .skel-kind > :nth-child(n+4), .skel-cap > :nth-child(n+5) { display: none; }
+.skel-seg { width: 744px; max-width: 100%; height: 32px; margin-bottom: 16px; border-radius: var(--radius-control); background: var(--skeleton); }
+@media (max-width: 1100px) {
+  .skel-scope { height: 217px; } .skel-prov { height: 404px; } .skel-scope > :nth-child(6) { display: block; }
+  .skel-seg { width: 465px; height: 88px; border-radius: 16px; }
+}
+@media (max-width: 640px) {
+  .skel-sub2 { display: block; } .skel > .skel-line { display: block; }
+  .skel-scope { height: 381px; } .skel-segnote { height: 80px; } .skel-kind { height: 100px; } .skel-table { height: 234px; }
+  .skel-table.t2 { height: 264px; } .skel-cap { height: 160px; } .skel-prov { height: 672px; }
+  .skel-seg { width: 100%; height: 180px; border-radius: calc(var(--row-height) / 2 + 2px); }
+}
 @media (max-width: 1100px) {
   .band-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* tablet: Final on its own row, the folds in even rows of 4 (no lone last button); the phone block below re-columns */
+  .segmented.wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 16px; }   /* 28 px pills + 2 px track */
+  .segmented.wrap button:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   /* §18 phone: each band one row -- band and accuracy on line 1; n, correct, interval and scenarios on line 2 */
@@ -239,6 +276,8 @@ table.bands td.num, table.bands td.lead { white-space: nowrap; }
   table.bands td.c-flag:has(> .muted) { display: none; }
   .segmented.wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .segmented.wrap button:first-child { grid-column: 1 / -1; }
+  .segmented.wrap { border-radius: calc(var(--row-height) / 2 + 2px); }   /* several rows: corners concentric with the 44 px pills, not a capsule */
+  .segmented.wrap button { min-height: var(--row-height); }           /* touch target, as the Sessions model selector (5.2) */
   table.prov tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
   table.prov td.lead { grid-column: 1 / -1; }
   table.prov td.n { width: auto; }

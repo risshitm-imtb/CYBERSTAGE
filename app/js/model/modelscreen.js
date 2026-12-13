@@ -61,13 +61,29 @@ export function reliabilityTable(rel, key) {
   };
 }
 
+// the line above the table selector (MODEL_CARD.md: fold models exclude their scenario entirely; the final model saw all)
+export function selectorNote(nFolds) {
+  return `Final is the model trained on all ${nFolds} scenarios. Each of the other ${nFolds} buttons is a fold model from ` +
+    "leave-one-scenario-out evaluation: the same training procedure, run without the scenario it is named after.";
+}
+
+// the Small sample rule is the artifact's own (reliability.py: n < small_sample_n or scenarios_with_data <
+// small_sample_min_scenarios); without both thresholds in the response the sentence is left out, never guessed
+function smallSampleRule(m) {
+  if (!Number.isInteger(m.small_sample_n) || !Number.isInteger(m.small_sample_min_scenarios)) return "";
+  return ` A band is flagged Small sample when n < ${m.small_sample_n} or when fewer than ` +
+    `${m.small_sample_min_scenarios} scenarios have checkpoints in it.`;
+}
+
 export function methodCaption(m) {
   const bands = m.bands.map((b) => `${b.name} ${bandRange(b)}`).join(", ");
   return `Accuracy = correct / n within each vote-share band (${bands}); 95 % interval: ${m.interval}, ` +
     `${m.replicates.toLocaleString("en")} replicates, seed ${m.seed}.` +
     (m.bands_chosen_after_inspection ? " The band edges were chosen after inspecting these results." : "") +
-    " Historical accuracy, not a probability.";
+    smallSampleRule(m) + " Historical accuracy, not a probability.";
 }
+
+const hashRow = (p) => ({ ...p, short: shortHash(p.value) });
 
 export function modelScreen(d) {
   const nFolds = d.models.filter((m) => m.startsWith("fold:")).length;
@@ -86,12 +102,13 @@ export function modelScreen(d) {
   }
   const keys = d.models.filter((m) => rel.tables[m]);          // the server order: final, then the folds
   view.reliability = {
-    available: true, keys, caption: methodCaption(rel.method),
-    provenance: [
+    available: true, keys, nFolds: keys.filter((k) => k.startsWith("fold:")).length, caption: methodCaption(rel.method),
+    provenance: [                                            // shown; the model files sit behind "Model files (n)"
       { label: "Reliability artifact", value: rel.reliability_sha256 },
       { label: `Source predictions (${rel.source.path})`, value: rel.source.sha256 },
-      ...Object.entries(rel.model_files_sha256).map(([m, v]) => ({ label: `Model file ${m}`, value: v })),
-    ].map((p) => ({ ...p, short: shortHash(p.value) })),
+    ].map(hashRow),
+    modelFiles: Object.entries(rel.model_files_sha256).map(([m, v]) => hashRow({ label: `Model file ${m}`, value: v })),
+    note: typeof rel.note === "string" ? rel.note : null,     // the artifact's own descriptive note, verbatim
     environment: Object.entries(rel.build_environment).map(([k, v]) => `${k} ${v}`).join(" · "),
     source: `${rel.source.rows_used} checkpoints (${rel.source.checkpoint_fractions.map((f) => `${f * 100} %`).join(", ")} of each step)`,
   };

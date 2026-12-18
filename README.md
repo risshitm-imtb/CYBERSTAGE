@@ -3,7 +3,7 @@
 Engineering mini project: *Machine Learning-Based Prediction of the Next Stage of an Ongoing Cyberattack from
 Partial Network Behaviour.*
 
-**Status:** Phases 1–4 done.
+**Status:** Phases 1–10 done; Phase 11 M0 and M1 done, M2 researched (no lab built yet).
 
 - **Phases 1–3D:** dataset audit, data pipeline, LOSO baselines + RF + HMM (`reports/phase3_experiments.md`),
   robustness (`reports/phase3b_robustness.md`), nested validation (`reports/phase3c_nested_validation.md`), and
@@ -12,7 +12,25 @@ Partial Network Behaviour.*
   adapter, trusted raw-data manifest, localhost backend API (`docs/api.md`), held-out reliability bands and a local
   dashboard. Stage-by-stage summary: `reports/phase4_summary.md`. From a fresh clone to a running dashboard:
   `docs/reproduce.md`.
-- **Not built:** no LSTM/GRU.
+- **Phase 5:** dashboard foundation: themes, shared components, Sessions, Replay and Model screens, release QA
+  (`reports/phase5_0_foundation.md` … `reports/phase5_5_final_qa.md`).
+- **Phases 6–10:** the dashboard became the CyberStage application:
+  - Phase 6: redesign, design system and per-screen rework (`reports/phase6_*.md`);
+  - Phase 7: guided judge experience (`reports/phase7_judge_experience.md`);
+  - Phase 8: a controlled attack **simulation** of synthetic, clearly labelled events that never reach the research
+    model (`sim/attack.py`, `reports/phase8_command_platform.md`);
+  - Phase 9: the attack track (`reports/phase9_*.md`);
+  - Phase 10: five areas, investigations, evidence, incident dossiers, presentation mode, then UI refinement and
+    functional clarity (`reports/phase10_*.md`).
+- **Phase 11:** architecture audit and roadmap (`reports/phase11_architecture_audit.md`,
+  `reports/phase11_implementation_roadmap.md`).
+  - **M0** fixed dossier backup (JSON export and import), added Previous event and Previous stage, and enforced the
+    model's precondition (R-1, below).
+  - **M1** refined the visual design.
+  - **M2** compared UTM with VMware Fusion for a future isolated lab
+    (`reports/phase11_m2_virtualisation_feasibility.md`, template `lab/range.example.yaml`). Nothing is installed.
+  - Evidence: `reports/phase11_m0_m1_implementation.md`.
+- **Not built:** no LSTM/GRU; no cyber-range VMs, sensors or attack tools (Phase 11 M3 onward needs approval).
 
 ## Dataset
 
@@ -49,12 +67,15 @@ pip install -r requirements.txt    # only if recreating the env
 | `src/backend/` | Localhost HTTP/JSON API: sessions, predictions, timelines, reference overlay (`docs/api.md`) |
 | `docs/api.md` | Backend API reference |
 | `docs/reproduce.md` | Runbook: fresh clone → verified data → models → backend → dashboard |
-| `app/` | Local dashboard: vanilla HTML/CSS/ES modules, no build step (`reports/stage4_8_frontend_design.md`) |
+| `app/` | The CyberStage application: vanilla HTML/CSS/ES modules, no build step. Routes in `app/js/routes.js` |
+| `app/sim/attack_simulation.v1.json` | Synthetic attack-simulation events played by the Attack Simulation screen (generated) |
+| `sim/attack.py` | Deterministic generator of that file: no network, process or host access; documentation-only IP ranges |
+| `lab/range.example.yaml` | Template for the future isolated lab (external-drive storage, host-only network); read by nothing yet |
 | `configs/` | Pipeline settings, stage mapping, server_configs manifest |
 | `models/rf_recency_v1/` | Manifest, model card and reliability bands (tracked); the `*.joblib` binaries are git-ignored |
 | `reports/` | Audit, label mapping and statistics; Phase 3–3D results; Phase 4 designs, training report and summary |
 | `results/` | Lightweight machine-readable outputs of Phases 1–3D (`*.parquet` is git-ignored) |
-| `tests/` | `pytest -q tests` |
+| `tests/` | `pytest -q tests` (backend, pipeline, models, fixtures); `app/test/` holds the frontend tests |
 
 ## Reproduce
 
@@ -82,14 +103,34 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1      # dashbo
 # Tests
 python -m pytest -q tests
 node --test "app/test/*.test.mjs"
+python -m pytest -q sim                                                 # simulation generator (safety boundary, determinism)
+python sim/attack.py --check                                            # exit 1 if app/sim/ is out of date
 RAW_ADAPTER_FULL=1 BACKEND_FULL=1 python -m pytest -q tests/test_raw_adapter.py tests/test_backend_predictions.py  # opt-in: all 186 checkpoints (~1 h)
 ```
 
 The official `server_configs/*.yaml` go in `data/raw/server_configs/` (see `configs/server_configs_manifest.csv`).
 
-## Dashboard (Stage 4.8)
+## Prediction precondition (Phase 11, R-1)
 
-A local, read-only dashboard for the backend. It needs no build step and installs nothing. Two processes, both bound
+The model is only valid while an attack step is in progress, so the backend enforces this before any model call.
+- **Declaration required:** every `POST …/predictions` and `POST …/timelines` body must include
+  `"precondition": {"attack_step_in_progress": true, "declared_by": "analyst"}`, where `declared_by` is
+  `"analyst"` or `"orchestrator"`.
+- **Refusals:**
+  - no declaration: 422 `precondition_not_declared`;
+  - `false`: 422 `precondition_not_met`;
+  - a malformed declaration: 400.
+- **History gate:** with less than the model's recency window (2 h) of alerts before τ, the result is
+  `status: "refused"` and the model is not asked.
+
+The declaration is the caller's statement, recorded in the response and the audit log. It is not attack detection.
+Details: `docs/api.md`.
+
+## Running the application
+
+A local application for the backend (first built in Stage 4.8 as a dashboard). Open http://127.0.0.1:5173: it starts
+on the Attack Simulation. The rail has five areas: Attack Simulation, Investigations, Intelligence, Incident
+Dossiers and System. Older addresses such as `#/sessions` still work and are rewritten to the current page. It needs no build step and installs nothing. Two processes, both bound
 to loopback:
 
 ```
@@ -108,13 +149,14 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1         # ter
 - **Stop** either process with Ctrl+C. The backend cancels its jobs and audits the shutdown; the page shows "Server
   unreachable" until it is back.
 - **Sessions live in server memory and are lost on a restart.** The browser keeps each session's recipe, and
-  Sessions → "Ended and lost sessions" reloads them. A recipe with saved hashes is verified on reload. After a
+  Investigations → Library → "Ended and lost sessions" reloads them. A recipe with saved hashes is verified on reload. After a
   restart, the top bar says "Restarted" until every lost session has been reloaded or forgotten.
-- **Replay** (`#/replay/<session id>`, or "Open replay" in Sessions) answers "at this cut time τ, what does the model
+- **Replay** (`#/replay/<session id>`, or "Open replay" in Investigations) answers "at this cut time τ, what does the model
   expect next, and how far can I trust it?".
   - **Moving τ.** Click or drag the strip, or focus the τ handle: ← / → move one bin, Shift moves 10 bins, and
     Home / End jump to the first alert or just after the last one.
-  - **Predictions.** One prediction is sent after 250 ms of quiet, with at most one in flight.
+  - **Predictions.** Moving τ sends nothing. Tick "An attack step is in progress at τ" (the model's precondition,
+    Phase 11 R-1), then press "Predict at τ" or Enter. Without the tick, nothing is sent.
   - **Run timeline** predicts at 200 evenly spaced cut times. It took 13 s on russellmitchell, and it fills the
     "Predicted next stage" lane. There are no partial results.
   - **The strip's activity lanes** are each on their own linear scale, labelled with their maximum.
@@ -162,3 +204,8 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1         # ter
   - `app/fonts/`: Geist and Geist Mono, SIL OFL 1.1, Copyright (c) 2023 Vercel, in collaboration with basement.studio.
 
   Their sources, pinned versions and hashes are in each folder's `README.md`.
+
+## Licence
+
+The project code is under the MIT licence (`LICENSE`). The AIT-ADS dataset is not included and keeps its own terms
+(see Dataset); third-party files in `app/vendor/` and `app/fonts/` keep theirs (see above).

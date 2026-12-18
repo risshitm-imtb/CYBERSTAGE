@@ -1,0 +1,16 @@
+PASS G-1 Prev event: 10 presses after 10 Next event, every press moves time back — [[306,234],[234,221],[221,173],[173,98],[98,93],[93,56],[56,13],[13,12],[12,3],[3,0]]
+PASS G-1 Prev event at the start: stays at t=0 with a message — 0 "No earlier event: this is the start of the run."
+PASS G-2 Prev stage: each press moves to an earlier stage start, reaching 0 — [[2792,2545],[2545,1825],[1825,1585],[1585,300],[300,0],[0,0]]
+PASS G-2 Prev stage at the start: message shown — No earlier attack stage: this is the start of the run.
+PASS G-1 keyboard: '.' next event then ',' previous event — 3 → 0
+PASS D-2 Export backup downloads a JSON file — cyberstage-dossiers.json 27932 bytes
+PASS D-2 after clearing: the list is empty — 
+PASS D-2 Import backup restores the stored dossiers: parsed store deep-equal to before (key order may differ) — 16989 vs 16989; status "1 dossier added from the backup. Existing dossiers are never overwritten."
+PASS D-2 a corrupt file is refused and nothing changes — That file is not JSON. Nothing was imported.
+PASS D-1 Settings points at Export backup / Import backup on the Dossiers page — 
+PASS R-1 Predict without the declaration: nothing sent, message shown — 0 requests
+PASS R-1 Run timeline without the declaration: nothing sent — 
+PASS R-1 with the declaration: one request, answered by the fixture recorded with the precondition — POST /sessions/Fx7Tq2Lm.session-ready_________/predictions {"tau":1642724521,"precondition":{"attack_step_in_progress":true,"declared_by":"analyst"}}
+PASS R-1 insufficient history: the screen says Refused and shows no prediction — Refused
+
+PASS no uncaught exceptions — 

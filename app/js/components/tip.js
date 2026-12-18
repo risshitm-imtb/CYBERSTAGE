@@ -27,7 +27,10 @@ function place(tip) {
   b.style.position = "";
   tip.dataset.place = t.top - r.height - 8 < 0 ? "below" : "above";
   const left = t.left + t.width / 2 - r.width / 2, vw = document.documentElement.clientWidth;   // not innerWidth (see above)
-  const dx = Math.max(8 - left, 0) + Math.min(vw - 8 - (left + r.width), 0);
+  // Phase 6 S6: stay inside the content column too, so a bubble never slides under the fixed sidebar
+  const col = tip.closest("main")?.getBoundingClientRect();
+  const lo = Math.max(8, (col?.left ?? 0) + 8), hi = Math.min(vw - 8, (col?.right ?? vw) - 8);
+  const dx = Math.max(lo - left, 0) + Math.min(hi - (left + r.width), 0);
   b.style.setProperty("--tip-dx", `${Math.round(dx)}px`);
 }
 

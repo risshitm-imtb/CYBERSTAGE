@@ -16,7 +16,7 @@ export const modelPhrase = (sel) => (sel?.in_sample ? "the final model (in-sampl
 
 export function predictionView(env) {
   const r = env.result;
-  const ok = r.status === "ok";
+  const ok = r.status === "ok", refused = r.status === "refused";
   const ev = r.evidence ?? {};
   const warnings = [
     ...(r.warnings ?? []).map((w, i) => ({ ...w, from: "predictor", rank: ORDER[w.code] ?? 4, i })),
@@ -26,11 +26,17 @@ export function predictionView(env) {
   const band = ok && r.confidence?.heldout_reliability?.next_action?.band;
   const c = r.consistency;
   return {
-    ok, abstained: r.status === "abstained", tau: r.tau_epoch, tauText: utc(r.tau_epoch),
+    ok, abstained: r.status === "abstained", refused, tau: r.tau_epoch, tauText: utc(r.tau_epoch),
+    // Phase 11 R-1: the server's history gate; the model was not asked
+    refusal: refused ? `Refused: only ${dur(ev.history_span_s)} of alerts before τ; the model needs at least ${dur(ev.required_history_s)} of history. The model was not asked.` : null,
     inSample: !!env.model_selection?.in_sample, modelKey: env.model_selection?.key ?? MISSING,
     nextAction: ok ? r.prediction.next_action : null, nextStage: ok ? r.prediction.next_stage : null,
+    actionShare: ok ? r.confidence?.next_action?.top_vote_share ?? null : null,
+    stageShare: ok ? r.confidence?.next_stage?.top_vote_share ?? null : null,
+    alertsBefore: ev.alerts_before_tau ?? null,
     finding: ok
       ? `At ${utc(r.tau_epoch)} ${modelPhrase(env.model_selection)} expects ${r.prediction.next_action} next (vote share ${voteShare(top)}${band ? `, ${band} band` : ""})`
+      : refused ? `At ${utc(r.tau_epoch)} the server refused to predict: less than ${dur(ev.required_history_s)} of history before τ`
       : `At ${utc(r.tau_epoch)} the model makes no prediction: no usable alerts before τ`,
     votes: ok ? Object.fromEntries(Object.entries(r.distribution).map(([t, rows]) =>
       [t, rows.slice(0, 8).map((x) => ({ label: x.class, value: x.vote_share }))])) : null,
@@ -66,4 +72,13 @@ export function predictionView(env) {
     ignoredFuture: ev.ignored_future_alerts ?? null,
     requestId: env.request_id ?? null,
   };
+}
+
+// The result panel's state (Phase 6 S5). A result is "fresh" only for the τ on the handle; moving τ makes it "stale"
+// (shown, marked out of date); a failed request never leaves an older result looking fresh ("error").
+export function resultState({ pred, err, busy, tau }) {
+  if (busy) return "loading";
+  if (err) return "error";
+  if (!pred) return "empty";
+  return pred.tau === tau ? "fresh" : "stale";
 }

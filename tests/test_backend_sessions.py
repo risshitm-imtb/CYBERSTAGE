@@ -32,6 +32,8 @@ from starlette.testclient import TestClient  # noqa: E402
 SC = load_config()["scenarios"]
 BASE_URL = "http://127.0.0.1:8000"
 JSON = {"content-type": "application/json"}
+# Phase 11 R-1: every prediction and timeline request declares the model's precondition (src/backend/schemas.py)
+DECL = {"attack_step_in_progress": True, "declared_by": "analyst"}
 pytestmark = pytest.mark.skipif(not os.path.isfile(os.path.join(art.MODELS_DIR, "rf_recency_v1", "model.joblib")),
                                 reason="model binaries not present")
 
@@ -85,6 +87,9 @@ def make_root(root, bad_line_in=None, labels=b"scenario,attack,start,end\n"):
 
 
 def settings(tmp, **kw):
+    # The synthetic scenarios span two minutes, below the R-1 history gate (the model's 7,200 s recency horizon), so
+    # API-mechanics tests relax it; tests/test_backend_precondition.py and the raw-data tests use the production default.
+    kw.setdefault("min_history_s", 0)
     return dataclasses.replace(load_settings(), audit_path=str(tmp / "audit.jsonl"), **kw)
 
 

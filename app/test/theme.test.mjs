@@ -46,7 +46,8 @@ test("T1 theme-init.js (the blocking start-up script) agrees with resolveTheme, 
       URLSearchParams, location: { search },
       localStorage: { getItem: (k) => { if (throws) throw new Error("SecurityError"); return k === THEME_KEY ? stored : null; } },
       matchMedia: () => ({ matches: sys }),
-      document: { documentElement: { setAttribute: (k, v) => { assert.equal(k, "data-theme"); theme = v; } } },
+      // Phase 10.2: the rail state (data-rail) is the only other attribute set when only the theme is stored
+      document: { documentElement: { setAttribute: (k, v) => { if (k === "data-rail") return; assert.equal(k, "data-theme"); theme = v; } } },
     });
     return theme;
   };
@@ -116,6 +117,7 @@ for (const t of ["light", "dark"]) {
     need("switch track off (--control-strong) against the panel", col(t, "--control-strong"), panel, 3);
     for (const n of ["--accent", "--control-strong"]) need(`switch knob on its ${n} track`, col(t, "--surface"), [col(t, n)], 3);
     need("danger label (--negative ink) on a dialog button", col(t, "--negative"), [col(t, "--surface")], 4.5);
+    need("--cyan (Phase 6 technical emphasis) as text on solid surfaces", col(t, "--cyan"), B.solid, 4.5);
     need("loading skeleton visible on the panel tier and on solid surfaces", col(t, "--skeleton"), [...panel, col(t, "--surface")], 1.25);
     assert.deepEqual(fails, []);
   });
@@ -135,16 +137,16 @@ test("T4 every semantic token is defined in both themes, and the no-JS prefers-c
 // ---------- T5: animation stays on the compositor ----------
 test("T5 keyframes animate transform and opacity only, and live in theme.css only", () => {
   const frames = [...css.matchAll(/@keyframes\s+[\w-]+\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)];
-  assert.ok(frames.length >= 4);
+  assert.ok(frames.length >= 2);                       // Phase 6 G8: the three ambient drift loops are gone; enter + spin remain
   for (const [, body] of frames)
     for (const [, prop] of body.matchAll(/([\w-]+)\s*:/g)) assert.ok(["transform", "opacity"].includes(prop), prop);
   assert.ok(!/@keyframes/.test(read("../styles/app.css")));
 });
 
-test("D1: each gradient, backdrop-filter, shadow and looping animation in theme.css carries the approval note", () => {
+test("D1/G6: each gradient, backdrop-filter, shadow and looping animation in theme.css carries an approval note", () => {
   const lines = css.split("\n").filter((l) => !l.startsWith("@supports") && /gradient\(|backdrop-filter\s*:|box-shadow\s*:\s*(?!none)|infinite/.test(l));
   assert.ok(lines.length >= 9);
-  for (const l of lines) assert.match(l, /taste-skill-ignore: Phase 5 approved \(D1\)/, l);
+  for (const l of lines) assert.match(l, /taste-skill-ignore: Phase (5 approved \(D1\)|6 approved \(G6\)|7 approved \(J1\)|8 approved \(K1\)|9 approved \(L1\)|10 approved \(P10\)|10\.1 approved \(P101\)|11 approved \(M1\))/, l);   // J1, K1, L1, P10, P101: the Phase 7, 8, 9, 10 and 10.1 briefs' approvals (glass, motion)
   for (const f of ["../styles/app.css", "../index.html"])
     assert.ok(!/gradient\(|backdrop-filter|box-shadow|infinite/.test(read(f)), f);
 });

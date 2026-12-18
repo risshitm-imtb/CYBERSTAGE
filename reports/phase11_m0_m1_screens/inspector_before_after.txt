@@ -1,0 +1,35 @@
+## simulation
+  before: FAIL button-fx, FAIL covered-text, FAIL gradient, FAIL heavy-shadow, WARN app-title-size, WARN below-fold, WARN heavy-borders, WARN radius-mix, WARN ragged-row
+  after:  FAIL covered-text, FAIL gradient, WARN below-fold, WARN heavy-borders
+  removed: FAIL button-fx, FAIL heavy-shadow, WARN radius-mix, WARN ragged-row, WARN app-title-size
+  new: 
+## investigations
+  before: FAIL button-fx, FAIL covered-text, FAIL gradient, FAIL heavy-shadow, WARN app-title-size, WARN below-fold, WARN heavy-borders, WARN panel-void, WARN radius-mix, WARN ragged-row
+  after:  FAIL covered-text, FAIL gradient, WARN heavy-borders, WARN ragged-row
+  removed: FAIL button-fx, FAIL heavy-shadow, WARN radius-mix, WARN below-fold, WARN panel-void, WARN app-title-size
+  new: 
+## predict
+  before: (no file)
+  after:  FAIL covered-text, FAIL edge-text, FAIL gradient, WARN heavy-borders
+  removed: 
+  new: FAIL gradient, WARN heavy-borders, FAIL covered-text, FAIL edge-text
+## model
+  before: FAIL button-fx, FAIL covered-text, FAIL edge-text, FAIL gradient, FAIL heavy-shadow, FAIL icon-chips, WARN app-title-size, WARN heavy-borders, WARN radius-mix
+  after:  FAIL covered-text, FAIL edge-text, FAIL gradient, FAIL no-title, WARN heavy-borders
+  removed: FAIL button-fx, FAIL heavy-shadow, WARN radius-mix, FAIL icon-chips, WARN app-title-size
+  new: FAIL no-title
+## overview
+  before: FAIL button-fx, FAIL covered-text, FAIL gradient, FAIL heavy-shadow, WARN app-title-size, WARN heavy-borders, WARN panel-void
+  after:  FAIL covered-text, FAIL gradient, WARN heavy-borders
+  removed: FAIL button-fx, FAIL heavy-shadow, WARN panel-void, WARN app-title-size
+  new: 
+## integrity
+  before: FAIL button-fx, FAIL covered-text, FAIL gradient, FAIL heavy-shadow, WARN app-title-size, WARN heavy-borders
+  after:  FAIL covered-text, FAIL gradient, WARN heavy-borders
+  removed: FAIL button-fx, FAIL heavy-shadow, WARN app-title-size
+  new: 
+## dossiers
+  before: FAIL button-fx, FAIL gradient, FAIL heavy-shadow, WARN app-title-size, WARN heavy-borders
+  after:  FAIL gradient, WARN heavy-borders
+  removed: FAIL button-fx, FAIL heavy-shadow, WARN app-title-size
+  new: 

@@ -25,7 +25,7 @@ from src.data.raw_manifest import canonical_json
 from src.predict import artifacts as art
 from src.predict import raw_adapter as ra
 from src.predict.predictor import Predictor
-from tests.test_backend_sessions import (JSON, SC, client, err, make_root, post, session, settings,  # noqa: F401
+from tests.test_backend_sessions import (DECL, JSON, SC, client, err, make_root, post, session, settings,  # noqa: F401
                                          stored, wait)
 
 pytestmark = pytest.mark.skipif(not os.path.isfile(os.path.join(art.MODELS_DIR, "rf_recency_v1", "model.joblib")),
@@ -34,12 +34,14 @@ FULL = os.environ.get("BACKEND_FULL") == "1"
 
 
 def predict(c, sid, body):
-    return c.post(f"/api/v1/sessions/{sid}/predictions", content=json.dumps(body) if not isinstance(body, bytes)
-                  else body, headers=JSON)
+    """A dict body is sent with the declared precondition (Phase 11 R-1); a bytes body is sent exactly as given."""
+    return c.post(f"/api/v1/sessions/{sid}/predictions", content=json.dumps({**body, "precondition": DECL})
+                  if isinstance(body, dict) else body, headers=JSON)
 
 
 def timeline(c, sid, taus):
-    return c.post(f"/api/v1/sessions/{sid}/timelines", content=json.dumps({"taus": taus}), headers=JSON)
+    return c.post(f"/api/v1/sessions/{sid}/timelines", content=json.dumps({"taus": taus, "precondition": DECL}),
+                  headers=JSON)
 
 
 def sha(result):
@@ -79,8 +81,9 @@ def test_result_is_exactly_the_predictor_output_of_the_sessions_held_out_model(r
     r = predict(c, sid, {"tau": tau})
     assert r.status_code == 200, r.text
     env = r.json()
-    assert set(env) == {"request_id", "session_id", "scenario", "model_selection", "inputs", "result",
-                        "backend_warnings"}
+    assert set(env) == {"request_id", "session_id", "scenario", "model_selection", "inputs",
+                        "precondition_declaration", "result", "backend_warnings"}
+    assert env["precondition_declaration"] == DECL
     assert env["result"] == p.predict(frame, tau=tau).to_dict()
     assert env["request_id"] == r.headers["x-request-id"] and env["session_id"] == sid and env["scenario"] == SC[0]
     assert env["model_selection"] == {"key": f"fold:{SC[0]}", "selection": "held_out", "in_sample": False}
@@ -160,7 +163,8 @@ def test_skip_mode_session_carries_the_skipped_records_warning(env):
     ({"tau": "2022-01-21T00:20:00"}, 422, "invalid_input"),            # timezone-naive
     ({"tau": 1642724400000}, 422, "invalid_input"),                     # epoch milliseconds
     ({"tau": "yesterday"}, 422, "invalid_input"),
-    (b'{"tau": 1e999}', 422, "invalid_input"),                          # parses to inf: the predictor rejects it
+    (b'{"tau": 1e999, "precondition": {"attack_step_in_progress": true, "declared_by": "analyst"}}', 422,
+     "invalid_input"),                          # parses to inf: the predictor rejects it
     ({"tau": True}, 400, "invalid_request"),
     ({"tau": [1]}, 400, "invalid_request"),
     ({"tau": {"t": 1}}, 400, "invalid_request"),
@@ -445,7 +449,7 @@ def _semantic_equal(a, b):
 @needs_raw
 def test_checkpoints_through_the_api_reproduce_phase3c_and_the_causal_path(tmp_path):
     cps, ref = _checkpoints()
-    app = create_app(settings(tmp_path))
+    app = create_app(settings(tmp_path, min_history_s=None))                # the production R-1 history gate
     n = 0
     with client(app) as c:
         for sc in (SC if FULL else ["russellmitchell"]):
@@ -473,7 +477,7 @@ def test_checkpoints_through_the_api_reproduce_phase3c_and_the_causal_path(tmp_p
 def test_reload_and_offline_audit_replay_are_byte_identical(tmp_path):
     cps, _ = _checkpoints()
     taus = [float(t) for t in cps[cps.scenario == "russellmitchell"].tau[:6]]
-    app = create_app(settings(tmp_path))
+    app = create_app(settings(tmp_path, min_history_s=None))
     with client(app) as c:
         s, j = session(c, "russellmitchell")
         first = wait(c, timeline(c, s["session_id"], taus).json()["job_id"])["result"]["predictions"]

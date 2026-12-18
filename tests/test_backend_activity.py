@@ -22,7 +22,7 @@ from src.data import raw_manifest as rm
 from src.data.labels import ROOT
 from src.predict import artifacts as art
 from src.sequence.bins import SOURCES
-from tests.test_backend_sessions import SC, client, err, make_root, post, session, settings, stored, wait
+from tests.test_backend_sessions import DECL, SC, client, err, make_root, post, session, settings, stored, wait
 
 pytestmark = pytest.mark.skipif(not os.path.isfile(os.path.join(art.MODELS_DIR, "rf_recency_v1", "model.joblib")),
                                 reason="model binaries not present")
@@ -223,7 +223,7 @@ def test_activity_refreshes_the_session_ttl(env):
 def test_activity_does_not_change_predictions(env):
     c, app, _ = env
     s, _ = session(c, SC[0])
-    sid, body = s["session_id"], json.dumps({"tau": 1.7e9})
+    sid, body = s["session_id"], json.dumps({"tau": 1.7e9, "precondition": DECL})
     before = c.post(f"/api/v1/sessions/{sid}/predictions", content=body, headers={"content-type": "application/json"})
     act(c, sid, "?bin_s=60")
     after = c.post(f"/api/v1/sessions/{sid}/predictions", content=body, headers={"content-type": "application/json"})

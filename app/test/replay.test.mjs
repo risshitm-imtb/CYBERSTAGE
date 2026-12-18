@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
-import { binAt, laneCap, lanes, nBins, pickBinS, timeTicks } from "../js/model/activity.js";
-import { predictionView } from "../js/model/prediction.js";
+import { binAt, binIndex, binInfo, laneCap, lanes, nBins, pickBinS, timeTicks } from "../js/model/activity.js";
+import { predictionView, resultState } from "../js/model/prediction.js";
 import { latestOnly } from "../js/model/queue.js";
 import { reliabilityCard } from "../js/model/reliability.js";
 import { runAt, stageRuns, tauGrid, tauRange } from "../js/model/timeline.js";
 import { reference } from "../js/reference.js";
+import { DECLARATION } from "../js/api.js";
 
 const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url)));
 const index = fx("index.json");
@@ -17,8 +18,10 @@ const at = (k) => fx(index[k].file);
 const READY = "/sessions/Fx7Tq2Lm.session-ready_________";
 const FINAL = "/sessions/Fx7Tq2Lm.session-final_________";
 const ready = at(`GET ${READY}`).data;
-const okEnv = at(`POST ${READY}/predictions {"tau":${Math.floor(ready.t_last) + 1}}`);
-const abstEnv = at(`POST ${READY}/predictions {"tau":${Math.floor(ready.t_first)}}`);
+// the exact body the page sends (api.predict): τ and the analyst's declaration (Phase 11 R-1)
+const body = (tau) => JSON.stringify({ tau, precondition: DECLARATION });
+const okEnv = at(`POST ${READY}/predictions ${body(Math.floor(ready.t_last) + 1)}`);
+const abstEnv = at(`POST ${READY}/predictions ${body(Math.floor(ready.t_first))}`);
 const finalEnv = at(key(`POST ${FINAL}/predictions`));
 
 // russellmitchell's full span, as in design §12
@@ -215,7 +218,8 @@ test("isolation: reference data cannot reach the prediction side (import graph a
   assert.deepEqual(files.filter((f) => imports[f].includes("reference.js")), ["views/replay.js"]);
   const closure = (f, seen = new Set()) => { for (const d of imports[f] ?? []) if (!seen.has(d)) { seen.add(d); closure(d, seen); } return seen; };
   for (const f of ["model/prediction.js", "model/reliability.js", "components/voteshares.js", "components/reliability-card.js",
-                   "components/evidence.js", "components/strip.js"]) {
+                   "components/evidence.js", "components/strip.js", "components/track.js", "lastprediction.js", "model/overview.js",
+                   "signals.js", "globe.js"]) {
     assert.ok(imports[f], f);
     assert.ok(!closure(f).has("reference.js"), `${f} can reach reference.js`);
     assert.ok(!closure(f).has("api.js"), `${f} can reach the network`);
@@ -239,4 +243,35 @@ test("inputs block: provenance from the envelope, never from the reference", () 
   assert.equal(get("Replay"), "read_once");
   assert.equal(get("Request id"), okEnv.request_id);
   assert.ok(get("Raw-data manifest").startsWith(okEnv.inputs.manifest_sha256.slice(0, 12)));
+});
+
+test("S5 timeline tooltip: a bin's span, served counts and its side of τ; nothing interpolated", () => {
+  const act = at(`GET ${READY}/activity?bin_s=60`);
+  const i = 1, b = act.bins[i], start = act.t0 + 60;
+  assert.equal(binIndex(act, start + 59), 1);
+  assert.equal(binIndex(act, start), 1);
+  const at0 = binInfo(act, i, start);                    // τ on the bin's left edge: nothing in it is before τ
+  assert.deepEqual([at0.start, at0.end, at0.rel], [start, start + 60, "after"]);
+  assert.deepEqual(at0.counts, { wazuh: b.wazuh, suricata: b.suricata, aminer: b.aminer });
+  assert.equal(at0.total, b.wazuh + b.suricata + b.aminer);
+  assert.equal(binInfo(act, i, start + 60).rel, "before");  // τ on its right edge: all of it is before τ
+  assert.equal(binInfo(act, i, start + 30).rel, "contains");
+  assert.equal(binInfo(act, act.bins.length, start), null);
+  assert.equal(binInfo(null, 0, start), null);
+  assert.equal(binIndex({ bins: [] }, start), -1);
+});
+
+test("S5 result state: fresh only for the τ on the handle; failures never look fresh", () => {
+  const vm = predictionView(okEnv);
+  assert.equal(vm.tau, Math.floor(ready.t_last) + 1);
+  assert.deepEqual([vm.actionShare, vm.stageShare, vm.alertsBefore, vm.ignoredFuture],
+    [okEnv.result.confidence.next_action.top_vote_share, okEnv.result.confidence.next_stage.top_vote_share,
+     okEnv.result.evidence.alerts_before_tau, okEnv.result.evidence.ignored_future_alerts]);
+  assert.equal(resultState({ pred: null, err: null, busy: false, tau: vm.tau }), "empty");
+  assert.equal(resultState({ pred: vm, err: null, busy: true, tau: vm.tau }), "loading");
+  assert.equal(resultState({ pred: vm, err: null, busy: false, tau: vm.tau }), "fresh");
+  assert.equal(resultState({ pred: vm, err: null, busy: false, tau: vm.tau - 60 }), "stale");
+  assert.equal(resultState({ pred: vm, err: { code: "x" }, busy: false, tau: vm.tau }), "error");
+  const ab = predictionView(abstEnv);
+  assert.deepEqual([ab.actionShare, ab.stageShare], [null, null]);
 });

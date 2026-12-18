@@ -41,6 +41,9 @@ class Settings:
     max_taus_per_timeline: int = 500
     max_activity_bins: int = 2000
     evaluation_overlay: bool = False
+    # R-1 history gate: None = the model's recency horizon (7,200 s for rf_recency_v1). Not read from backend.yaml, so a
+    # deployment cannot lower it; only test code relaxes it (dataclasses.replace) for the 2-minute synthetic scenarios.
+    min_history_s: float | None = None
 
     @property
     def allowed_hosts(self):

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "tablet/C1_simulation_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": "600/600"
+ },
+ {
+  "id": "tablet/C1_simulation_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": "600/600"
+ }
+]

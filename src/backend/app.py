@@ -257,13 +257,14 @@ async def get_job(request):
 async def create_prediction(request):
     """Endpoint 10: one prediction at tau with the session's own model, in the worker slot."""
     rt = _require_ready(request)
-    tau = prediction_request(parse_json(await request.body()))
+    tau, decl = prediction_request(parse_json(await request.body()))
     with rt.store.lock:
         s = rt.store.ready_session(request.path_params["sid"])
         frame = s.alerts
     predictor = rt.models.predictors[s.model["key"]]                 # fixed at session creation; no fallback
     rid = request.scope["state"]["request_id"]
-    fut = rt.store.run_in_slot(lambda: service.predict(predictor, s, frame, tau, rid, rt.event))
+    fut = rt.store.run_in_slot(lambda: service.predict(predictor, s, frame, tau, rid, rt.event, declaration=decl,
+                                                       min_history_s=rt.settings.min_history_s))
     try:
         return JSONResponse(await asyncio.wrap_future(fut))
     except InputError as e:
@@ -287,14 +288,15 @@ async def get_activity(request):
 async def create_timeline(request):
     """Endpoint 11: predictions at 1..max_taus_per_timeline cut times as a background job (202 + job)."""
     rt = _require_ready(request)
-    taus = timeline_request(parse_json(await request.body()), rt.settings.max_taus_per_timeline)
+    taus, decl = timeline_request(parse_json(await request.body()), rt.settings.max_taus_per_timeline)
     rid = request.scope["state"]["request_id"]
 
     def work(job, s):
         frame = s.alerts
         if frame is None:                                              # deleted before the job started
             raise Cancelled
-        return service.timeline(rt.models.predictors[s.model["key"]], s, frame, taus, rid, rt.event, job)
+        return service.timeline(rt.models.predictors[s.model["key"]], s, frame, taus, rid, rt.event, job,
+                                declaration=decl, min_history_s=rt.settings.min_history_s)
 
     j = rt.store.create_timeline(request.path_params["sid"], len(taus), work)
     with rt.store.lock:

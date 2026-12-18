@@ -47,6 +47,19 @@ export function binAt(activity, tau) {
   return { index: i, total, mixed: total > 0 && tau > b.t_start };
 }
 
+// One bin as the timeline tooltip states it: its [start, end) span, the exact served counts, and where it lies against
+// τ. "before": every alert in it is before τ (available to the model); "after": none is (not used); "contains": τ splits
+// it, so only its alerts before τ are used. Counts are the server's; nothing is interpolated.
+export function binInfo(activity, i, tau) {
+  const b = activity?.bins?.[i];
+  if (!b) return null;
+  const start = b.t_start, end = b.t_start + activity.bin_s;
+  const counts = Object.fromEntries(SOURCES.map((s) => [s, b[s] ?? 0]));
+  const total = SOURCES.reduce((a, s) => a + counts[s], 0);
+  return { index: i, start, end, counts, total, rel: end <= tau ? "before" : start >= tau ? "after" : "contains" };
+}
+export const binIndex = (activity, t) => (activity?.bins?.length ? Math.floor((t - activity.t0) / activity.bin_s) : -1);
+
 const STEPS = [60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400, 172800, 604800];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const pad = (n) => String(n).padStart(2, "0");   // taste-skill-ignore: a UTC clock on the time axis, not a counter

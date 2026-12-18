@@ -1,0 +1,165 @@
+[
+ {
+  "id": "desktop/command_intro_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/command_replay_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/replay_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/simulation_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "mobile/command_intro_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "mobile/command_replay_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "mobile/replay_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "mobile/simulation_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/command_intro_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/command_replay_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/replay_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/simulation_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "mobile/command_intro_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "mobile/command_replay_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "mobile/replay_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "mobile/simulation_light",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/command_scenario_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/command_explain_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/command_results_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/overview_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [
+   "GET data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  ],
+  "out": null
+ },
+ {
+  "id": "desktop/sessions_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/model_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ },
+ {
+  "id": "desktop/settings_dark",
+  "errors": [],
+  "console": [],
+  "foreign": [],
+  "out": null
+ }
+]

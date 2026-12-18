@@ -16,7 +16,7 @@ from src.backend.app import create_app
 from src.data import raw_manifest as rm
 from src.predict import artifacts as art
 from tests.test_backend_overlay import LABELS, T0
-from tests.test_backend_sessions import JSON, SC, client, make_root, session, settings, wait
+from tests.test_backend_sessions import DECL, JSON, SC, client, make_root, session, settings, wait
 
 pytestmark = pytest.mark.skipif(not os.path.isfile(os.path.join(art.MODELS_DIR, "rf_recency_v1", "model.joblib")),
                                 reason="model binaries not present")
@@ -63,17 +63,19 @@ def exercise(c, app, monkeypatch):
     wait(c, bad["job_id"])
     r("GET", f"{api}/jobs/{bad['job_id']}")
     r("GET", f"{api}/sessions/{bad['session_id']}")
-    r("POST", f"{api}/sessions/{bad['session_id']}/predictions", {"tau": 1})        # 409 session_failed
+    r("POST", f"{api}/sessions/{bad['session_id']}/predictions", {"tau": 1, "precondition": DECL})        # 409 session_failed
     skip = r("POST", f"{api}/sessions", {"scenario": SC[6], "on_error": "skip"}).json()
     wait(c, skip["job_id"])
     r("GET", f"{api}/sessions/{skip['session_id']}")
-    r("POST", f"{api}/sessions/{skip['session_id']}/predictions", {"tau": T0 + 300})
-    for body in ({"tau": T0 + 60}, {}, {"tau": "2022-01-21T00:20:00"}, {"tau": True}, b"{", b'{"tau": NaN}'):
+    r("POST", f"{api}/sessions/{skip['session_id']}/predictions", {"tau": T0 + 300, "precondition": DECL})
+    for body in ({"tau": T0 + 60, "precondition": DECL}, {"precondition": DECL}, {"tau": T0 + 60},   # 422 not declared
+                 {"tau": T0 + 60, "precondition": {**DECL, "attack_step_in_progress": False}},       # 422 not met
+                 {"tau": "2022-01-21T00:20:00", "precondition": DECL}, {"tau": True}, b"{", b'{"tau": NaN}'):
         r("POST", f"{api}/sessions/{sid}/predictions", body)
-    t = r("POST", f"{api}/sessions/{sid}/timelines", {"taus": [T0 + 10, T0 + 100]}).json()
+    t = r("POST", f"{api}/sessions/{sid}/timelines", {"taus": [T0 + 10, T0 + 100], "precondition": DECL}).json()
     wait(c, t["job_id"])
     r("GET", f"{api}/jobs/{t['job_id']}")
-    t = r("POST", f"{api}/sessions/{sid}/timelines", {"taus": [T0, "naive 2022-01-21"]}).json()
+    t = r("POST", f"{api}/sessions/{sid}/timelines", {"taus": [T0, "naive 2022-01-21"], "precondition": DECL}).json()
     wait(c, t["job_id"])
     r("GET", f"{api}/jobs/{t['job_id']}")
     r("POST", f"{api}/sessions/{sid}/timelines", {"taus": []})
@@ -95,15 +97,15 @@ def exercise(c, app, monkeypatch):
     gate = threading.Event()
     app.state.sessions.executor.submit(gate.wait)
     q = r("POST", f"{api}/sessions", {"scenario": SC[1]}).json()
-    r("POST", f"{api}/sessions/{q['session_id']}/predictions", {"tau": 1})          # 409 session_not_ready
+    r("POST", f"{api}/sessions/{q['session_id']}/predictions", {"tau": 1, "precondition": DECL})          # 409 session_not_ready
     r("DELETE", f"{api}/sessions/{q['session_id']}")                                # cancel while queued
     gate.set()
     wait(c, q["job_id"])
     r("GET", f"{api}/jobs/{q['job_id']}")
     r("GET", f"{api}/sessions/{q['session_id']}")                                   # 410 session_closed
     monkeypatch.setattr(service, "predict", lambda *a, **k: 1 / 0)
-    r("POST", f"{api}/sessions/{sid}/predictions", {"tau": T0 + 60})                # 500 internal_error
-    t = r("POST", f"{api}/sessions/{sid}/timelines", {"taus": [T0 + 60]}).json()
+    r("POST", f"{api}/sessions/{sid}/predictions", {"tau": T0 + 60, "precondition": DECL})  # 500 internal_error
+    t = r("POST", f"{api}/sessions/{sid}/timelines", {"taus": [T0 + 60], "precondition": DECL}).json()
     wait(c, t["job_id"])
     r("GET", f"{api}/jobs/{t['job_id']}")                                           # job internal_error
     monkeypatch.undo()

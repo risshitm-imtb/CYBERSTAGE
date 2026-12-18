@@ -22,7 +22,7 @@ from src.data.labels import ROOT, load_config, load_labels
 from src.data.raw_manifest import canonical_json
 from src.evaluation.checkpoints import checkpoint_table
 from src.predict import artifacts as art
-from tests.test_backend_sessions import JSON, SC, client, err, make_root, session, settings, wait
+from tests.test_backend_sessions import DECL, JSON, SC, client, err, make_root, session, settings, wait
 
 pytestmark = pytest.mark.skipif(not os.path.isfile(os.path.join(art.MODELS_DIR, "rf_recency_v1", "model.joblib")),
                                 reason="model binaries not present")
@@ -78,7 +78,7 @@ def ref(c, sc):
 
 
 def predictions(c, sid, taus):
-    j = wait(c, c.post(f"/api/v1/sessions/{sid}/timelines", content=json.dumps({"taus": taus}),
+    j = wait(c, c.post(f"/api/v1/sessions/{sid}/timelines", content=json.dumps({"taus": taus, "precondition": DECL}),
                        headers=JSON).json()["job_id"])
     assert j["state"] == "done"
     return [e["result"] for e in j["result"]["predictions"]]
@@ -173,7 +173,7 @@ def test_predictions_are_byte_identical_with_the_overlay_on_or_off(on, off):
     ref(c, SC[0])
     after = predictions(c, s["session_id"], taus)
     ref(c, SC[1])
-    single = [c.post(f"/api/v1/sessions/{s['session_id']}/predictions", content=json.dumps({"tau": t}),
+    single = [c.post(f"/api/v1/sessions/{s['session_id']}/predictions", content=json.dumps({"tau": t, "precondition": DECL}),
                      headers=JSON).json()["result"] for t in taus]
     assert [sha(r) for r in res["off"]] == [sha(r) for r in res["on"]] == [sha(r) for r in after] == \
         [sha(r) for r in single]
@@ -195,7 +195,7 @@ def test_ingestion_and_prediction_never_open_labels_even_with_the_overlay_on(on,
     s, j = session(c, SC[1])
     assert j["state"] == "done"
     predictions(c, s["session_id"], [T0 + 86400 + 30])
-    c.post(f"/api/v1/sessions/{s['session_id']}/predictions", content=b"{}", headers=JSON)
+    c.post(f"/api/v1/sessions/{s['session_id']}/predictions", content=json.dumps({"precondition": DECL}), headers=JSON)
     assert label_guard == []
     ref(c, SC[1])
     assert label_guard                                             # opened only by the overlay request
@@ -299,7 +299,7 @@ needs_raw = pytest.mark.skipif(not os.path.isfile(os.path.join(ROOT, rm.ZIP)), r
 
 @needs_raw
 def test_real_overlay_checkpoints_drive_the_api_to_the_phase3c_predictions(tmp_path):
-    app = create_app(settings(tmp_path, evaluation_overlay=True))
+    app = create_app(settings(tmp_path, evaluation_overlay=True, min_history_s=None))    # production R-1 gate
     ref_csv = pd.read_csv(os.path.join(ROOT, "results", "phase3c", "fixed_B_recency", "predictions.csv"))
     ref_csv = ref_csv[(ref_csv.eval_kind == "checkpoint") & (ref_csv.scenario == "russellmitchell")]
     with client(app) as c:

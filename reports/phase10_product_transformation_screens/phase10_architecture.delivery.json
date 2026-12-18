@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "acbd0964-162f-4c15-8387-141457329461",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/private/tmp/claude-502/s/370332859097/scratchpad/p10/dia/p10.architecture.json",
+  "output": "/Users/risshitmadhusudhan/Desktop/Cyberattack-NextStage/reports/phase10_product_transformation_screens/phase10_architecture.html",
+  "specification": {
+    "sha256": "36ebd829697806273821d9b2ee951b2674c2c6c434eeda021d630b76fb6f5b09",
+    "bytes": 4871
+  },
+  "artifact": {
+    "sha256": "a0e84f188ee381183ec223f478c8678480631a90dc067eccd8d7aa5072e3720b",
+    "bytes": 829833
+  }
+}

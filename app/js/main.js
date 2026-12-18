@@ -1,47 +1,54 @@
-// Boot: shell, hash router, /status polling with restart detection (design §7, §21).
+// Boot: shell (Phase 6 S2), hash router, /status polling with restart detection (design §7, §21).
 import * as api from "./api.js";
-import { initAmbient } from "./ambient.js";
 import { EXPECTED_ORIGIN, FIXTURES, FIXTURE_STATE, SID_RE, STATUS_POLL_MS, pageOrigin } from "./config.js";
 import { h, replace } from "./components/dom.js";
 import { describe } from "./model/errors.js";
 import { liveCount, pendingReloads } from "./model/sessions.js";
 import { loadRecipes } from "./store.js";
+import { AREA_TITLE, areaOf, pageOf, parseRoute, TITLES } from "./routes.js";
+import * as signals from "./signals.js";
+import { startGlobe } from "./globe.js";
+import { initShell } from "./shell.js";
 import { initTheme } from "./theme.js";
+import * as evaluation from "./views/evaluation.js";
+import * as integrity from "./views/integrity.js";
+import * as dossiers from "./views/dossiers.js";
+import * as evidence from "./views/evidence.js";
+import * as investigations from "./views/investigations.js";
+import * as judge from "./views/judge.js";
 import * as model from "./views/model.js";
+import * as overview from "./views/overview.js";
+import * as present from "./views/present.js";
 import * as replay from "./views/replay.js";
-import * as sessions from "./views/sessions.js";
+import * as settings from "./views/settings.js";
+import * as simulation from "./views/simulation.js";
+import * as workspace from "./views/workspace.js";
 
 const ctx = { status: null, statusErr: null, instanceId: null, restarted: false };
 const main = document.getElementById("main");
 const serverEl = document.getElementById("server");
-const nav = document.getElementById("nav");
-const menu = document.getElementById("menu");          // the phone sheet: the 3 links and the theme control
-const menuBtn = document.getElementById("menu-btn");
 const bannerEl = document.getElementById("banner");
-let view = null;
+let view = null, routed = false;
 
-const ROUTES = {
-  sessions: () => sessions,
-  replay: () => replay,
-  model: () => model,
-};
-
-function parseRoute() {
-  const [, name = "sessions", arg] = (location.hash || "#/sessions").split("/");
-  if (name === "replay" && arg && !SID_RE.test(arg)) return { name: "sessions", bad: true };
-  return ROUTES[name] ? { name, arg } : { name: "sessions" };
-}
+// Phase 10: the Prediction page is views/judge.js (its Phase 7 file name); Session Management lives on in the
+// Investigations library (views/investigations.js embeds views/sessions.js)
+const VIEWS = { simulation, investigations, replay, evidence, workspace, predict: judge, model, evaluation, dossiers,
+  overview, integrity, settings, present };
 
 function route() {
-  const r = parseRoute();
+  const r = parseRoute(location.hash, SID_RE);
+  if (r.redirect) history.replaceState(history.state, "", r.redirect);   // Phase 7/8 links: show the current address
   view?.unmount();
-  for (const a of nav.querySelectorAll("a")) a.toggleAttribute("aria-current", a.dataset.route === r.name);
-  for (const a of nav.querySelectorAll("a[aria-current]")) a.setAttribute("aria-current", "page");
-  menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
-  view = ROUTES[r.name]().mount(main, ctx, r.arg);
-  main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");   // restart the entrance (plan §7.2)
-  document.title = `${r.name[0].toUpperCase()}${r.name.slice(1)} · Next-stage replay`;
-  main.focus({ preventScroll: true });
+  signals.reset();                                                        // the background returns to neutral; the new view says what is on screen
+  shell.route(r.name, r.arg);
+  view = VIEWS[r.name].mount(main, ctx, r.arg);
+  main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");   // restart the entrance (plan §7.2; Phase 9: opacity and a small lift, no blur)
+  const area = areaOf(r.name);
+  document.title = [pageOf(r.name, r.arg)?.title ?? TITLES[r.name], AREA_TITLE[area], "CyberStage"].filter(Boolean).join(" · ");
+  // a route change moves focus to the new content (screen readers); the first load does not, so the first Tab reaches
+  // the skip link at the top of the page
+  if (routed) main.focus({ preventScroll: true });
+  routed = true;
 }
 
 function renderServer() {
@@ -64,7 +71,7 @@ function renderServer() {
   if (ctx.status && !ctx.status.ready)
     banners.push(`Server not ready: ${[ctx.status.models?.error, ctx.status.raw_data_manifest?.error].filter(Boolean).join("; ")}`);
   if (ctx.restarted)
-    banners.push("The server restarted: sessions from before the restart are gone. Reload them from Sessions → Ended and lost sessions.");
+    banners.push("The server restarted: sessions from before the restart are gone. Reload them from Investigations → Library → Ended and lost sessions.");
   replace(bannerEl, banners.map((t) => h("p", { class: "notice", text: t })));
 }
 
@@ -79,27 +86,11 @@ async function pollStatus() {
   view?.onStatus?.();
 }
 
-menuBtn.addEventListener("click", () => {
-  const open = menu.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(open));
-});
-document.addEventListener("keydown", (e) => {
-  if (!menu.classList.contains("open")) return;
-  if (e.key === "Escape") { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); }
-  if (e.key === "Tab") {                    // §20: the open phone sheet traps focus (menu button, its 3 links, the theme control's one tabbable radio)
-    const ring = [menuBtn, ...menu.querySelectorAll('a, [role="radio"][tabindex="0"]')];
-    const i = ring.indexOf(document.activeElement);
-    const next = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + ring.length) % ring.length;
-    e.preventDefault();
-    ring[next].focus();
-  }
-});
-const bar = document.querySelector(".bar");
-addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 0), { passive: true });
 addEventListener("hashchange", route);
 addEventListener("recipes", renderServer);
-initTheme(document.getElementById("theme"));
-initAmbient(document.querySelector(".ambient"));
+initTheme();
+const shell = initShell();
+startGlobe(document.getElementById("globe"));   // once, in the shell: routes never recreate it
 
 renderServer();
 route();

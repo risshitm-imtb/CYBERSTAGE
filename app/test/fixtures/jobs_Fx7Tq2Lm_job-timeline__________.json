@@ -28,6 +28,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -236,6 +240,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -446,6 +454,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -651,6 +663,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -858,6 +874,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -1063,6 +1083,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -1270,6 +1294,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -1475,6 +1503,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -1682,6 +1714,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -1887,6 +1923,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -2094,6 +2134,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -2299,6 +2343,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -2506,6 +2554,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -2711,6 +2763,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -2918,6 +2974,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -3123,6 +3183,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -3330,6 +3394,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -3535,6 +3603,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -3742,6 +3814,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -3947,6 +4023,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -4154,6 +4234,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -4359,6 +4443,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -4566,6 +4654,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -4771,6 +4863,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -4978,6 +5074,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -5183,6 +5283,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -5390,6 +5494,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -5595,6 +5703,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -5802,6 +5914,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -6007,6 +6123,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -6214,6 +6334,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -6416,6 +6540,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -6620,6 +6748,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -6822,6 +6954,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -7026,6 +7162,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -7228,6 +7368,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -7432,6 +7576,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -7634,6 +7782,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -7838,6 +7990,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -8040,6 +8196,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -8244,6 +8404,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -8446,6 +8610,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -8650,6 +8818,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -8852,6 +9024,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -9056,6 +9232,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -9258,6 +9438,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -9462,6 +9646,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -9664,6 +9852,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -9868,6 +10060,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -10070,6 +10266,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -10274,6 +10474,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -10476,6 +10680,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -10680,6 +10888,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -10882,6 +11094,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -11086,6 +11302,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -11288,6 +11508,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -11492,6 +11716,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -11694,6 +11922,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -11898,6 +12130,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -12100,6 +12336,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -12304,6 +12544,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -12506,6 +12750,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -12710,6 +12958,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -12912,6 +13164,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -13116,6 +13372,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -13318,6 +13578,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -13522,6 +13786,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -13724,6 +13992,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -13928,6 +14200,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -14130,6 +14406,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -14334,6 +14614,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -14536,6 +14820,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -14740,6 +15028,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -14942,6 +15234,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -15146,6 +15442,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -15348,6 +15648,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -15552,6 +15856,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -15754,6 +16062,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -15958,6 +16270,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -16160,6 +16476,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -16364,6 +16684,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -16566,6 +16890,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -16770,6 +17098,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -16972,6 +17304,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -17176,6 +17512,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -17378,6 +17718,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -17582,6 +17926,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -17784,6 +18132,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -17988,6 +18340,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -18190,6 +18546,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -18394,6 +18754,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -18596,6 +18960,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -18800,6 +19168,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -19002,6 +19374,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -19206,6 +19582,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -19408,6 +19788,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -19612,6 +19996,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -19814,6 +20202,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -20018,6 +20410,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -20220,6 +20616,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -20424,6 +20824,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -20626,6 +21030,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -20830,6 +21238,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -21032,6 +21444,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -21236,6 +21652,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -21438,6 +21858,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -21642,6 +22066,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -21844,6 +22272,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -22048,6 +22480,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -22250,6 +22686,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -22454,6 +22894,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -22656,6 +23100,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -22860,6 +23308,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -23062,6 +23514,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -23266,6 +23722,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -23468,6 +23928,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -23672,6 +24136,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -23874,6 +24342,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
@@ -24078,6 +24550,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -24281,6 +24757,10 @@
           "key": "fold:fox",
           "selection": "held_out"
         },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
+        },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {
           "confidence": {
@@ -24483,6 +24963,10 @@
           "in_sample": false,
           "key": "fold:fox",
           "selection": "held_out"
+        },
+        "precondition_declaration": {
+          "attack_step_in_progress": true,
+          "declared_by": "analyst"
         },
         "request_id": "0f1c7e5a9b3d2c48",
         "result": {

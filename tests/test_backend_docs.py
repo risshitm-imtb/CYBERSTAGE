@@ -84,7 +84,7 @@ def test_documented_error_codes_equal_the_codes_the_backend_can_emit():
 def test_backend_warning_codes_are_documented():
     in_code = set(re.findall(r'"(backend\.[a-z_]+)"', read("src/backend/service.py")))
     assert first_column_codes("Warning codes") & {c for c in first_column_codes("Warning codes")
-                                                  if c.startswith("backend.")} == in_code and len(in_code) == 3
+                                                  if c.startswith("backend.")} == in_code and len(in_code) == 4   # Phase 11: + insufficient_history
 
 
 def test_predictor_warning_codes_are_documented():

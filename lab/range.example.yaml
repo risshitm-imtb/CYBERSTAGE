@@ -1,0 +1,34 @@
+# CyberStage isolated lab: storage and layout template (Phase 11, M2, documentation only).
+#
+# Nothing reads this file yet. No VM exists and no hypervisor is installed. M3 (approval required) copies it to
+# lab/range.yaml and fills in the values marked TODO. It sits outside configs/ on purpose: src/experiments/phase3d.py
+# hashes every configs/*.yaml into its preservation record, and lab files must not touch that record.
+#
+# Storage rule (user decision, 2026-12-18): VM disks, snapshots, ISOs and lab logs go on a dedicated external SSD.
+# The internal disk (228 GiB, 21-27 GiB free) is never used for VM storage.
+
+hypervisor: TODO            # "utm-qemu" or "vmware-fusion": decided by the M2 spike (reports/phase11_m2_virtualisation_feasibility.md)
+
+storage:
+  # Mount point of the dedicated external SSD. Replace <LAB_SSD> with the volume name once the drive is attached.
+  volume: /Volumes/<LAB_SSD>
+  root: /Volumes/<LAB_SSD>/cyberstage-lab        # everything below lives here
+  vms: /Volumes/<LAB_SSD>/cyberstage-lab/vms     # .utm or .vmwarevm bundles
+  images: /Volumes/<LAB_SSD>/cyberstage-lab/images   # installer ISOs, each with a recorded SHA-256
+  logs: /Volumes/<LAB_SSD>/cyberstage-lab/logs   # pulled sensor output (JSONL), read-only for the app
+  # Preconditions M3 must check before creating anything, refusing on any failure:
+  require:
+    mounted: true                 # `volume` exists and is a mount point (not a plain folder on the internal disk)
+    filesystem: apfs              # exFAT/FAT have no sparse files, so thin disks would inflate to full size
+    not_boot_volume: true         # the volume's device differs from the one holding /
+    min_free_gib: 100             # sized in the M2 report, section "Storage"
+  exclude_from: [spotlight, time_machine]   # avoid indexing and backing up multi-GB disk images
+
+network:
+  mode: host-only                 # no NAT, no bridged adapter on any lab VM
+  subnet: 10.66.0.0/24            # proposal from the architecture audit, section 8; check for collisions at M3
+
+vms:                              # audit section 7; thin-provisioned caps, not preallocated
+  - { name: range-mgr, os: ubuntu-24.04-arm64, vcpu: 2, ram_gb: 2.0, disk_cap_gb: 10, ip: 10.66.0.30 }
+  - { name: range-web, os: ubuntu-24.04-arm64, vcpu: 2, ram_gb: 2.5, disk_cap_gb: 10, ip: 10.66.0.20 }
+  - { name: range-att, os: debian-arm64-minimal, vcpu: 2, ram_gb: 1.5, disk_cap_gb: 8, ip: 10.66.0.10 }

@@ -30,7 +30,7 @@ export function modelLabel(model) {
 export function sessionRow(v, nowMs = Date.now()) {
   const active = ACTIVE.includes(v.state);
   const files = Object.entries(v.integrity?.files ?? {}).map(([name, f]) => ({
-    name, sha256: f.sha256, shaShort: shortHash(f.sha256), bytes: int(f.bytes), lines: int(f.lines),
+    name, sha256: f.sha256, shaShort: shortHash(f.sha256), bytes: int(f.bytes), lines: int(f.lines), linesN: f.lines ?? null,
     before: f.verified_before_read === true, during: f.verified_during_read === true, afterParse: f.verified_after_parse === true,
   }));
   const report = v.ingestion?.report ?? null;
@@ -46,6 +46,44 @@ export function sessionRow(v, nowMs = Date.now()) {
       dups: int(report.stats?.content_dups ?? 0),
     },
     recipe: v.recipe ?? null,
+    // S4: deduplicated alerts beside the raw lines that produced them (integrity.files[*].lines are the verified reads)
+    alertsN: v.data?.alerts ?? null, bySource: v.data?.alerts_by_source ?? null,
+    rawLines: files.some((f) => f.linesN !== null) ? files.reduce((s, f) => s + (f.linesN ?? 0), 0) : null,
+    verifiedFiles: files.filter((f) => f.before && (f.during || f.afterParse)).length,
+    expiry: expiry(v, nowMs),
+  };
+}
+
+// S4 expiry (docs/api.md: a ready or failed session expires idle_ttl_s after the last request naming it, never while a
+// timeline runs; the server leaves expires_utc null then, and while ingesting)
+export function expiry(v, nowMs = Date.now()) {
+  if (ACTIVE.includes(v.state)) return { at: MISSING, left: "set when ingestion ends", soon: false };
+  const t = Date.parse(v.expires_utc ?? "");
+  if (Number.isNaN(t)) return { at: MISSING, left: "not while a timeline runs", soon: false };
+  const s = Math.floor((t - nowMs) / 1000);
+  return { at: utc(v.expires_utc).slice(11), left: s < 60 ? (s < 0 ? "due now" : "in under a minute") : `in ${minutes(s)}`, soon: s < 600 };
+}
+const minutes = (s) => { const m = Math.floor(s / 60); return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`; };
+
+// the idle timeout, read from the server's own times (expires_utc - last_used_utc) rather than assumed
+export function idleTtl(sessions) {
+  for (const v of sessions ?? []) {
+    const d = (Date.parse(v.expires_utc ?? "") - Date.parse(v.last_used_utc ?? "")) / 1000;
+    if (d > 0) return minutes(d);
+  }
+  return null;
+}
+
+// S4 summary strip: counts from the list on screen (the tables below show the same rows)
+export function summary(list, scenarios, lost = []) {
+  const count = (xs, k) => xs.reduce((m, x) => ({ ...m, [x[k]]: (m[x[k]] ?? 0) + 1 }), {});
+  const t = list?.tombstones ?? [];
+  const rows = (scenarios?.scenarios ?? []).map(({ files }) => Object.values(files ?? {}));
+  return {
+    live: list ? list.sessions.length : null, byState: count(list?.sessions ?? [], "state"),
+    ended: list ? t.length : null, byEnd: count(t, "state"), lost: lost.length,
+    scenarios: scenarios ? rows.length : null, startable: rows.filter((f) => f.length && f.every((x) => x.present)).length,
+    ttl: idleTtl(list?.sessions),
   };
 }
 

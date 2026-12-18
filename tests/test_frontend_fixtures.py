@@ -19,7 +19,7 @@ from src.data import raw_manifest as rm
 from src.data.labels import ROOT
 from src.predict import artifacts as art
 from tests.test_backend_overlay import LABELS
-from tests.test_backend_sessions import JSON, SC, client, make_root, post, session, settings, wait
+from tests.test_backend_sessions import DECL, JSON, SC, client, make_root, post, session, settings, wait
 
 pytestmark = pytest.mark.skipif(not os.path.isfile(os.path.join(art.MODELS_DIR, "rf_recency_v1", "model.joblib")),
                                 reason="model binaries not present")
@@ -83,13 +83,13 @@ def record(tmp_path_factory):
             sid, data = s["session_id"], c.get(f"/api/v1/sessions/{s['session_id']}").json()["data"]
             k, r = get(f"/sessions/{sid}/activity?bin_s=60")
             out[k] = (r.status_code, r.json())
-            send(f"/sessions/{sid}/predictions", {"tau": math.floor(data["t_last"]) + 1})
+            send(f"/sessions/{sid}/predictions", {"tau": math.floor(data["t_last"]) + 1, "precondition": DECL})
             if s is ready:
-                send(f"/sessions/{sid}/predictions", {"tau": math.floor(data["t_first"])})
+                send(f"/sessions/{sid}/predictions", {"tau": math.floor(data["t_first"]), "precondition": DECL})
                 gate = threading.Event()
                 app.state.sessions.executor.submit(gate.wait)
                 try:
-                    timeline = send(f"/sessions/{sid}/timelines", {"taus": tau_grid(data)})
+                    timeline = send(f"/sessions/{sid}/timelines", {"taus": tau_grid(data), "precondition": DECL})
                 finally:
                     gate.set()
                 wait(c, timeline["job_id"])
@@ -230,7 +230,7 @@ def record_states(tmp_path_factory):
         return pairs + list(extra) + [(app.state.instance_id, INSTANCE)]
 
     def grid_key(data):
-        return f"POST {READY}/timelines {body_key({'taus': tau_grid(data)})}"
+        return f"POST {READY}/timelines {body_key({'taus': tau_grid(data), 'precondition': DECL})}"
 
     rec, notes = {}, {}
 
@@ -241,7 +241,7 @@ def record_states(tmp_path_factory):
     a = app_for()
     with client(a) as c:
         sid, data = ready(c)
-        jid = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data)}),
+        jid = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data), "precondition": DECL}),
                      headers=JSON).json()["job_id"]
         wait(c, jid)
     b = app_for()
@@ -256,7 +256,7 @@ def record_states(tmp_path_factory):
     e = app_for()
     with client(e) as c:
         sid, data = ready(c)
-        jid = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data)}),
+        jid = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data), "precondition": DECL}),
                      headers=JSON).json()["job_id"]
         wait(c, jid)
         store = e.state.sessions
@@ -282,17 +282,17 @@ def record_states(tmp_path_factory):
         gate = threading.Event()
         lim.state.sessions.executor.submit(gate.wait)
         try:
-            first = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data)}), headers=JSON)
-            r = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data)}), headers=JSON)
+            first = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data), "precondition": DECL}), headers=JSON)
+            r = c.post(f"/api/v1/sessions/{sid}/timelines", content=body_key({"taus": tau_grid(data), "precondition": DECL}), headers=JSON)
         finally:
             gate.set()
         wait(c, first.json()["job_id"])
         put_state("job_queue_full", REPLAY, "recorded (max_queued_jobs 1); click Run timeline",
                   {grid_key(data): (r.status_code, _norm(r.json(), ids(lim, sid)))})
-        r = c.post(f"/api/v1/sessions/{sid}/predictions", content=body_key({"tau": 0}), headers=JSON)
+        r = c.post(f"/api/v1/sessions/{sid}/predictions", content=body_key({"tau": 0, "precondition": DECL}), headers=JSON)
         put_state("invalid_input", REPLAY,
                   "paired: the 422 recorded for tau 0, served for the default cut time (the page cannot send a bad tau)",
-                  {f"POST {READY}/predictions {body_key({'tau': math.floor(data['t_last']) + 1})}":
+                  {f"POST {READY}/predictions {body_key({'tau': math.floor(data['t_last']) + 1, 'precondition': DECL})}":
                    (r.status_code, _norm(r.json(), ids(lim, sid)))})
         r = c.get("/api/v1/nope")
         put_state("programming_error", "#/model", "paired: the 404 of an unknown endpoint, served for GET /model",
@@ -310,6 +310,17 @@ def record_states(tmp_path_factory):
             store.sessions = keep
         put_state("internal_error", "#/sessions", "recorded: the session table raised during GET /sessions",
                   {"GET /sessions": (r.status_code, _norm(r.json(), ids(lim)))})
+
+    # Phase 11 R-1: the production history gate (the model's 7,200 s recency horizon) refuses the 2-minute session
+    gated = app_for(min_history_s=None)
+    with client(gated) as c:
+        sid, data = ready(c)
+        body = body_key({"tau": math.floor(data["t_last"]) + 1, "precondition": DECL})
+        r = c.post(f"/api/v1/sessions/{sid}/predictions", content=body, headers=JSON)
+        assert r.json()["result"]["status"] == "refused"
+        put_state("insufficient_history", REPLAY, "recorded with the production history gate (7,200 s): the 2-minute "
+                  "synthetic session is refused (status refused, no model call); click Predict at τ",
+                  {f"POST {READY}/predictions {body}": (r.status_code, _norm(r.json(), ids(gated, sid)))})
 
     off = app_for(evaluation_overlay=False)
     with client(off) as c:

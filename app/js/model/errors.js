@@ -26,6 +26,8 @@ const T = {
   body_too_large: ["Request rejected", null, null],
   unsupported_media_type: ["Request rejected", null, null],
   invalid_input: ["Invalid input", null, null],
+  precondition_not_declared: ["Prediction refused", "The model is only valid inside an attack step: tick the declaration that an attack step is in progress at τ, then predict.", null],
+  precondition_not_met: ["Prediction refused", "No attack step is declared in progress; the model is not an attack detector and does not predict outside attack steps.", null],
   session_limit: ["Server limit reached", "Delete a session before starting another.", "delete"],
   job_queue_full: ["Server busy", "Too many queued jobs; try again shortly.", "retry"],
   not_ready: ["Server not ready", null, "retry"],

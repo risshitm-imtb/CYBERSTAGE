@@ -114,3 +114,74 @@ export function modelScreen(d) {
   };
   return view;
 }
+
+// ---------- Phase 6 S6: values for the figures. Every number comes from GET /model (or GET /status for "loaded"). ----------
+
+// the model family's name as the model card states it (models/rf_recency_v1/MODEL_CARD.md §Model: Phase 3C candidate B)
+const FAMILY = { rf_recency_v1: "Random Forest + recency features" };
+export const modelFamily = (id) => FAMILY[id] ?? id;
+
+// the nine models as a training matrix: fold:X is fit on every scenario except X (it never saw X); the final model on
+// all of them. "loaded" is GET /status -> models.loaded (null when no status has arrived).
+export function modelSet(d, status) {
+  const scenarios = d.models.filter((m) => m.startsWith("fold:")).map((m) => m.slice(5));
+  const loaded = Array.isArray(status?.models?.loaded) ? new Set(status.models.loaded) : null;
+  return {
+    scenarios,
+    rows: d.models.map((key) => {
+      const excluded = key.startsWith("fold:") ? key.slice(5) : null;
+      return { key, label: excluded ?? "Final", excluded, loaded: loaded ? loaded.has(key) : null,
+        cells: scenarios.map((s) => (s === excluded ? "held_out" : "trained")) };
+    }),
+  };
+}
+
+// checkpoints per scenario that the reliability tables pool (source.rows_per_scenario), in the server's order
+export function coverage(rel) {
+  const s = rel.source ?? {};
+  const rows = Object.entries(s.rows_per_scenario ?? {}).map(([scenario, n]) => ({ scenario, n }));
+  return {
+    rows, total: s.rows_used, sum: rows.reduce((a, r) => a + r.n, 0), max: Math.max(0, ...rows.map((r) => r.n)),
+    fractions: (s.checkpoint_fractions ?? []).map((f) => `${Math.round(f * 100)} %`),
+    verified: { folds: s.verified_against_fold_models === true, labels: s.verified_against_labels === true },
+  };
+}
+
+// one served cell as a point for the interval plot; an empty band has no point, a missing interval no whisker
+function point(x) {
+  if (!x || !x.n) return { empty: true, n: 0 };
+  return { empty: false, acc: x.accuracy, lo: x.ci95?.[0] ?? null, hi: x.ci95?.[1] ?? null, n: x.n, correct: x.correct,
+    scenarios: x.scenarios_with_data, small: !!x.small_sample };
+}
+
+// accuracy with its 95 % interval per vote-share band, for one table and one target
+export function bandPoints(rel, key, target) {
+  return rel.method.bands.map((b) => ({ ...point(rel.tables[key]?.targets?.[target]?.[b.name]), id: b.name,
+    label: cap(b.name), range: bandRange(b) }));
+}
+
+// the same band across the nine tables: Final pools every scenario; fold:X pools the scenarios other than X, so each row
+// shows the pooled accuracy with X's checkpoints left out (a sensitivity view, not fold model X's own test score)
+export function foldPoints(rel, keys, target, band) {
+  return keys.map((k) => ({ ...point(rel.tables[k]?.targets?.[target]?.[band]), id: k,
+    label: k === "final" ? `All ${rel.tables[k].scenarios.length}` : `Without ${k.slice(5)}` }));
+}
+
+// research metrics the API does not serve: where the repository documents them (no values here, by design)
+export function notServed(d) {
+  const card = d.model_card ?? "models/rf_recency_v1/MODEL_CARD.md", nested = "reports/phase3c_nested_validation.md";
+  return [
+    { metric: "Macro-F1", what: "Next action, pooled over the held-out scenarios at each checkpoint, with 95 % intervals",
+      docs: [[card, "Expected performance"], [nested, "§4.1 Next action"]] },
+    { metric: "Balanced accuracy", what: "Next action, nested model and the original feature set",
+      docs: [[nested, "§4.2 Balanced accuracy and accuracy"]] },
+    { metric: "Stage-level macro-F1", what: "Next semantic stage, the secondary target",
+      docs: [[nested, "§4.4 Secondary target: next semantic stage"]] },
+    { metric: "Per-class results", what: "Precision, recall and F1 for each next-action class",
+      docs: [[nested, "§4.3 Per-class precision / recall / F1"]] },
+    { metric: "Per-scenario results", what: "Each held-out scenario's score at each checkpoint",
+      docs: [[nested, "§3 Outer-fold results of the selected model"], ["reports/phase3b_robustness.md", "§2.4 Per-scenario macro-F1"]] },
+    { metric: "Robustness", what: "Missing, delayed and noisy observations; feature ablation; bin size",
+      docs: [["reports/phase3d_robustness.md", "§2 Main results"], ["reports/phase3b_robustness.md", "§2 Ablation, §3 Bin size"]] },
+  ];
+}

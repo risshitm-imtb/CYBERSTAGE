@@ -94,6 +94,9 @@ export const createSession = (recipe) => request("POST", "/sessions", recipe);
 export const deleteSession = (sid) => request("DELETE", `/sessions/${encodeURIComponent(sid)}`);
 export const getJob = (jid) => request("GET", `/jobs/${encodeURIComponent(jid)}`);
 export const getActivity = (sid, binS) => request("GET", `/sessions/${encodeURIComponent(sid)}/activity?bin_s=${binS}`);
-export const predict = (sid, tau) => request("POST", `/sessions/${encodeURIComponent(sid)}/predictions`, { tau });
-export const startTimeline = (sid, taus) => request("POST", `/sessions/${encodeURIComponent(sid)}/timelines`, { taus });
+// Phase 11 R-1: the analyst's declaration that an attack step is in progress (components/declare.js); the server refuses
+// a prediction without it. Call these only after the analyst has ticked the declaration on screen.
+export const DECLARATION = Object.freeze({ attack_step_in_progress: true, declared_by: "analyst" });
+export const predict = (sid, tau) => request("POST", `/sessions/${encodeURIComponent(sid)}/predictions`, { tau, precondition: DECLARATION });
+export const startTimeline = (sid, taus) => request("POST", `/sessions/${encodeURIComponent(sid)}/timelines`, { taus, precondition: DECLARATION });
 export const getReference = (scenario) => request("GET", `/reference/${encodeURIComponent(scenario)}`);

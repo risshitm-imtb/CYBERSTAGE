@@ -126,13 +126,15 @@ time and detector, and returns no IPs, alert types or rows.
 
 ```jsonc
 // POST /api/v1/sessions/{sid}/predictions
-{ "tau": 1642996000.0 }                       // optional; null/absent = just after the last alert
+{ "tau": 1642996000.0,                        // optional; null/absent = just after the last alert
+  "precondition": { "attack_step_in_progress": true, "declared_by": "analyst" } }   // required (Phase 11, R-1)
 
 // 200 response (the same object is each item of a timeline result)
 { "request_id": "…", "session_id": "…", "scenario": "russellmitchell",
   "model_selection": { "key": "fold:russellmitchell", "selection": "held_out", "in_sample": false },
   "inputs": { "replay": "read_once", "adapter_on_error": "raise", "adapter_rejected_total": 0,
               "manifest_sha256": "…", "files_sha256": { … } },
+  "precondition_declaration": { "attack_step_in_progress": true, "declared_by": "analyst" },
   "result": { … },                            // Predictor.predict(...).to_dict(), unchanged (see below)
   "backend_warnings": [ { "code": "backend.…", "message": "…" } ] }
 ```
@@ -140,7 +142,7 @@ time and detector, and returns no IPs, alert types or rows.
 **The `result` object** is the frozen Stage 4.4 predictor's own output (`src/predict/predictor.py`):
 - `model`: `model_id`, `model`, `held_out_scenario`, `trained_on_scenarios`, `training_commit`;
 - `tau_utc`, `tau_epoch`, `precondition`;
-- `status`: `ok` | `abstained`;
+- `status`: `ok` | `abstained` | `refused` (backend history gate; see *History gate*);
 - `prediction`: `{next_action, next_stage}`;
 - `distribution`: per target, a list of `{class, vote_share}` sorted by vote share;
 - `confidence`: per target `{top_vote_share, margin_to_second}`, plus `note` and `heldout_reliability` (see
@@ -149,13 +151,29 @@ time and detector, and returns no IPs, alert types or rows.
 - `warnings`;
 - `consistency`.
 
+**Precondition (Phase 11, R-1).** The model is valid only while an attack step is in progress; it is not an attack
+detector. Labels are never read at prediction time, so every prediction and timeline request must declare the
+precondition as `{"attack_step_in_progress": true, "declared_by": "analyst" | "orchestrator"}`. The declaration is
+echoed in `precondition_declaration` and recorded in the audit log. Without it the request is refused with
+`precondition_not_declared` (422); with `attack_step_in_progress: false` it is refused with `precondition_not_met`
+(422); a malformed declaration is `invalid_request` (400). The model is not called in any of these cases. The service
+enforces that the precondition was declared; it cannot verify that the declaration is true.
+
+**History gate (Phase 11, R-1).** If the alerts before τ span less than the model's recency horizon (7200 s), the
+result is `status: "refused"`, returned as **200**, with `prediction`, `distribution`, `confidence` and `consistency`
+null, `evidence: {alerts_before_tau, history_span_s, required_history_s, ignored_future_alerts}` and the warning
+`backend.insufficient_history`. The model is not called. The decision uses only alerts before τ. In a timeline a
+refused τ is one refused envelope; the job still completes. All 186 evaluation checkpoints have at least 270,895 s of
+history, so none is refused.
+
 **Causality.** Only alerts before τ are used. Later alerts in the session are counted in
 `evidence.ignored_future_alerts` and change nothing else.
 
 **Abstention.** If there are no alerts before τ, the result is `status: "abstained"`, returned as **200**.
 
 **Timelines.**
-- **Request:** `{"taus": [τ1, τ2, …]}` with 1–500 items, none of them null.
+- **Request:** `{"taus": [τ1, τ2, …], "precondition": {…}}` with 1–500 items, none of them null; the declaration
+  is required as for a single prediction.
 - **Response:** 202 with a job. Poll `GET /jobs/{jid}`.
 - **Result:** `{"predictions": [envelope, …]}` in request order. Each envelope is identical to the single
   prediction at the same τ.
@@ -238,6 +256,8 @@ Design: `reports/stage4_7_reliability_design.md`.
 | `body_too_large` | 413 | Body over `max_body_bytes` (64 KiB) |
 | `unsupported_media_type` | 415 | POST body not `application/json` |
 | `invalid_input` | 422 | The predictor rejected τ (e.g. timezone-naive, epoch milliseconds, out of range) |
+| `precondition_not_declared` | 422 | A prediction or timeline request without `precondition` (the model is not called) |
+| `precondition_not_met` | 422 | `precondition.attack_step_in_progress` is false (the model is not called) |
 | `session_limit` | 429 | `max_sessions` live sessions already exist |
 | `job_queue_full` | 429 | `max_queued_jobs` jobs already queued |
 | `not_ready` | 503 | Models or raw-data manifest failed verification, or the server is shutting down |
@@ -286,6 +306,12 @@ These are added by the backend in `backend_warnings` and never change `result`:
 | `backend.in_sample_model` | The session uses the final model, which was trained on this scenario |
 | `backend.adapter_records_skipped` | Malformed raw records were skipped at ingestion (`on_error: "skip"`) |
 | `backend.tau_outside_ingested_range` | τ ≤ the first alert, or more than the 3600 s cap after the last one (informational) |
+
+This one is added by the backend to `result.warnings` of a `refused` result (the predictor never produces it):
+
+| Code | Meaning |
+|---|---|
+| `backend.insufficient_history` | Less than 7200 s of alerts before τ: refused, no model call |
 
 ## Audit and reproducibility
 

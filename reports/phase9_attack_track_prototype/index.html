@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CyberStage · Attack Track prototype</title>
+<link rel="stylesheet" href="proto.css">
+<script>
+  // theme before first paint: ?theme= wins, then the saved choice, then dark
+  (function () { var q = new URLSearchParams(location.search).get("theme"), t = null; try { t = localStorage.getItem("p9-theme"); } catch (e) {}
+    document.documentElement.dataset.theme = q || t || "dark"; })();
+</script>
+</head>
+<body>
+<script>document.body.dataset.theme = document.documentElement.dataset.theme;</script>
+<canvas id="globe" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="sim-frame" id="simframe" aria-hidden="true" hidden></div>
+<nav class="rail glass" id="rail" aria-label="Primary"></nav>
+<div class="sheet glass" id="sheet" role="menu" aria-label="All destinations"></div>
+<main id="stage" tabindex="-1"></main>
+<nav class="chapters glass" id="chapters" aria-label="Command Center chapters" hidden></nav>
+<details class="gkey glass">
+  <summary><i aria-hidden="true"></i>What the globe shows</summary>
+  <p><b>Lit side</b>: the share of the attack before τ, the part the model has seen. <b>Violet pulse</b>: a prediction arrived. <b>Amber or red flare</b>: a simulated rule matched.</p>
+  <p>Rotation, dots and rim are decoration. No point is a place, a host or an attack.</p>
+</details>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+<script src="data/research-data.js"></script>
+<script src="data/sim-data.js"></script>
+<script src="globe.js"></script>
+<script src="track.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -139,16 +139,46 @@ def activity_request(query_items):
     return int(v)
 
 
+# Phase 11 M0 (R-1): the model is valid only while an attack step is in progress, and nothing in the alert stream can
+# establish that without labels (which are never read here). Every prediction request must therefore DECLARE the
+# precondition and who declares it; the declaration is recorded with the prediction. The service enforces that it was
+# declared and is true as declared; it cannot verify the declaration itself.
+DECLARERS = ("analyst", "orchestrator")
+PRECONDITION_KEYS = {"attack_step_in_progress", "declared_by"}
+
+
+def _precondition(obj):
+    if "precondition" not in obj:
+        raise RequestError(422, "precondition_not_declared",
+                           "the model is valid only while an attack step is in progress; declare it with "
+                           "precondition {attack_step_in_progress: true, declared_by: 'analyst'|'orchestrator'}")
+    d = obj["precondition"]
+    if not isinstance(d, dict):
+        raise _bad("precondition must be an object")
+    _keys(d, PRECONDITION_KEYS, "precondition")
+    if type(d.get("attack_step_in_progress")) is not bool:
+        raise _bad("precondition.attack_step_in_progress must be true or false")
+    if d.get("declared_by") not in DECLARERS:
+        raise _bad(f"precondition.declared_by must be one of {list(DECLARERS)}")
+    if not d["attack_step_in_progress"]:
+        raise RequestError(422, "precondition_not_met",
+                           "no attack step is declared in progress: the model is not an attack detector and makes no "
+                           "prediction outside attack steps")
+    return {"attack_step_in_progress": True, "declared_by": d["declared_by"]}
+
+
 def prediction_request(obj):
-    """POST /sessions/{sid}/predictions body -> tau (None = the predictor's default, just after the last alert)."""
-    _keys(obj, {"tau"}, "prediction request")
-    return _tau(obj.get("tau"), "tau", allow_null=True)
+    """POST /sessions/{sid}/predictions body -> (tau, precondition declaration); tau None = the predictor's default,
+    just after the last alert."""
+    _keys(obj, {"tau", "precondition"}, "prediction request")
+    tau = _tau(obj.get("tau"), "tau", allow_null=True)
+    return tau, _precondition(obj)
 
 
 def timeline_request(obj, max_taus):
-    """POST /sessions/{sid}/timelines body -> list of 1..max_taus cut times, in request order."""
-    _keys(obj, {"taus"}, "timeline request")
+    """POST /sessions/{sid}/timelines body -> (list of 1..max_taus cut times in request order, declaration)."""
+    _keys(obj, {"taus", "precondition"}, "timeline request")
     taus = obj.get("taus")
     if not isinstance(taus, list) or not 1 <= len(taus) <= max_taus:
         raise _bad(f"taus must be a list of 1 to {max_taus} cut times")
-    return [_tau(v, f"taus[{i}]", allow_null=False) for i, v in enumerate(taus)]
+    return [_tau(v, f"taus[{i}]", allow_null=False) for i, v in enumerate(taus)], _precondition(obj)

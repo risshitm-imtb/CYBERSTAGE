@@ -1,163 +1,279 @@
-/* Phase 5.0 theme (reports/phase5_implementation_plan.md §2–§7). Was styles/tokens.css (Stage 4.8 tokens).
-   Loaded after vendor/app.css, overriding its defaults; app.css follows. Three layers: primitives (raw palette, never
-   used by components), semantic tokens per theme (every Stage 4.8 name kept), and the glass / ambient / motion rules.
-   Every gradient, backdrop-filter, box-shadow highlight and looping animation of the app lives in this file only and carries
-   "taste-skill-ignore: Phase 5 approved (D1)". The dark block and its no-JS copy must stay identical (app/test/theme.test.mjs). */
+/* Phase 6 S2 theme (reports/phase6_s1_redesign_plan.md §7). Loaded after vendor/app.css, overriding its defaults;
+   components.css and app.css follow. Three layers: primitives (raw scales, never colours), semantic tokens per theme
+   (every earlier name kept, so screens not yet redesigned keep working), and the glass / elevation / ambient / motion
+   rules. Every gradient, backdrop-filter, box-shadow and looping animation of the app lives in this file only and carries
+   an approval note ("Phase 5 approved (D1)", "Phase 6 approved (G6)", "Phase 7 approved (J1)", "Phase 8 approved (K1)", "Phase 9 approved (L1)", "Phase 10 approved (P10)" or "Phase 10.1 approved (P101)"). The dark block and its no-JS copy must stay
+   identical (app/test/theme.test.mjs). */
 @font-face { font-family: "Geist"; src: url("../fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("../fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }  /* taste-skill-ignore: the sheet's second face, for ids and hashes only */
 
 /* ---------- primitives ---------- */
 :root {
-  --slate-0: #ffffff; --slate-25: #f6f8fb; --slate-50: #eef2f8; --slate-75: #e9edf3; --slate-100: #dde3ec; --slate-150: #c9d1dd;
-  --slate-400: #828c9e; --slate-500: #6b7587; --slate-600: #485162; --slate-750: #3a4659; --slate-800: #1b2230;
-  --slate-825: #2a3550; --slate-850: #1e2636; --slate-875: #1b2538; --slate-900: #151d2e; --slate-925: #172032; --slate-950: #0e1524;
-  --slate-975: #0b0f17; --slate-990: #05070d; --slate-dark-ink: #f3f6fb; --slate-dark-muted: #a3adbd; --slate-dark-chart: #d7deea;
-  --blue-600: #0a5cff; --blue-400: #4d8dff;
-  /* ambient field colours, as rgb triplets so each theme sets its own alpha: electric blue, cyan, deep blue */
-  --amb-blue: 10 92 255; --amb-blue-lit: 77 141 255; --amb-cyan: 24 178 222; --amb-deep: 36 72 214;
+  /* ambient light colours, as rgb triplets so each theme sets its own alpha: electric blue, cyan, deep blue, violet (Phase 7) */
+  --amb-blue: 10 92 255; --amb-blue-lit: 77 141 255; --amb-cyan: 24 178 222; --amb-deep: 36 72 214; --amb-violet: 124 92 255;
 
-  --font: "Geist", system-ui, sans-serif;
-  --mono: "Geist Mono", ui-monospace, monospace;   /* taste-skill-ignore: ids and hashes only (design §19) */
-  /* radii (5.1 plan §3.1, D-P2): soft cards, capsule controls, one inner radius for pills inside tracks and the tooltip */
-  --radius-card: 16px; --radius-control: 999px; --radius-inner: 10px; --row-height: 44px;
-  --panel-bg: var(--glass-panel-tint);   /* the panel tier (5.1 plan §3.2); the fallbacks below swap it for an opaque surface */
-  --gap: 12px; --pad: 24px; --card-pad: 24px; --control-height: 36px;
-  --fs-title: 24px; --fs-section: 16px; --fs-kpi: 30px; --fs-body: 14px; --fs-small: 12px;
-  --column: 1152px;          /* 12 x 85 + 11 x 12 = 1152 */
-  --bar: 48px;
-  /* motion (plan §7.1): the vendor's --t-press / --t-hover / --t-ui / --ease-out are kept */
-  --t-enter: 260ms;
-  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.1);
-  --glass-blur: 20px; --glass-sat: 160%;
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", monospace;   /* taste-skill-ignore: ids, hashes, τ only (design §19) */
+  /* type scale (plan §7.3): weights 400 / 500 / 600 only */
+  --fs-title: 22px; --fs-section: 15px; --fs-kpi: 26px; --fs-body: 14px; --fs-small: 12px; --fs-overline: 12.5px;
+  /* radii (plan §7.4, G7): panels 12, controls 8, chips and inner pills 6; status pills stay capsules (vendor .pill) */
+  --radius-card: 12px; --radius-control: 8px; --radius-inner: 6px; --row-height: 44px;
+  --panel-bg: var(--surface);   /* E1: data panels are solid, never glass (plan §7.5) */
+  --gap: 16px; --pad: 32px; --card-pad: 20px; --control-height: 32px;
+  --content-max: 1440px;
+  --rail-w: 272px; --rail-inset: 12px; --rail-h: 60px;   /* Phase 10.2: the expanded rail (64px collapsed, app.css); on phones a top bar of --rail-h */
+  /* motion (plan §7.7): no overshoot; the vendor's --t-press / --t-hover / --t-ui / --ease-out are re-set here */
+  --t-press: 120ms; --t-hover: 140ms; --t-ui: 200ms;
+  --t-micro: 140ms; --t-std: 200ms; --t-panel: 260ms; --t-modal: 220ms; --t-nav: 180ms; --t-enter: var(--t-nav);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); --ease-std: cubic-bezier(0.2, 0, 0.2, 1);
+  --glass-blur: 12px; --glass-sat: 120%;   /* Phase 11 M1: subtler glass (was 18px, 150%) */
+  /* Phase 8 signal colours: one meaning each, resolved per theme. system = navigation, selection, ordinary activity;
+     suspicious = a rule match to look at; threat = a critical (simulated) rule match; model = ML output; healthy = verified */
+  --sig-system: var(--accent); --sig-suspicious: var(--warning); --sig-threat: var(--negative); --sig-model: var(--violet); --sig-healthy: var(--positive);
 }
 
-/* ---------- semantic: light (also the default) ---------- */
+/* ---------- semantic: light (also the default): soft neutral ground, white surfaces, hairlines and quiet shadows ---------- */
 :root, :root[data-theme="light"] {
   color-scheme: light;
-  --ground: var(--slate-50); --surface: var(--slate-0); --raised: var(--slate-25); --active: var(--slate-75);
-  --border: var(--slate-100); --rule: var(--slate-75); --control: var(--slate-150);
-  --text: var(--slate-975); --muted: var(--slate-600); --faint: var(--slate-600);
-  --hue: var(--blue-600); --accent: var(--blue-600); --primary: var(--slate-975); --primary-ink: var(--slate-0);
-  --positive: #2e7d32; --negative: #c4242a; --warning: #92400e;
-  --chart-1: var(--slate-800); --chart-2: var(--slate-400); --chart-3: var(--blue-600); --chart-muted: var(--slate-150);
-  --grid: var(--slate-100); --chart-span: 0.06; --axis-ink: var(--slate-600); --on-ink: var(--slate-0);
+  --ground: #f3f5f9; --ground-2: #fbfcfe; --surface: #ffffff; --raised: #f6f8fb; --active: #e9eef5;
+  --border: #e1e6ee; --border-strong: #cdd5e0; --rule: #edf0f5; --control: #cdd5e0;
+  --text: #0b1220; --muted: #475467; --faint: #525e70;
+  --hue: #0866b8; --accent: #0866b8; --accent-hover: #05589f; --accent-ink: #ffffff; --cyan: #0a7194;
+  --ice: #2f5f8f; --violet: #5b43c9; --violet-soft: rgb(91 67 201 / 0.09); --accent-soft: rgb(8 102 184 / 0.08); --accent-line: rgb(8 102 184 / 0.34);
+  --primary: #0b1220; --primary-ink: #ffffff;
+  --positive: #1e7f4f; --negative: #c4242a; --warning: #92400e;
+  --chart-1: #1b2230; --chart-2: #828c9e; --chart-3: #0866b8; --chart-muted: #c9d1dd;
+  --grid: #e4e9f0; --chart-span: 0.06; --axis-ink: #475467; --on-ink: #ffffff;
+  --series-wazuh: #0a5cff; --series-aminer: #b8329a; /* S3 detector series, validated (dataviz validate_palette) */
+  --series-suricata: #6b7588; /* S5: neutral on purpose (no third hue clears the status inks); lane order Suricata, Wazuh, AMiner keeps it beside blue only; validated */
   --pill-positive-bg: #dcfae5; --pill-positive-ink: #04250e;
   --pill-negative-bg: #ffedea; --pill-negative-ink: #831c1e;
   --pill-warning-bg: #fffbeb; --pill-warning-ink: #92400e;
-  --pill-neutral-bg: #eeeeee; --pill-neutral-ink: #3d3d3d;
+  --pill-neutral-bg: #edf0f5; --pill-neutral-ink: #344054;
   --notice-border: #fde68a;
-  --glass-tint: rgb(255 255 255 / 0.72); --glass-panel-tint: rgb(255 255 255 / 0.82);
-  --glass-border: rgb(11 15 23 / 0.08); --glass-highlight: rgb(255 255 255 / 0.6);
-  --amb-1: rgb(var(--amb-blue) / 0.12); --amb-2: rgb(var(--amb-cyan) / 0.10); --amb-3: rgb(var(--amb-deep) / 0.09);
-  --accent-hover: #004fe0; --accent-ink: var(--slate-0); --control-strong: var(--slate-400); --skeleton: var(--slate-150);
-  --scrim: rgb(11 15 23 / 0.32); --elev-overlay: 0 12px 32px rgb(11 15 23 / 0.16);
+  --glass-tint: rgb(255 255 255 / 0.86); --glass-panel-tint: rgb(255 255 255 / 0.92);
+  --glass-border: rgb(15 23 42 / 0.08); --glass-highlight: rgb(255 255 255 / 0.7);
+  --amb-1: rgb(var(--amb-cyan) / 0.06); --amb-2: rgb(var(--amb-violet) / 0.05); --amb-3: rgb(var(--amb-deep) / 0.05);
+  --control-strong: #7d879a; --skeleton: #dde3ec;
+  --scrim: rgb(15 23 42 / 0.32);
+  --elev-panel: 0 1px 2px rgb(15 23 42 / 0.05); --elev-overlay: 0 12px 32px rgb(15 23 42 / 0.14); --elev-dialog: 0 24px 56px rgb(15 23 42 / 0.2);
 }
 
-/* ---------- semantic: dark ---------- */
+/* ---------- semantic: dark (primary): graphite ground, elevation by lightness, one electric-blue accent ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: var(--slate-990); --surface: var(--slate-950); --raised: var(--slate-900); --active: var(--slate-875);
-  --border: var(--slate-850); --rule: var(--slate-925); --control: var(--slate-750);
-  --text: var(--slate-dark-ink); --muted: var(--slate-dark-muted); --faint: var(--slate-dark-muted);
-  --hue: var(--blue-400); --accent: var(--blue-400); --primary: var(--slate-dark-ink); --primary-ink: var(--slate-990);
-  --positive: #3fc07a; --negative: #ff6b81; --warning: #f2b34c;
-  --chart-1: var(--slate-dark-chart); --chart-2: var(--slate-500); --chart-3: var(--blue-400); --chart-muted: var(--slate-750);
-  --grid: var(--slate-850); --chart-span: 0.12; --axis-ink: var(--slate-dark-muted); --on-ink: var(--slate-990);
-  --pill-positive-bg: #12291c; --pill-positive-ink: #3fc07a;
-  --pill-negative-bg: #2e1620; --pill-negative-ink: #ff6b81;
+  --ground: #050608; --ground-2: #090a0d; --surface: #0f1115; --raised: #16191e; --active: #1e2228;
+  --border: rgb(214 222 232 / 0.09); --border-strong: rgb(214 222 232 / 0.17); --rule: rgb(214 222 232 / 0.06); --control: rgb(200 212 228 / 0.18);
+  --text: #eef1f6; --muted: #a2abb8; --faint: #97a1ae;
+  --hue: #3cc8ee; --accent: #3cc8ee; --accent-hover: #6ad6f3; --accent-ink: #03141b; --cyan: #3cc8ee;
+  --ice: #b4dcff; --violet: #a993ff; --violet-soft: rgb(169 147 255 / 0.14); --accent-soft: rgb(60 200 238 / 0.12); --accent-line: rgb(60 200 238 / 0.42);
+  --primary: #eef1f6; --primary-ink: #07090d;
+  --positive: #34c38f; --negative: #f0566b; --warning: #f2b34c;
+  --chart-1: #d9dee6; --chart-2: #6a7483; --chart-3: #3cc8ee; --chart-muted: #2d343f;
+  --grid: #1e242d; --chart-span: 0.12; --axis-ink: #a2abb8; --on-ink: #07090d;
+  --series-wazuh: #4d8dff; --series-aminer: #d468b8; /* S3 detector series, validated (dataviz validate_palette) */
+  --series-suricata: #8f9bad; /* S5, see light */
+  --pill-positive-bg: #10291f; --pill-positive-ink: #34c38f;
+  --pill-negative-bg: #2e151c; --pill-negative-ink: #f0566b;
   --pill-warning-bg: #2b2212; --pill-warning-ink: #f2b34c;
-  --pill-neutral-bg: #1b2538; --pill-neutral-ink: #e2e8f2;
+  --pill-neutral-bg: #222832; --pill-neutral-ink: #dde3ec;
   --notice-border: #5c4a1c;
-  --glass-tint: rgb(14 21 36 / 0.64); --glass-panel-tint: rgb(14 21 36 / 0.76);
-  --glass-border: rgb(255 255 255 / 0.10); --glass-highlight: rgb(255 255 255 / 0.06);
-  --amb-1: rgb(var(--amb-blue-lit) / 0.24); --amb-2: rgb(var(--amb-cyan) / 0.14); --amb-3: rgb(var(--amb-deep) / 0.20);
-  --accent-hover: #6ea2ff; --accent-ink: var(--slate-990); --control-strong: var(--slate-500); --skeleton: var(--slate-825);
-  --scrim: rgb(0 0 0 / 0.56); --elev-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+  --glass-tint: rgb(8 9 12 / 0.8); --glass-panel-tint: rgb(20 23 28 / 0.86);
+  --glass-border: rgb(200 212 228 / 0.13); --glass-highlight: rgb(255 255 255 / 0.045);
+  --amb-1: rgb(var(--amb-cyan) / 0.07); --amb-2: rgb(var(--amb-violet) / 0.07); --amb-3: rgb(var(--amb-deep) / 0.09);
+  --control-strong: #6a7483; --skeleton: #2b323e;
+  --scrim: rgb(3 6 10 / 0.6);
+  --elev-panel: 0 1px 2px rgb(0 0 0 / 0.25); --elev-overlay: 0 16px 40px rgb(0 0 0 / 0.45); --elev-dialog: 0 24px 64px rgb(0 0 0 / 0.55);
 }
 
 /* ---------- no-JS fallback: a copy of the dark block, used only when js/theme-init.js did not run ---------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --ground: var(--slate-990); --surface: var(--slate-950); --raised: var(--slate-900); --active: var(--slate-875);
-    --border: var(--slate-850); --rule: var(--slate-925); --control: var(--slate-750);
-    --text: var(--slate-dark-ink); --muted: var(--slate-dark-muted); --faint: var(--slate-dark-muted);
-    --hue: var(--blue-400); --accent: var(--blue-400); --primary: var(--slate-dark-ink); --primary-ink: var(--slate-990);
-    --positive: #3fc07a; --negative: #ff6b81; --warning: #f2b34c;
-    --chart-1: var(--slate-dark-chart); --chart-2: var(--slate-500); --chart-3: var(--blue-400); --chart-muted: var(--slate-750);
-    --grid: var(--slate-850); --chart-span: 0.12; --axis-ink: var(--slate-dark-muted); --on-ink: var(--slate-990);
-    --pill-positive-bg: #12291c; --pill-positive-ink: #3fc07a;
-    --pill-negative-bg: #2e1620; --pill-negative-ink: #ff6b81;
+    --ground: #050608; --ground-2: #090a0d; --surface: #0f1115; --raised: #16191e; --active: #1e2228;
+    --border: rgb(214 222 232 / 0.09); --border-strong: rgb(214 222 232 / 0.17); --rule: rgb(214 222 232 / 0.06); --control: rgb(200 212 228 / 0.18);
+    --text: #eef1f6; --muted: #a2abb8; --faint: #97a1ae;
+    --hue: #3cc8ee; --accent: #3cc8ee; --accent-hover: #6ad6f3; --accent-ink: #03141b; --cyan: #3cc8ee;
+    --ice: #b4dcff; --violet: #a993ff; --violet-soft: rgb(169 147 255 / 0.14); --accent-soft: rgb(60 200 238 / 0.12); --accent-line: rgb(60 200 238 / 0.42);
+    --primary: #eef1f6; --primary-ink: #07090d;
+    --positive: #34c38f; --negative: #f0566b; --warning: #f2b34c;
+    --chart-1: #d9dee6; --chart-2: #6a7483; --chart-3: #3cc8ee; --chart-muted: #2d343f;
+    --grid: #1e242d; --chart-span: 0.12; --axis-ink: #a2abb8; --on-ink: #07090d;
+    --series-wazuh: #4d8dff; --series-aminer: #d468b8; /* S3 detector series, validated (dataviz validate_palette) */
+    --series-suricata: #8f9bad; /* S5, see light */
+    --pill-positive-bg: #10291f; --pill-positive-ink: #34c38f;
+    --pill-negative-bg: #2e151c; --pill-negative-ink: #f0566b;
     --pill-warning-bg: #2b2212; --pill-warning-ink: #f2b34c;
-    --pill-neutral-bg: #1b2538; --pill-neutral-ink: #e2e8f2;
+    --pill-neutral-bg: #222832; --pill-neutral-ink: #dde3ec;
     --notice-border: #5c4a1c;
-    --glass-tint: rgb(14 21 36 / 0.64); --glass-panel-tint: rgb(14 21 36 / 0.76);
-    --glass-border: rgb(255 255 255 / 0.10); --glass-highlight: rgb(255 255 255 / 0.06);
-    --amb-1: rgb(var(--amb-blue-lit) / 0.24); --amb-2: rgb(var(--amb-cyan) / 0.14); --amb-3: rgb(var(--amb-deep) / 0.20);
-    --accent-hover: #6ea2ff; --accent-ink: var(--slate-990); --control-strong: var(--slate-500); --skeleton: var(--slate-825);
-    --scrim: rgb(0 0 0 / 0.56); --elev-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+    --glass-tint: rgb(8 9 12 / 0.8); --glass-panel-tint: rgb(20 23 28 / 0.86);
+    --glass-border: rgb(200 212 228 / 0.13); --glass-highlight: rgb(255 255 255 / 0.045);
+    --amb-1: rgb(var(--amb-cyan) / 0.07); --amb-2: rgb(var(--amb-violet) / 0.07); --amb-3: rgb(var(--amb-deep) / 0.09);
+    --control-strong: #6a7483; --skeleton: #2b323e;
+    --scrim: rgb(3 6 10 / 0.6);
+    --elev-panel: 0 1px 2px rgb(0 0 0 / 0.25); --elev-overlay: 0 16px 40px rgb(0 0 0 / 0.45); --elev-dialog: 0 24px 64px rgb(0 0 0 / 0.55);
   }
 }
 
-/* a theme switch is instant: no transition runs while it applies (plan §4), except the theme control's own pill */
+/* a theme switch is instant: no transition runs while it applies (plan §4) */
 html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
-html.theme-switching .theme-ctl::before { transition: transform var(--t-ui) var(--ease-spring) !important; }
 
-/* ---------- glass (plan §5): "glass frames, solid content". The blur sits on ::before, so the element itself does not
-   become a containing block for fixed descendants (the phone sheet inside the bar). Needs a positioned element. ---------- */
-.glass-chrome, .menu.open { isolation: isolate; }
-.glass-chrome::before, .menu.open::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));  /* taste-skill-ignore: Phase 5 approved (D1), chrome glass */
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));          /* taste-skill-ignore: Phase 5 approved (D1), chrome glass */
-  box-shadow: inset 0 1px 0 var(--glass-highlight);                             /* taste-skill-ignore: Phase 5 approved (D1), glass top highlight */
+/* ---------- glass and elevation (plan §7.5, §7.6). E1 data panels are solid. E3 chrome: the header, the only bar content
+   scrolls under; the blur sits on ::before so the header does not become a containing block for fixed descendants (the
+   theme menu's list). E4/E5 dense glass: open menus and dialogs. The navigation drawer and tooltips stay solid: blurred
+   tables behind a long drawer read as noise (S2 review). ---------- */
+/* Phase 7 final verification: the dialog keeps the glass tint but no backdrop-filter. A backdrop-filter makes an element
+   the containing block of its position: fixed descendants, so a menu opened inside a dialog (Sessions → Start session →
+   Scenario) was placed against the dialog and clipped by its overflow: none of its options could be seen or clicked.
+   Without the blur a translucent tint lets the page's text show through, so the dialog is solid. */
+.dialog { background: var(--surface); }
+.menu-list {
+  background: var(--glass-panel-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));  /* taste-skill-ignore: Phase 6 approved (G6), overlay glass */
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));          /* taste-skill-ignore: Phase 6 approved (G6), overlay glass */
 }
-/* the phone menu sheet lies over page text, so it takes the denser panel tint */
-.menu.open::before { background: var(--glass-panel-tint); }
-/* panel tier (5.1 plan §3.2, D-P1): the panel tint with no blur -- behind a panel there is only the soft ambient field, and
-   no content scrolls under it. Fill, border and radius are in components.css; only the highlight is a D1 line. */
-.panel { box-shadow: inset 0 1px 0 var(--glass-highlight); }   /* taste-skill-ignore: Phase 5 approved (D1), panel top highlight */
-/* overlays (5.1 plan §3.7, §3.9) are the only elements with a drop shadow; both are solid surfaces */
-.dialog, .tip-b { box-shadow: var(--elev-overlay); }   /* taste-skill-ignore: Phase 5 approved (D1), overlay elevation */
+.panel, .kpis { box-shadow: var(--elev-panel), inset 0 1px 0 var(--glass-highlight); }   /* taste-skill-ignore: Phase 6 approved (G6), E1 hairline elevation; KPI strips added in S7 (user brief §5, surface hierarchy) */
+.menu-list, .tip-b, .ov-tip, .tl-tip { box-shadow: var(--elev-overlay); }                           /* taste-skill-ignore: Phase 6 approved (G6), E4 overlay elevation */
+.dialog { box-shadow: var(--elev-dialog); }                           /* taste-skill-ignore: Phase 6 approved (G6), E5 elevation */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {   /* taste-skill-ignore: Phase 5 approved (D1), feature test for the opaque fallback */
-  .glass-chrome::before, .menu.open::before { background: var(--surface); }
+  .menu-list, .dialog { background: var(--surface); }
 }
 
-/* ---------- ambient background (plan §6): three soft fields, transform-only drift; --scroll is written by js/ambient.js ---------- */
-.ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
-.ambient i { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform;
-             translate: 0 calc(var(--scroll, 0) * -40px); }
-.ambient .f1 { left: -22vmax; top: -30vmax; animation: drift-1 53s ease-in-out infinite alternate;  /* taste-skill-ignore: Phase 5 approved (D1), ambient drift */
-               background: radial-gradient(closest-side, var(--amb-1), transparent);              /* taste-skill-ignore: Phase 5 approved (D1), ambient field */
-               opacity: calc(1 - var(--scroll, 0) * 0.35); }
-.ambient .f2 { right: -26vmax; top: 8vh; animation: drift-2 67s ease-in-out infinite alternate;    /* taste-skill-ignore: Phase 5 approved (D1), ambient drift */
-               background: radial-gradient(closest-side, var(--amb-2), transparent); }            /* taste-skill-ignore: Phase 5 approved (D1), ambient field */
-.ambient .f3 { left: 10vw; bottom: -40vmax; animation: drift-3 41s ease-in-out infinite alternate; /* taste-skill-ignore: Phase 5 approved (D1), ambient drift */
-               background: radial-gradient(closest-side, var(--amb-3), transparent);              /* taste-skill-ignore: Phase 5 approved (D1), ambient field */
-               opacity: calc(0.65 + var(--scroll, 0) * 0.35); }
-.ambient.paused i { animation-play-state: paused; }
-@keyframes drift-1 { to { transform: translate3d(9vw, 7vh, 0) scale(1.12); } }
-@keyframes drift-2 { to { transform: translate3d(-11vw, 9vh, 0) scale(0.9); } }
-@keyframes drift-3 { to { transform: translate3d(7vw, -9vh, 0) scale(1.08); } }
+/* ---------- ambient light (plan §10, G8): three static low-contrast fields, no movement ---------- */
+.ambient {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(56vmax 36vmax at 10% -14%, var(--amb-1), transparent 70%);   /* taste-skill-ignore: Phase 6 approved (G6), static ambient light; Phase 11 M1: one field, was three */
+}
 
-/* route entrance (plan §7.2): the view fades in and rises 6px, once per route; numbers are never tweened */
-@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+/* ---------- motion (plan §7.7, §10): only opacity and transform animate ---------- */
+@keyframes enter { from { opacity: 0; transform: translateY(4px); } }      /* route content: once per route, 180 ms */
+@keyframes spin { to { transform: rotate(1turn); } }
+.btn[aria-busy="true"]::before { animation: spin 0.8s linear infinite; }   /* taste-skill-ignore: Phase 6 approved (G6), loading spinner; off under reduced motion */
 
-/* ---------- accessibility floors (plan §5.2, §6.3) ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .ambient i { animation: none; translate: none; }
+/* ---------- Phase 7 (J1): Judge Mode and the redesigned sidebar. The user's Phase 7 brief approves glass for chrome,
+   menus, overlays and dialogs, and motion for page, sidebar, mode-switch and timeline transitions; nothing loops. ---------- */
+.jg-card, .jg-stage, .jg-headline, .jg-verdict, .jg-scen-card, .jg-detail { box-shadow: var(--elev-panel), inset 0 1px 0 var(--glass-highlight); }   /* taste-skill-ignore: Phase 7 approved (J1), E1 hairline elevation */
+.jg-predict:not([aria-disabled="true"]):is(:hover, :focus-visible) { box-shadow: 0 0 0 4px var(--accent-soft), 0 6px 22px var(--accent-soft); }   /* taste-skill-ignore: Phase 7 approved (J1), the one call to action; Phase 11 M1: on hover and focus only */
+.jg-scen-card.is-on { box-shadow: inset 0 0 0 1px var(--accent-line); }   /* taste-skill-ignore: Phase 7 approved (J1), selected scenario; Phase 11 M1: a ring, no glow */
+@keyframes jg-in { from { opacity: 0; transform: translateY(8px); } }   /* a stage's content arrives once per stage */
+@keyframes jg-grow { from { transform: scaleX(0); } }                  /* bars grow once from their baseline */
+.jg-body > * { animation: jg-in var(--t-panel) var(--ease-out) both; }
+.jg-body > :nth-child(2) { animation-delay: 40ms; } .jg-body > :nth-child(3) { animation-delay: 80ms; } .jg-body > :nth-child(n+4) { animation-delay: 120ms; }
+.jg-vt > span { transform-origin: left; animation: jg-grow 520ms var(--ease-out) both; }
+@media (forced-colors: active) {
+  .jg-card, .jg-stage, .jg-headline, .jg-verdict, .jg-scen-card, .jg-detail, .jg-predict, .jg-scen-card.is-on { box-shadow: none; }   /* taste-skill-ignore: Phase 7 approved (J1), fallback removes the shadow */
+}
+
+/* ---------- Phase 8 (K1): the command platform. The user's Phase 8 brief approves layered glass for the sidebar, navigation
+   overlays, toolbars and floating panels, soft ambient light and depth; data panels stay solid. The globe (js/globe.js)
+   is a canvas: its light is drawn there, not here. ---------- */
+.jg-way { box-shadow: var(--elev-panel), inset 0 1px 0 var(--glass-highlight); }                                         /* taste-skill-ignore: Phase 8 approved (K1), E1 hairline elevation */
+.jg-way:hover { box-shadow: inset 0 0 0 1px var(--accent-line), 0 6px 18px var(--accent-soft); }                       /* taste-skill-ignore: Phase 8 approved (K1), entry tile hover light */
+.jg-way.sim:hover { box-shadow: inset 0 0 0 1px var(--border-strong), 0 10px 30px rgb(0 0 0 / 0.18); }                   /* taste-skill-ignore: Phase 8 approved (K1), entry tile hover */
+@media (prefers-reduced-transparency: reduce) {
+  .globe { display: none; }
+}
+@media (forced-colors: active) {
+  .jg-way, .jg-way:hover, .jg-way.sim:hover { box-shadow: none; }   /* taste-skill-ignore: Phase 8 approved (K1), fallback removes the shadow */
+  .globe { display: none; }
+}
+
+/* ---------- Phase 9 (L1): the Attack Track experience. The user's Phase 9 decisions approve the frosted-glass icon rail
+   (and its flyout labels and phone sheet), the glass τ handle, the hatched "hidden after τ" region and the prediction
+   line's draw-on (a stroke-dashoffset transition from @starting-style; no keyframes). Route transitions carry no blur.
+   Data panels stay solid. ---------- */
+.rail, .sheet { background: var(--glass-tint); }
+.rail, .sheet {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));  /* taste-skill-ignore: Phase 9 approved (L1), rail glass */
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));          /* taste-skill-ignore: Phase 9 approved (L1), rail glass */
+  box-shadow: inset 0 1px 0 var(--glass-highlight);      /* taste-skill-ignore: Phase 9 approved (L1), rail glass highlight; Phase 11 M1: no floating shadow */
+}
+[data-rail="collapsed"] .rbtn .rtext, .rail-foot .rtext { background: var(--surface); box-shadow: var(--elev-overlay); }   /* taste-skill-ignore: Phase 9 approved (L1), flyout label (Phase 10.2: the collapsed rail's name and description) */
+/* hidden telemetry after τ: hatched, never a fill that reads as data (the track draws its own SVG hatch; this is the key) */
+.tk-sw.hid { background: repeating-linear-gradient(135deg, var(--border-strong) 0 1.5px, transparent 1.5px 5px); }   /* taste-skill-ignore: Phase 9 approved (L1), hidden-after-τ hatch */
+.tk-handle-grip { background: var(--glass-panel-tint); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--elev-overlay); }   /* taste-skill-ignore: Phase 9 approved (L1), glass τ handle */
+.pr-answer { box-shadow: var(--elev-panel), inset 0 1px 0 var(--glass-highlight); }   /* taste-skill-ignore: Phase 9 approved (L1), E1 hairline elevation */
+.btn.pr-predict:not([aria-disabled="true"]):is(:hover, :focus-visible) { box-shadow: 0 0 0 4px var(--accent-soft), 0 6px 22px var(--accent-soft); }   /* taste-skill-ignore: Phase 9 approved (L1), the one call to action; Phase 11 M1: on hover and focus only */
+/* the prediction line draws on once per new prediction (the track adds .draw); reduced motion makes it instant */
+.tk-proj.draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 700ms var(--ease-out); }
+@starting-style { .tk-proj.draw { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .tk-proj.draw { transition: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {   /* taste-skill-ignore: Phase 9 approved (L1), feature test for the opaque fallback */
+  .rail, .sheet { background: var(--ground-2); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass-chrome::before, .menu.open::before { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* taste-skill-ignore: Phase 5 approved (D1), fallback removes the blur */
-  :root, :root[data-theme] { --panel-bg: var(--surface); }
-  .panel { box-shadow: none; }   /* taste-skill-ignore: Phase 5 approved (D1), fallback removes the highlight */
+  .rail, .sheet, [data-rail="collapsed"] .rbtn .rtext, .tk-handle-grip { background: var(--ground-2); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* taste-skill-ignore: Phase 9 approved (L1), fallback removes the blur */
+}
+@media (forced-colors: active) {
+  .rail, .sheet, [data-rail="collapsed"] .rbtn .rtext, .tk-handle-grip { background: Canvas; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }   /* taste-skill-ignore: Phase 9 approved (L1), fallback removes the blur */
+  .brand-mark { filter: none; }
+  .rbtn[aria-current="true"], .pr-answer, .pr-predict { box-shadow: none; }   /* taste-skill-ignore: Phase 9 approved (L1), fallback removes the shadow */
+  .tk-sw.hid { background: Canvas; }
+}
+
+/* ---------- accessibility floors ---------- */
+/* Settings → Motion: Reduced does what prefers-reduced-motion does (vendor/app.css), in this browser only */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  transition-duration: 0.01ms !important; animation: none !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .menu-list, .dialog { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* taste-skill-ignore: Phase 6 approved (G6), fallback removes the blur */
   .ambient { display: none; }
 }
 @media (forced-colors: active) {
-  .glass-chrome::before, .menu.open::before { background: Canvas; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }   /* taste-skill-ignore: Phase 5 approved (D1), fallback removes the blur */
-  .bar { border-bottom-color: CanvasText; }
+  .menu-list, .dialog { background: Canvas; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }   /* taste-skill-ignore: Phase 6 approved (G6), fallback removes the blur */
+  .rail, .sheet { border-color: CanvasText; }
   :root, :root[data-theme] { --panel-bg: Canvas; }
-  .panel { box-shadow: none; border-color: CanvasText; }   /* taste-skill-ignore: Phase 5 approved (D1), fallback removes the highlight */
+  .panel, .kpis { box-shadow: none; border-color: CanvasText; }   /* taste-skill-ignore: Phase 6 approved (G6), fallback removes the shadow */
   .ambient { display: none; }
 }
+
+/* ---------- Phase 10 (P10): the product transformation. The user's Phase 10 brief approves a cinematic, restrained
+   simulation environment (graphite/navy with cyan infrastructure light), hatching for planned (not yet happened) steps,
+   and hairline elevation for the guided journey, the call to action and exercise cards. Data panels stay solid. ---------- */
+.sim-journey, .sim-next, .ex-card, .st.current .st-b { box-shadow: var(--elev-panel), inset 0 1px 0 var(--glass-highlight); }   /* taste-skill-ignore: Phase 10 approved (P10), E1 hairline elevation */
+.tl-step.planned, .sw.planned { background: repeating-linear-gradient(135deg, var(--rule) 0 2px, transparent 2px 6px); }   /* taste-skill-ignore: Phase 10 approved (P10), planned-step hatch */
+@media (forced-colors: active) {
+  .lab-scene, .tl-step.planned, .sw.planned { background: Canvas; }
+  .sim-journey, .sim-next, .ex-card, .st.current .st-b { box-shadow: none; }   /* taste-skill-ignore: Phase 10 approved (P10), fallback removes the shadow */
+}
+
+/* ---------- Phase 10.1 (P101): premium refinement. The user's Phase 10.1 brief approves restrained depth, lighting and
+   motion where they carry hierarchy or state: the transport bar and event list are lifted like the journey; the current
+   timeline step and the playing control carry accent light; rule-match arcs and pins glow in their signal colour; a host
+   ripples once when its rule-match count rises; disclosures and the dossier preview ease in. Nothing loops. ---------- */
+.sim-controls, .sim-feed2 { box-shadow: var(--elev-panel), inset 0 1px 0 var(--glass-highlight); }   /* taste-skill-ignore: Phase 10.1 approved (P101), E1 hairline elevation */
+.sim-ctl2 .btn.primary:is([data-key="sim-pause"], :hover, :focus-visible) { box-shadow: 0 0 0 3px var(--accent-soft), 0 4px 16px var(--accent-soft); }   /* taste-skill-ignore: Phase 10.1 approved (P101), the transport's live control; Phase 11 M1: lit while playing, on hover and focus */
+.tl-step.current { box-shadow: 0 0 0 2px var(--accent-soft); }   /* taste-skill-ignore: Phase 10.1 approved (P101), the step now playing */
+.tl-pin.critical { box-shadow: 0 0 0 3px color-mix(in srgb, var(--sig-threat) 28%, transparent); }   /* taste-skill-ignore: Phase 10.1 approved (P101), critical rule match */
+.lab-scene { background: radial-gradient(110% 80% at 70% 0%, var(--accent-soft), transparent 60%), radial-gradient(60% 70% at 0% 100%, rgb(var(--amb-violet) / 0.06), transparent 70%), var(--surface); }   /* taste-skill-ignore: Phase 10.1 approved (P101), scene key and fill light */
+@keyframes lab-ripple { from { opacity: 0.95; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+.lab-ripple { transform-box: fill-box; transform-origin: center; animation: lab-ripple 1.2s var(--ease-out) both; }
+/* pressed feedback: a 1 px settle, no bounce */
+.btn:not(:disabled):active, .rbtn:active, .subnav-a:active { transform: translateY(1px); }
+.btn { transition-property: background-color, border-color, color, box-shadow, transform; }
+/* disclosures open and close with height (Chrome's ::details-content); without support they simply open */
+:root { interpolate-size: allow-keywords; }
+details.tech::details-content, .dos-editor::details-content { block-size: 0; overflow-y: clip;
+  transition: block-size var(--t-panel) var(--ease-out), content-visibility var(--t-panel) allow-discrete; }
+details.tech[open]::details-content, .dos-editor[open]::details-content { block-size: auto; }
+details.tech > summary .i { transition: transform var(--t-std) var(--ease-out); }
+details.tech[open] > summary .i { transform: rotate(-8deg) scale(1.06); }
+.dossier-doc { animation: enter var(--t-panel) var(--ease-out) backwards; }
+.ev-row, .fe > summary, .ws-item { transition: background-color var(--t-micro) var(--ease-std), border-color var(--t-micro) var(--ease-std); }
+@media (prefers-reduced-motion: reduce) {
+  .lab-ripple { display: none; }
+  details.tech::details-content, .dos-editor::details-content { transition: none; }
+  .btn:active, .rbtn:active, .subnav-a:active { transform: none; }
+}
+:root[data-motion="reduce"] .lab-ripple { display: none; }
+:root[data-motion="reduce"] :is(details.tech, .dos-editor)::details-content { transition: none; }
+@media (forced-colors: active) {
+  .sim-controls, .sim-feed2, .sim-ctl2 .btn.primary, .tl-step.current, .tl-pin.critical { box-shadow: none; }   /* taste-skill-ignore: Phase 10.1 approved (P101), fallback removes the shadow */
+  .lab-scene { background: Canvas; }
+}
+
+/* ---------- Phase 11 (M1): the user's Phase 11 decisions keep the dark premium direction and refine it: one ambient
+   field, subtler glass, glow only on hover, focus or a live state. The one new effect is a scroll affordance. ---------- */
+.subnav.more ul { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }   /* taste-skill-ignore: Phase 11 approved (M1), phone tab row scroll affordance (a mask, not a fill) */

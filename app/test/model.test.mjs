@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { bandRange, methodCaption, modelScreen, reliabilityTable, selectorNote, tableLabel } from "../js/model/modelscreen.js";
+import { bandPoints, bandRange, coverage, foldPoints, methodCaption, modelFamily, modelScreen, modelSet, notServed, reliabilityTable,
+  selectorNote, tableLabel } from "../js/model/modelscreen.js";
 
 const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url)));
 const index = fx("index.json");
@@ -157,4 +158,65 @@ test("artifact note: verbatim from GET /model, every 'probability' in it negated
     assert.match(r.note.slice(0, m.index), /(not a calibrated|not the) $/i, r.note.slice(Math.max(0, m.index - 30), m.index + 11));
   const m = clone(model); delete m.reliability.note;
   assert.equal(modelScreen(m).reliability.note, null);
+});
+
+// ---------- Phase 6 S6: the figures' values ----------
+test("S6 model set: nine models; fold:X trained on every scenario but X, final on all; loaded from GET /status", () => {
+  const status = fx(index["GET /status"].file);
+  const s = modelSet(model, status.data ?? status);
+  assert.deepEqual(s.scenarios, ["fox", "harrison", "russellmitchell", "santos", "shaw", "wardbeck", "wheeler", "wilson"]);
+  assert.deepEqual(s.rows.map((r) => r.key), model.models);
+  assert.ok(s.rows[0].cells.every((c) => c === "trained") && s.rows[0].excluded === null);
+  for (const r of s.rows.slice(1)) {
+    assert.deepEqual(r.cells.map((c, i) => (c === "held_out" ? s.scenarios[i] : null)).filter(Boolean), [r.excluded]);
+    assert.equal(r.loaded, true);
+  }
+  assert.ok(modelSet(model, null).rows.every((r) => r.loaded === null), "no status: loaded is unknown, never assumed");
+  assert.equal(modelSet(model, { models: { loaded: ["final"] } }).rows[1].loaded, false);
+  assert.equal(modelFamily("rf_recency_v1"), "Random Forest + recency features");
+  assert.equal(modelFamily("other_model"), "other_model");
+});
+
+test("S6 coverage: checkpoints per scenario as served; the sum equals rows_used; verification flags read, not assumed", () => {
+  const c = coverage(rel);
+  assert.deepEqual(c.rows, Object.entries(rel.source.rows_per_scenario).map(([scenario, n]) => ({ scenario, n })));
+  assert.equal(c.sum, rel.source.rows_used);
+  assert.equal(c.total, 186);
+  assert.deepEqual(c.fractions, ["25 %", "50 %", "75 %"]);
+  assert.deepEqual(c.verified, { folds: true, labels: true });
+  const r2 = clone(rel); delete r2.source.verified_against_labels;
+  assert.equal(coverage(r2).verified.labels, false);
+});
+
+test("S6 interval points equal the served cells; empty band has no point, missing interval no whisker", () => {
+  for (const key of model.models) for (const tg of ["next_action", "next_stage"]) {
+    const pts = bandPoints(rel, key, tg);
+    assert.deepEqual(pts.map((p) => p.id), ["low", "mid", "high"]);
+    for (const p of pts) {
+      const x = rel.tables[key].targets[tg][p.id];
+      assert.deepEqual([p.acc, p.lo, p.hi, p.n, p.correct, p.small], [x.accuracy, x.ci95[0], x.ci95[1], x.n, x.correct, x.small_sample]);
+    }
+  }
+  const r2 = clone(rel);
+  r2.tables.final.targets.next_action.low = { n: 0 };
+  r2.tables.final.targets.next_action.mid.ci95 = null;
+  const [low, mid] = bandPoints(r2, "final", "next_action");
+  assert.deepEqual(low, { empty: true, n: 0, id: "low", label: "Low", range: "< 0.6" });
+  assert.equal(mid.lo, null); assert.equal(mid.hi, null); assert.equal(mid.acc, 0.671642);
+});
+
+test("S6 fold comparison: one row per table for the chosen band; labels say which scenario is left out", () => {
+  const pts = foldPoints(rel, model.models, "next_stage", "high");
+  assert.deepEqual(pts.map((p) => p.label), ["All 8", ...model.models.slice(1).map((k) => `Without ${k.slice(5)}`)]);
+  pts.forEach((p, i) => assert.equal(p.acc, rel.tables[model.models[i]].targets.next_stage.high.accuracy));
+  assert.equal(pts[0].n, 133);
+});
+
+test("S6 not-served panel: names each research metric and where it is documented, and carries no metric value", () => {
+  const ns = notServed(model);
+  assert.deepEqual(ns.map((x) => x.metric), ["Macro-F1", "Balanced accuracy", "Stage-level macro-F1", "Per-class results", "Per-scenario results", "Robustness"]);
+  const text = JSON.stringify(ns).replace(/§\d+(\.\d+)?/g, "§");   // section numbers are not values
+  assert.ok(!/\d\.\d/.test(text), "no decimal value");
+  assert.ok(ns[0].docs[0][0] === model.model_card);
+  assert.ok(!/confiden|certain|calibrated/i.test(text));
 });

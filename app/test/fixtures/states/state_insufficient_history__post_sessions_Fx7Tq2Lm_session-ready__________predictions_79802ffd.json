@@ -1,0 +1,63 @@
+{
+  "backend_warnings": [],
+  "inputs": {
+    "adapter_on_error": "raise",
+    "adapter_rejected_total": 0,
+    "files_sha256": {
+      "fox.yaml": "a6bb5922db5b31972c85d47101aa775cb7d1e38191df6da426e8a5ae3ed7adf2",
+      "fox_aminer.json": "bed3c7528ceae78162de5c39858902c58b74bd3564c6c3449fcbead632de5930",
+      "fox_wazuh.json": "f26ad317c6fb1ec8c4e1eee22ccdfe8603fabb8817ed162af95e78dd4c568e56"
+    },
+    "manifest_sha256": "5ee000000000000000000000000000000000000000000000000000000000f1c7",
+    "replay": "read_once"
+  },
+  "model_selection": {
+    "in_sample": false,
+    "key": "fold:fox",
+    "selection": "held_out"
+  },
+  "precondition_declaration": {
+    "attack_step_in_progress": true,
+    "declared_by": "analyst"
+  },
+  "request_id": "0f1c7e5a9b3d2c48",
+  "result": {
+    "confidence": null,
+    "consistency": null,
+    "distribution": null,
+    "evidence": {
+      "alerts_before_tau": 6,
+      "history_span_s": 120.99999904632568,
+      "ignored_future_alerts": 0,
+      "required_history_s": 7200
+    },
+    "model": {
+      "held_out_scenario": "fox",
+      "model": "fold:fox",
+      "model_id": "rf_recency_v1",
+      "trained_on_scenarios": [
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "training_commit": "1bb9de0c692e67f45048e19dcf0f65293dd0c14c"
+    },
+    "precondition": "Assumes an attack step is already in progress (the model was only trained and evaluated inside annotated attack steps); this is not an attack detector.",
+    "prediction": null,
+    "status": "refused",
+    "tau_epoch": 1642724521.0,
+    "tau_utc": "2022-01-21T00:22:01+00:00",
+    "warnings": [
+      {
+        "code": "backend.insufficient_history",
+        "message": "Only 121 s of alerts precede tau; the model needs at least 7200 s (its recency horizon), otherwise missing history looks like 'no earlier attack activity'. No prediction was made."
+      }
+    ]
+  },
+  "scenario": "fox",
+  "session_id": "Fx7Tq2Lm.session-ready_________"
+}

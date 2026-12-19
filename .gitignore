@@ -65,3 +65,6 @@ logs/
 .env
 .env.*
 .claude/settings.local.json
+
+# --- Live cyber-range telemetry (Phase 12): received events and the shared ingest key ---
+/range/

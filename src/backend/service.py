@@ -209,6 +209,19 @@ def min_bin_s(t_first, t_last, cap):
     return None
 
 
+def alert_types(frame, tau, window_s, session_id, top=8):
+    """Expo (Live Attack): the most frequent alert types and host roles in [tau - window_s, tau), from the session's
+    de-duplicated alert frame. Only alerts before tau are read, so nothing after the cut time is revealed."""
+    t = frame.t.to_numpy(dtype=np.float64)
+    lo, hi = np.searchsorted(t, tau - window_s, "left"), np.searchsorted(t, tau, "left")   # the frame is sorted by t
+    w = frame.iloc[lo:hi]
+    types = w.groupby(["alert_type", "source"], sort=False).size().sort_values(ascending=False, kind="stable").head(top)
+    roles = w.host_role.value_counts(sort=True).head(top)
+    return {"session_id": session_id, "tau": tau, "window_s": window_s, "total": int(len(w)),
+            "types": [{"alert_type": a, "source": s, "count": int(n)} for (a, s), n in types.items()],
+            "host_roles": [{"host_role": r, "count": int(n)} for r, n in roles.items()]}
+
+
 def activity(frame, bin_s, cap, session_id):
     """Alert counts per half-open UTC-aligned bin and detector, from the session's de-duplicated alert frame
     (only its t and source columns are read). Raises RequestError when bin_s gives more than `cap` bins."""

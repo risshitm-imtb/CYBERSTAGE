@@ -19,6 +19,8 @@ import * as judge from "./views/judge.js";
 import * as model from "./views/model.js";
 import * as overview from "./views/overview.js";
 import * as present from "./views/present.js";
+import * as range from "./views/range.js";
+import * as live from "./views/live.js";
 import * as replay from "./views/replay.js";
 import * as settings from "./views/settings.js";
 import * as simulation from "./views/simulation.js";
@@ -33,7 +35,7 @@ let view = null, routed = false;
 // Phase 10: the Prediction page is views/judge.js (its Phase 7 file name); Session Management lives on in the
 // Investigations library (views/investigations.js embeds views/sessions.js)
 const VIEWS = { simulation, investigations, replay, evidence, workspace, predict: judge, model, evaluation, dossiers,
-  overview, integrity, settings, present };
+  overview, integrity, settings, present, range, live };
 
 function route() {
   const r = parseRoute(location.hash, SID_RE);

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "range_disabled",
+    "message": "range telemetry is off (enabled: false in configs/range_ingest.yaml)",
+    "request_id": "0f1c7e5a9b3d2c48"
+  }
+}

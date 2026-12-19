@@ -19,7 +19,7 @@ const memory = () => { const m = new Map(); return { m, getItem: (k) => m.get(k)
 test("S2 routes: earlier hashes keep working; unknown routes and malformed session ids fall back to the default", () => {
   const sid = "Fx7Tq2Lm.session-ready_________";
   const home = { name: DEFAULT_ROUTE, arg: null };
-  assert.equal(DEFAULT_ROUTE, "simulation");   // Phase 10: the Attack Simulation is the landing page
+  assert.equal(DEFAULT_ROUTE, "live");   // expo: Live Attack is the landing page
   assert.deepEqual(parseRoute("", SID_RE), home);
   assert.deepEqual(parseRoute("#/", SID_RE), home);
   assert.deepEqual(parseRoute("#/model", SID_RE), { name: "model", arg: null });
@@ -30,11 +30,14 @@ test("S2 routes: earlier hashes keep working; unknown routes and malformed sessi
   assert.deepEqual(parseRoute("#/overview", SID_RE), { name: "overview", arg: null });
   assert.deepEqual(parseRoute("#/nope", SID_RE), home);
   assert.deepEqual(parseRoute("#/constructor", SID_RE), home);   // no prototype keys
-  for (const r of ["overview", "investigations", "replay", "model", "settings", "predict", "simulation", "evaluation", "integrity", "evidence", "workspace", "dossiers", "present"]) assert.ok(TITLES[r], r);
+  for (const r of ["overview", "investigations", "replay", "model", "settings", "predict", "simulation", "evaluation", "integrity", "evidence", "workspace", "dossiers", "present", "range", "live"]) assert.ok(TITLES[r], r);
 });
 
-test("Phase 10 routes: five areas in story order; every earlier link redirects to the page that now holds it", () => {
-  assert.deepEqual(AREAS.map((a) => a.title), ["Attack Simulation", "Investigations", "Intelligence", "Incident Dossiers", "System"]);
+test("Expo routes: five areas in story order; every earlier link redirects to the page that now holds it", () => {
+  assert.deepEqual(AREAS.map((a) => a.title), ["Live Attack", "Attack Simulation", "Investigations", "AI Model", "System"]);
+  assert.deepEqual(pagesOf("live").map((p) => p.title), ["Inject and predict", "Lab telemetry"]);
+  assert.deepEqual(pagesOf("investigations").map((p) => p.title), ["Library", "Attack replay", "Evidence Explorer", "Workspace", "Dossiers"]);
+  assert.deepEqual(pagesOf("system").map((p) => p.title), ["Overview", "Data integrity", "Settings"]);
   for (const p of PAGES) assert.ok(AREAS.some((a) => a.key === p.area), p.title);
   assert.deepEqual(pagesOf("intelligence").map((p) => p.title), ["Prediction", "How the model works", "Performance"]);
   // Phase 9 chapters, Phase 7 stages and Phase 8 stage keys
@@ -54,7 +57,7 @@ test("Phase 10 routes: five areas in story order; every earlier link redirects t
   assert.ok(!Object.values(TITLES).some((t) => /judge|command center/i.test(t)));
 });
 
-test("Phase 10.2 shell: the rail is built from NAV (three groups, nine destinations with descriptions); sheet and tabs from the same lists", () => {
+test("Phase 10.2 shell: the rail is built from NAV (three groups, five destinations with descriptions since the expo); sheet and tabs from the same lists", () => {
   const html = read("../index.html"), shell = read("../js/shell.js");
   const rail = html.slice(html.indexOf('<nav id="rail"'), html.indexOf("</nav>", html.indexOf('<nav id="rail"')));
   assert.match(rail, /<div id="rail-groups" class="rail-groups"><\/div>/);                       // built by js/shell.js from NAV
@@ -76,20 +79,21 @@ test("Phase 10.2 shell: the rail is built from NAV (three groups, nine destinati
   for (const f of JS) assert.ok(!/SIDEBAR_KEY|nsr\.sidebar|data-sidebar|dataset\.sidebar/.test(readFileSync(f, "utf8")), f);   // Phase 9's sidebar stays gone
 });
 
-test("Phase 10.2 navigation: the nine destinations, groups and descriptions of the brief; tabs mark their parent", () => {
+test("Expo navigation: five destinations, one per area, groups and descriptions; every other page is a tab that marks its parent", () => {
   assert.deepEqual(NAV.map((g) => g.group), ["Operations", "Intelligence", "System"]);
   assert.deepEqual(NAV.map((g) => g.items.map((i) => i.title)), [
-    ["Attack Simulation", "Attack Story", "Investigations", "Evidence Explorer"], ["Intelligence", "Incident Dossiers"], ["System Overview", "Data Integrity", "Settings"]]);
+    ["Live Attack", "Attack Simulation", "Investigations"], ["AI Model"], ["System"]]);
   const items = NAV.flatMap((g) => g.items);
-  assert.deepEqual(items.map((i) => i.blurb), ["Watch and control simulated attacks.", "Understand each step of an attack.", "Explore previously recorded cyberattacks.",
-    "Inspect security evidence.", "Explore AI predictions and model results.", "Create and review investigation reports.", "Check application health and readiness.",
-    "Verify recorded dataset files.", "Personalise your workspace."]);
+  assert.deepEqual(items.map((i) => i.blurb), ["Inject an attack and watch the model call the next move.", "A scripted, fictional attack, explained step by step.",
+    "Recorded attacks, evidence and reports.", "How the model predicts, and how well.", "Health, data integrity and settings."]);
   for (const i of items) { const r = parseRoute(i.href, SID_RE); assert.equal(r.name, i.route, i.href); assert.equal(r.arg ?? null, i.arg ?? null); assert.equal(navKeyOf(r.name, r.arg), i.key); }
   // every page belongs to one rail entry; Presentation Mode to none
   for (const p of PAGES) assert.ok(items.some((i) => i.key === navKeyOf(p.route, p.arg ?? null)), p.href);
   assert.equal(navKeyOf("replay"), "investigations"); assert.equal(navKeyOf("workspace"), "investigations");
   assert.equal(navKeyOf("model"), "intelligence"); assert.equal(navKeyOf("evaluation"), "intelligence");
-  assert.equal(navKeyOf("simulation", "exercises"), "simulation"); assert.equal(navKeyOf("present"), null);
+  assert.equal(navKeyOf("simulation", "exercises"), "simulation"); assert.equal(navKeyOf("simulation", "story"), "simulation"); assert.equal(navKeyOf("present"), null);
+  assert.equal(navKeyOf("range"), "live"); assert.equal(navKeyOf("evidence"), "investigations"); assert.equal(navKeyOf("dossiers"), "investigations");
+  assert.equal(navKeyOf("integrity"), "overview"); assert.equal(navKeyOf("settings"), "overview");
 });
 
 test("Phase 10.2 rail preference: remembered; theme-init applies the same rule as prefs.js before the first paint", () => {

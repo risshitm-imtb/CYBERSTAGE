@@ -32,6 +32,7 @@ const T = {
   job_queue_full: ["Server busy", "Too many queued jobs; try again shortly.", "retry"],
   not_ready: ["Server not ready", null, "retry"],
   overlay_disabled: ["Reference overlay off", "The ground-truth overlay is disabled in the server settings.", null],
+  range_disabled: ["Live cyber-range off", "Live cyber-range telemetry is disabled in configs/range_ingest.yaml (or that file is invalid).", null],
   overlay_integrity_mismatch: ["Reference data failed verification", "labels.csv does not match the trusted manifest; it is not shown.", null],
   internal_error: ["Server error", null, "retry"],
   // job error codes (GET /jobs/{jid} -> error, a failed session's error)

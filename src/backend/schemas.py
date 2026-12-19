@@ -139,6 +139,21 @@ def activity_request(query_items):
     return int(v)
 
 
+TAU_Q = re.compile(r"[0-9]{1,12}(\.[0-9]{1,6})?")
+
+
+def alerts_request(query_items):
+    """Query of GET /sessions/{sid}/alerts (expo): exactly tau=<epoch seconds> and window_s=<integer 10..86400>."""
+    q = dict(query_items)
+    if sorted(k for k, _ in query_items) != ["tau", "window_s"]:
+        raise _bad("query must be exactly ?tau=<epoch seconds>&window_s=<integer seconds 10..86400>")
+    if not TAU_Q.fullmatch(q["tau"]):
+        raise _bad("tau must be epoch seconds, e.g. 1642508231.75")
+    if not BIN_S.fullmatch(q["window_s"]) or not 10 <= int(q["window_s"]) <= 86400:
+        raise _bad("window_s must be an integer from 10 to 86400")
+    return float(q["tau"]), int(q["window_s"])
+
+
 # Phase 11 M0 (R-1): the model is valid only while an attack step is in progress, and nothing in the alert stream can
 # establish that without labels (which are never read here). Every prediction request must therefore DECLARE the
 # precondition and who declares it; the declaration is recorded with the prediction. The service enforces that it was

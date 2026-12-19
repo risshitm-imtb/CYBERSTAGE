@@ -54,10 +54,13 @@ python -m src.backend                           # http://127.0.0.1:8000, setting
 | GET | `/api/v1/sessions/{sid}` | Session detail: state, recipe, model, integrity, data summary, ingestion report | 200 |
 | DELETE | `/api/v1/sessions/{sid}` | Close a session (cancels its jobs); leaves a tombstone | 200 |
 | GET | `/api/v1/sessions/{sid}/activity` | Alert counts per time bin and detector, for the replay timeline | 200 |
+| GET | `/api/v1/sessions/{sid}/alerts` | The most frequent alert types and host roles in a window before τ (Live Attack) | 200 |
 | POST | `/api/v1/sessions/{sid}/predictions` | One prediction at τ | 200 |
 | POST | `/api/v1/sessions/{sid}/timelines` | Predictions at 1–500 cut times, as a job | 202 |
 | GET | `/api/v1/jobs/{jid}` | Job state, progress, result or error | 200 |
 | GET | `/api/v1/reference/{scenario}` | Reference-only ground truth; off unless `evaluation_overlay: true` | 200 |
+| GET | `/api/v1/range/status` | Live cyber-range telemetry: ingest connection state and counters; off unless `configs/range_ingest.yaml` has `enabled: true` | 200 |
+| GET | `/api/v1/range/events` | Live cyber-range events after a cursor (`?after=<seq>&limit=<n>`) plus a CyberStage summary; read-only | 200 |
 
 ### Sessions
 
@@ -233,6 +236,23 @@ Design: `reports/stage4_7_reliability_design.md`.
 - Nothing from the overlay ever reaches ingestion or prediction.
 - With the overlay off (the default), `labels.csv` is never opened.
 
+## Alert types before τ (expo, Live Attack)
+
+`GET /api/v1/sessions/{sid}/alerts?tau=<epoch seconds>&window_s=<int 10..86400>` → `{session_id, tau, window_s,
+total, types: [{alert_type, source, count}], host_roles: [{host_role, count}]}`: the 8 most frequent alert types and
+host roles among the session's de-duplicated alerts in `[tau − window_s, tau)`. Only alerts before τ are read. Both
+query keys are required and no others are accepted (`invalid_request`); the session must be ready, as for `/activity`.
+
+## Live cyber-range telemetry (Phase 12)
+
+A third data source, kept apart from AIT-ADS replay and from the synthetic simulation. Events are received by a
+**separate** ingest listener (`python -m src.range.ingest`; the only CyberStage process that may listen on a LAN
+address), validated against `cyberstage.range.event.v1` (`src/range/schema.py`) and appended to `range/spool/`. The two
+routes above only read that spool. Every response carries `"label": "LIVE CYBER-RANGE TELEMETRY"`, `"origin": "range"`
+and `"ml": {"used": false, ...}`: range events are never sent to the model. `summary` is computed by CyberStage
+(`"kind": "cyberstage_summary"`) and is not a sensor detection. `connection.state` is `not_running`, `waiting`, `live`
+or `stale`. The ingest protocol (HMAC signing, limits, its own error codes) is in `docs/range.md`.
+
 ## Error codes (HTTP)
 
 | Code | HTTP | When |
@@ -262,6 +282,7 @@ Design: `reports/stage4_7_reliability_design.md`.
 | `job_queue_full` | 429 | `max_queued_jobs` jobs already queued |
 | `not_ready` | 503 | Models or raw-data manifest failed verification, or the server is shutting down |
 | `overlay_disabled` | 503 | Reference overlay is off |
+| `range_disabled` | 503 | Live cyber-range telemetry is off, or `configs/range_ingest.yaml` is invalid (the message says which) |
 | `overlay_integrity_mismatch` | 503 | `labels.csv` does not match the trusted manifest |
 | `internal_error` | 500 | Unexpected error (details only in the server log and the audit log, under `request_id`) |
 

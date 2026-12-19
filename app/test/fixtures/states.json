@@ -142,6 +142,20 @@
     "note": "paired: the 404 of an unknown endpoint, served for GET /model",
     "route": "#/model"
   },
+  "range_disabled": {
+    "entries": {
+      "GET /range/events?after=0&limit=200": {
+        "file": "state_range_disabled__range_events_after_0&limit_200.json",
+        "status": 503
+      },
+      "GET /range/status": {
+        "file": "state_range_disabled__range_status.json",
+        "status": 503
+      }
+    },
+    "note": "recorded (enabled: false, the default)",
+    "route": "#/range"
+  },
   "session_expired": {
     "entries": {
       "GET /sessions/Fx7Tq2Lm.session-ready_________": {

@@ -1,0 +1,26 @@
+# Live cyber-range telemetry (Phase 12, src/range/). DISABLED by default: with enabled: false the ingest listener
+# refuses to start and /api/v1/range/* answers 503 range_disabled. Nothing here is read by the model or the pipeline.
+#
+# To connect the Windows cyber-range laptop (see docs/range.md):
+#   1. python -m src.range.keygen                 -> writes range/secrets/ingest.key (git-ignored, mode 0600)
+#   2. copy that key file to the Windows laptop by hand (USB stick); never by e-mail or chat
+#   3. fill in bind_host (this Mac's own LAN address) and allowed_sources (the Windows laptop's address), enabled: true
+#   4. python -m src.range.ingest                 -> the ingest listener (only POST events + GET health)
+#   5. restart the backend so the read-only feed routes see enabled: true
+enabled: false
+ingest:
+  bind_host: null              # this Mac's address on the link to the Windows laptop, e.g. 192.168.137.2. Never 0.0.0.0
+  port: 8765
+  allowed_sources: []          # the Windows laptop's address(es) or a small CIDR, e.g. [192.168.137.1]. Required
+  key_file: range/secrets/ingest.key
+  max_body_bytes: 262144       # 256 KiB per request
+  max_events_per_batch: 200
+  max_events_per_minute: 1200  # across all senders; a batch over the budget gets 429 with Retry-After
+  max_requests_per_second: 10
+  max_clock_skew_s: 300        # signature timestamps and event times may be this far from this Mac's clock
+spool:
+  dir: range/spool             # git-ignored; events.jsonl (append-only) and ingest_status.json
+  max_bytes: 52428800          # 50 MiB, then the ingest answers 507 spool_full
+feed:
+  stale_after_s: 60            # no batch for this long: the connection shows "stale"
+  max_page: 500

@@ -3,7 +3,12 @@
 Engineering mini project: *Machine Learning-Based Prediction of the Next Stage of an Ongoing Cyberattack from
 Partial Network Behaviour.*
 
-**Status:** Phases 1–10 done; Phase 11 M0 and M1 done, M2 researched (no lab built yet).
+**Version: Live Attack Version** (expo build). Inject a real recorded intrusion and watch the held-out model call the
+attacker's next move live (`#/live`, the landing page); start the API with
+`python -m src.backend --config configs/backend_expo.yaml`.
+
+**Status:** Phases 1–10 done; Phase 11 M0 and M1 done, M2 researched (no lab built yet); Phase 12 live-range
+ingestion (Mac side, off by default); Live Attack Version for the project expo.
 
 - **Phases 1–3D:** dataset audit, data pipeline, LOSO baselines + RF + HMM (`reports/phase3_experiments.md`),
   robustness (`reports/phase3b_robustness.md`), nested validation (`reports/phase3c_nested_validation.md`), and
@@ -30,7 +35,15 @@ Partial Network Behaviour.*
   - **M2** compared UTM with VMware Fusion for a future isolated lab
     (`reports/phase11_m2_virtualisation_feasibility.md`, template `lab/range.example.yaml`). Nothing is installed.
   - Evidence: `reports/phase11_m0_m1_implementation.md`.
-- **Not built:** no LSTM/GRU; no cyber-range VMs, sensors or attack tools (Phase 11 M3 onward needs approval).
+- **Phase 12 (Mac side):** a **live cyber-range telemetry** feed. The isolated Linux lab now runs on a separate
+  Windows laptop; its sensors' events (Suricata, Wazuh, optionally Zeek) reach the Mac through a signed,
+  allow-listed ingest listener that is **off by default**, and appear on the Live Cyber-Range page (`#/range`). They
+  are never sent to the model. Setup and protocol: `docs/range.md`.
+- **Expo: Live Attack (`#/live`, the landing page).** Press *Inject attack*: one step of a real recorded intrusion is
+  replayed, the held-out fold model (never trained on that intrusion) predicts the next action and stage live at 25, 50
+  and 75 % of the step, and the call is scored against the attacker's recorded next move. Start the API with
+  `python -m src.backend --config configs/backend_expo.yaml` (reference overlay on, 8 sessions; still loopback-only).
+- **Not built:** no LSTM/GRU; nothing on the Windows side (VMs, sensors, attack tools) is part of this repository.
 
 ## Dataset
 
@@ -70,6 +83,8 @@ pip install -r requirements.txt    # only if recreating the env
 | `app/` | The CyberStage application: vanilla HTML/CSS/ES modules, no build step. Routes in `app/js/routes.js` |
 | `app/sim/attack_simulation.v1.json` | Synthetic attack-simulation events played by the Attack Simulation screen (generated) |
 | `sim/attack.py` | Deterministic generator of that file: no network, process or host access; documentation-only IP ranges |
+| `src/range/` | Live cyber-range telemetry: event schema, HMAC auth, ingest listener, spool, read-only API routes, Windows-side sender (`docs/range.md`) |
+| `configs/range_ingest.yaml` | Range ingest settings; `enabled: false` by default |
 | `lab/range.example.yaml` | Template for the future isolated lab (external-drive storage, host-only network); read by nothing yet |
 | `configs/` | Pipeline settings, stage mapping, server_configs manifest |
 | `models/rf_recency_v1/` | Manifest, model card and reliability bands (tracked); the `*.joblib` binaries are git-ignored |
@@ -104,6 +119,7 @@ python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1      # dashbo
 python -m pytest -q tests
 node --test "app/test/*.test.mjs"
 python -m pytest -q sim                                                 # simulation generator (safety boundary, determinism)
+python -m pytest -q tests/test_range.py                                 # live cyber-range ingest (Phase 12)
 python sim/attack.py --check                                            # exit 1 if app/sim/ is out of date
 RAW_ADAPTER_FULL=1 BACKEND_FULL=1 python -m pytest -q tests/test_raw_adapter.py tests/test_backend_predictions.py  # opt-in: all 186 checkpoints (~1 h)
 ```

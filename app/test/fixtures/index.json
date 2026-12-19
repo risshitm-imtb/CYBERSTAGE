@@ -7,6 +7,14 @@
     "file": "model.json",
     "status": 200
   },
+  "GET /range/events?after=0&limit=200": {
+    "file": "range_events_after_0&limit_200.json",
+    "status": 200
+  },
+  "GET /range/status": {
+    "file": "range_status.json",
+    "status": 200
+  },
   "GET /reference/fox": {
     "file": "reference_fox.json",
     "status": 200

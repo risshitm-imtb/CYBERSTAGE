@@ -1,0 +1,191 @@
+{
+  "events": [
+    {
+      "event": {
+        "description": "FIXTURE \u00b7 ET SCAN Nmap Scripting Engine User-Agent Detected",
+        "dst": {
+          "host": "lab-web",
+          "ip": null,
+          "port": 80
+        },
+        "event_id": "test:0",
+        "event_type": "S:2024217",
+        "host": "lab-web",
+        "kind": "detection",
+        "raw_ref": null,
+        "run_id": null,
+        "sensor": "suricata",
+        "sensor_id": "lab-web/suricata",
+        "severity": 2,
+        "severity_scale": "suricata_priority",
+        "src": {
+          "host": "lab-att",
+          "ip": null,
+          "port": 51514
+        },
+        "t": 1765198790.0,
+        "t_native": null
+      },
+      "peer": "windows-laptop-address",
+      "received_epoch": 1765198826.0,
+      "received_utc": "2026-12-08T13:00:26.000+00:00",
+      "sender": "fixture-sender",
+      "seq": 1
+    },
+    {
+      "event": {
+        "description": "FIXTURE \u00b7 ET SCAN Nmap Scripting Engine User-Agent Detected",
+        "dst": {
+          "host": "lab-web",
+          "ip": null,
+          "port": 80
+        },
+        "event_id": "test:1",
+        "event_type": "S:2024217",
+        "host": "lab-web",
+        "kind": "detection",
+        "raw_ref": null,
+        "run_id": null,
+        "sensor": "suricata",
+        "sensor_id": "lab-web/suricata",
+        "severity": 2,
+        "severity_scale": "suricata_priority",
+        "src": {
+          "host": "lab-att",
+          "ip": null,
+          "port": 51514
+        },
+        "t": 1765198792.0,
+        "t_native": null
+      },
+      "peer": "windows-laptop-address",
+      "received_epoch": 1765198826.0,
+      "received_utc": "2026-12-08T13:00:26.000+00:00",
+      "sender": "fixture-sender",
+      "seq": 2
+    },
+    {
+      "event": {
+        "description": "FIXTURE \u00b7 sshd: Attempt to login using a non-existent user",
+        "dst": null,
+        "event_id": "test:2",
+        "event_type": "W:5710",
+        "host": "lab-web",
+        "kind": "detection",
+        "raw_ref": null,
+        "run_id": null,
+        "sensor": "wazuh",
+        "sensor_id": "lab-mgr/wazuh",
+        "severity": 5,
+        "severity_scale": "wazuh_level",
+        "src": {
+          "host": "lab-att",
+          "ip": null,
+          "port": 51514
+        },
+        "t": 1765198795.0,
+        "t_native": null
+      },
+      "peer": "windows-laptop-address",
+      "received_epoch": 1765198826.0,
+      "received_utc": "2026-12-08T13:00:26.000+00:00",
+      "sender": "fixture-sender",
+      "seq": 3
+    },
+    {
+      "event": {
+        "description": "FIXTURE \u00b7 Zeek conn: tcp ssh S0",
+        "dst": {
+          "host": "lab-web",
+          "ip": null,
+          "port": 22
+        },
+        "event_id": "test:3",
+        "event_type": "Z:conn",
+        "host": "lab-web",
+        "kind": "observation",
+        "raw_ref": null,
+        "run_id": null,
+        "sensor": "zeek",
+        "sensor_id": "lab-web/zeek",
+        "severity": null,
+        "severity_scale": null,
+        "src": {
+          "host": "lab-att",
+          "ip": null,
+          "port": 51514
+        },
+        "t": 1765198796.0,
+        "t_native": null
+      },
+      "peer": "windows-laptop-address",
+      "received_epoch": 1765198826.0,
+      "received_utc": "2026-12-08T13:00:26.000+00:00",
+      "sender": "fixture-sender",
+      "seq": 4
+    },
+    {
+      "event": {
+        "description": "FIXTURE \u00b7 Suricata statistics record (sensor alive)",
+        "dst": null,
+        "event_id": "test:4",
+        "event_type": "suricata:stats",
+        "host": null,
+        "kind": "health",
+        "raw_ref": null,
+        "run_id": null,
+        "sensor": "suricata",
+        "sensor_id": "lab-web/suricata",
+        "severity": null,
+        "severity_scale": null,
+        "src": null,
+        "t": 1765198798.0,
+        "t_native": null
+      },
+      "peer": "windows-laptop-address",
+      "received_epoch": 1765198826.0,
+      "received_utc": "2026-12-08T13:00:26.000+00:00",
+      "sender": "fixture-sender",
+      "seq": 5
+    }
+  ],
+  "label": "LIVE CYBER-RANGE TELEMETRY",
+  "ml": {
+    "note": "Live cyber-range telemetry is never sent to the rf_recency_v1 model. The model is validated only on AIT-ADS recorded replay; detections here come from the lab's own sensors.",
+    "used": false
+  },
+  "next_after": 5,
+  "origin": "range",
+  "summary": {
+    "by_sensor": {
+      "suricata": {
+        "detections": 2,
+        "events": 3
+      },
+      "wazuh": {
+        "detections": 1,
+        "events": 1
+      },
+      "zeek": {
+        "detections": 0,
+        "events": 1
+      }
+    },
+    "detections": 3,
+    "events": 5,
+    "first_t": 1765198790.0,
+    "health": 1,
+    "hosts": [
+      {
+        "detections": 3,
+        "events": 4,
+        "host": "lab-web"
+      }
+    ],
+    "kind": "cyberstage_summary",
+    "last_t": 1765198798.0,
+    "note": "Computed by CyberStage from the events received so far (at most the newest 5,000). It is not a sensor detection and not an ML prediction.",
+    "observations": 1
+  },
+  "total": 5
+}

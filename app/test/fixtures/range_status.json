@@ -1,0 +1,34 @@
+{
+  "connection": {
+    "age_s": 4.0,
+    "allowed_sources": [
+      "windows-laptop-address"
+    ],
+    "bind": "mac-lan-address:8765",
+    "heartbeat_utc": "2026-12-08T13:00:28.000+00:00",
+    "last_batch_utc": "2026-12-08T13:00:26.000+00:00",
+    "last_peer": "windows-laptop-address",
+    "last_sender": "fixture-sender",
+    "stale_after_s": 60,
+    "state": "live"
+  },
+  "counts": {
+    "accepted_total": 5,
+    "duplicates_total": 0,
+    "refused_requests_total": 0,
+    "rejected_events_total": 0
+  },
+  "enabled": true,
+  "events_total": 5,
+  "label": "LIVE CYBER-RANGE TELEMETRY",
+  "last_refusal": null,
+  "ml": {
+    "note": "Live cyber-range telemetry is never sent to the rf_recency_v1 model. The model is validated only on AIT-ADS recorded replay; detections here come from the lab's own sensors.",
+    "used": false
+  },
+  "origin": "range",
+  "spool": {
+    "bytes": 2632,
+    "max_bytes": 52428800
+  }
+}

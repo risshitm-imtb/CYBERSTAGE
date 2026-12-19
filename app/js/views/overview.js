@@ -63,7 +63,7 @@ export function mount(root, ctx) {
     // Phase 11 M1 (U-6): the overall status and the first action share one card; the four checks are one divided card
     // (no tile stretches to a neighbour's height, no orphan card)
     const actions = h("div", { class: "gl-act" }, h("p", { class: "gl-k", text: "Available actions" }),
-      latest ? h("a", { class: "btn primary", href: `#/workspace/${latest.id}` }, "Continue: ", latest.title) : h("a", { class: "btn primary", href: "#/simulation" }, icon("radar"), "Run a simulated attack"),
+      latest ? h("a", { class: "btn primary", href: `#/workspace/${latest.id}` }, "Continue: ", latest.title) : h("a", { class: "btn primary", href: "#/live" }, icon("target"), "Inject a live attack"),
       okServer && okData && okModel ? h("a", { class: "btn ghost", href: "#/investigations" }, icon("sessions"), "Investigate a recorded attack") : h("p", { class: "gl-s", text: "Recorded investigations need the server, data and model to be ready." }),
       h("p", { class: "gl-s gl-local", text: `In this browser: ${int(invs.length)} investigation${invs.length === 1 ? "" : "s"} · ${int(dos.length)} dossier${dos.length === 1 ? "" : "s"}` }));
     replace(glance,

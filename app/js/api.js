@@ -98,5 +98,12 @@ export const getActivity = (sid, binS) => request("GET", `/sessions/${encodeURIC
 // a prediction without it. Call these only after the analyst has ticked the declaration on screen.
 export const DECLARATION = Object.freeze({ attack_step_in_progress: true, declared_by: "analyst" });
 export const predict = (sid, tau) => request("POST", `/sessions/${encodeURIComponent(sid)}/predictions`, { tau, precondition: DECLARATION });
+// Live Attack: the page that injects a recorded intrusion knows the step is running, so it declares as the orchestrator
+export const ORCHESTRATOR = Object.freeze({ attack_step_in_progress: true, declared_by: "orchestrator" });
+export const predictInjected = (sid, tau) => request("POST", `/sessions/${encodeURIComponent(sid)}/predictions`, { tau, precondition: ORCHESTRATOR });
 export const startTimeline = (sid, taus) => request("POST", `/sessions/${encodeURIComponent(sid)}/timelines`, { taus, precondition: DECLARATION });
+export const getAlerts = (sid, tau, windowS) => request("GET", `/sessions/${encodeURIComponent(sid)}/alerts?tau=${tau}&window_s=${windowS}`);
 export const getReference = (scenario) => request("GET", `/reference/${encodeURIComponent(scenario)}`);
+// Phase 12: live cyber-range telemetry (read-only; 503 range_disabled unless configs/range_ingest.yaml enables it)
+export const getRangeStatus = () => request("GET", "/range/status");
+export const getRangeEvents = (after, limit = 200) => request("GET", `/range/events?after=${after}&limit=${limit}`);

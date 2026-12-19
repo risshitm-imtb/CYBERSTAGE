@@ -42,12 +42,11 @@ def _constants(node):
 
 def emitted_codes():
     """Every error code handed to an error constructor/helper, assigned to a local `code`, or stored as
-    {"code": ...} in src/backend."""
+    {"code": ...} in src/backend (and src/range/api.py, mounted on the same app)."""
     out = set()
-    for f in sorted(os.listdir(os.path.join(ROOT, "src", "backend"))):
-        if not f.endswith(".py"):
-            continue
-        tree = ast.parse(read(f"src/backend/{f}"))
+    files = [f"src/backend/{f}" for f in sorted(os.listdir(os.path.join(ROOT, "src", "backend"))) if f.endswith(".py")]
+    for rel in files + ["src/range/api.py"]:                    # Phase 12: the range routes mounted on the same app
+        tree = ast.parse(read(rel))
         for n in ast.walk(tree):
             if isinstance(n, ast.Call):
                 name = n.func.id if isinstance(n.func, ast.Name) else getattr(n.func, "attr", None)
@@ -73,7 +72,7 @@ def test_endpoint_table_equals_the_registered_routes():
     routes = {(m, r.path) for r in app.routes for m in r.methods if m != "HEAD"}
     doc = {(m.group(1), m.group(2)) for l in section("Endpoints")
            if (m := re.match(r"\| (GET|POST|DELETE|PUT|PATCH) \| `([^`]+)` \|", l))}
-    assert doc == routes and len(doc) == 13             # Stage 4.8.0 added /activity
+    assert doc == routes and len(doc) == 16             # Stage 4.8.0 added /activity; Phase 12 the two read-only /range routes; expo /alerts
 
 
 def test_documented_error_codes_equal_the_codes_the_backend_can_emit():

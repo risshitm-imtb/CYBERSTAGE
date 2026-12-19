@@ -24,7 +24,7 @@ from src.backend.audit import AuditLog, utc_now
 from src.backend import overlay, service
 from src.backend.integrity import scenario_files
 from src.backend.models import ModelSet
-from src.backend.schemas import (SCENARIO, RequestError, activity_request, parse_json, prediction_request,
+from src.backend.schemas import (SCENARIO, RequestError, activity_request, alerts_request, parse_json, prediction_request,
                                  session_request, timeline_request)
 from src.backend.integrity import Cancelled
 from src.backend.sessions import SessionStore, StoreError, job_view, session_view, tombstone_view
@@ -33,6 +33,7 @@ from src.data import raw_manifest as rm
 from src.data.labels import load_config
 from src.predict import artifacts as art
 from src.predict.predictor import InputError
+from src.range import api as range_api
 
 API = "/api/v1"
 BODY_METHODS = ("POST", "PUT", "PATCH")
@@ -285,6 +286,16 @@ async def get_activity(request):
     return JSONResponse(service.activity(frame, bin_s, rt.settings.max_activity_bins, s.session_id))
 
 
+async def get_alerts(request):
+    """Expo (Live Attack): the top alert types and host roles in a window before tau; never anything after tau."""
+    rt = _require_ready(request)
+    tau, window_s = alerts_request(request.query_params.multi_items())
+    with rt.store.lock:
+        s = rt.store.ready_session(request.path_params["sid"])
+        frame = s.alerts
+    return JSONResponse(service.alert_types(frame, tau, window_s, s.session_id))
+
+
 async def create_timeline(request):
     """Endpoint 11: predictions at 1..max_taus_per_timeline cut times as a background job (202 + job)."""
     rt = _require_ready(request)
@@ -333,8 +344,9 @@ async def _not_allowed(request, exc):
     return error(request.scope, 405, "method_not_allowed", f"{request.method} is not allowed here")
 
 
-def create_app(settings=None, models_dir=None, manifest_path=None, data_root=None):
+def create_app(settings=None, models_dir=None, manifest_path=None, data_root=None, range_config=None):
     rt = Runtime(settings or load_settings(), models_dir, manifest_path, data_root)
+    rt.range = range_api.RangeState.load(range_config)      # Phase 12: read-only live range feed; off unless enabled
     s = rt.settings
 
     @contextlib.asynccontextmanager
@@ -370,10 +382,11 @@ def create_app(settings=None, models_dir=None, manifest_path=None, data_root=Non
                 Route(f"{API}/sessions/{{sid}}", get_session, methods=["GET"]),
                 Route(f"{API}/sessions/{{sid}}", delete_session, methods=["DELETE"]),
                 Route(f"{API}/sessions/{{sid}}/activity", get_activity, methods=["GET"]),
+                Route(f"{API}/sessions/{{sid}}/alerts", get_alerts, methods=["GET"]),
                 Route(f"{API}/sessions/{{sid}}/predictions", create_prediction, methods=["POST"]),
                 Route(f"{API}/sessions/{{sid}}/timelines", create_timeline, methods=["POST"]),
                 Route(f"{API}/jobs/{{jid}}", get_job, methods=["GET"]),
-                Route(f"{API}/reference/{{scenario}}", reference, methods=["GET"])],
+                Route(f"{API}/reference/{{scenario}}", reference, methods=["GET"]), *range_api.routes(API)],
         middleware=[Middleware(Guard, rt=rt),
                     Middleware(CORSMiddleware, allow_origins=list(s.cors_origins), allow_credentials=False,
                                allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"], max_age=600)],

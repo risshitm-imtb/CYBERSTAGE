@@ -1,0 +1,29 @@
+# Expo configuration: configs/backend.yaml with two changes, for the Live Attack page (app/js/views/live.js).
+#   evaluation_overlay: true  -> GET /reference/<scenario> serves the recorded steps and their checkpoint cut times,
+#                                which Live Attack uses to place tau inside the injected step and to score the call
+#   max_sessions: 8           -> all eight recorded intrusions can be armed at once (a frame is at most ~35 MB)
+# Start: python -m src.backend --config configs/backend_expo.yaml   (still loopback-only)
+# Stage 4.6 backend settings (reports/stage4_6_backend_design.md). Not hash-pinned by the model manifest.
+# Version 1 is localhost-only: host must be a loopback address; there is no option for remote access.
+host: 127.0.0.1
+port: 8000
+# Exact browser origins allowed to call the API, e.g. [http://127.0.0.1:5173]. Loopback only, explicit port,
+# no "*", no "null". Empty = no browser origin is allowed (same-machine tools without an Origin header still work).
+cors_origins: ["http://127.0.0.1:5173"]   # the Stage 4.8 dashboard (python -m http.server 5173 -d app -b 127.0.0.1 --protocol HTTP/1.1)
+model_id: rf_recency_v1
+max_body_bytes: 65536
+# Reference-only ground-truth overlay (GET /api/v1/reference/{scenario}). Off: labels.csv is never opened.
+evaluation_overlay: true
+sessions:
+  max_sessions: 8                  # live sessions (tombstones not counted); a wilson frame is ~35 MB
+  max_queued_jobs: 8
+  idle_ttl_s: 3600                 # a ready/failed session expires after this long without a request naming it
+  job_result_ttl_s: 3600
+  tombstone_ttl_s: 86400           # how long an ended session/job still answers 410 (with its recipe)
+  max_tombstones: 1000
+  max_taus_per_timeline: 500       # cut times per timeline job
+  max_activity_bins: 2000          # /activity bins per response (approved cap; may be lowered, never raised)
+audit:
+  path: logs/backend_audit.jsonl   # relative to the repository root; git-ignored
+  max_bytes: 52428800              # rotate at 50 MB
+  backups: 5

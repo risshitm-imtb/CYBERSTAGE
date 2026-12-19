@@ -11,6 +11,7 @@ import math
 import os
 import re
 import threading
+import time
 
 import pytest
 
@@ -20,6 +21,7 @@ from src.data.labels import ROOT
 from src.predict import artifacts as art
 from tests.test_backend_overlay import LABELS
 from tests.test_backend_sessions import DECL, JSON, SC, client, make_root, post, session, settings, wait
+from tests.test_range import event as range_event
 
 pytestmark = pytest.mark.skipif(not os.path.isfile(os.path.join(art.MODELS_DIR, "rf_recency_v1", "model.joblib")),
                                 reason="model binaries not present")
@@ -45,14 +47,60 @@ def body_key(body):
     return json.dumps(body, separators=(",", ":"))                # == JS JSON.stringify for these bodies
 
 
+# Phase 12: the Live Cyber-Range page in fixture mode. The events go through the real ingest listener and spool and are
+# read back by the real API routes; every description starts with "FIXTURE ·" so a screenshot cannot pass for lab data.
+RANGE_GETS = ("/range/status", "/range/events?after=0&limit=200")
+RANGE_T0 = 1765198790.0          # 2026-12-08T12:59:50Z, just before the fixture clock (config.js FIXTURE_NOW_MS)
+
+
+def range_feed(tmp_path_factory):
+    import ipaddress
+    from starlette.testclient import TestClient
+    from src.range import auth
+    from src.range.config import RangeConfig
+    from src.range.ingest import EVENTS_PATH, IngestApp
+    from src.range.spool import Spool
+    d = tmp_path_factory.mktemp("range")
+    cfg = RangeConfig(enabled=True, bind_host="127.0.0.1", allowed_sources=("127.0.0.2",), spool_dir=str(d / "spool"))
+    key = b"\x07" * 32
+    ingest = IngestApp(cfg, key, Spool(cfg.spool_dir, cfg.spool_max_bytes), [ipaddress.ip_network("127.0.0.2/32")],
+                       bind="127.0.0.1:8765")
+    # host names only: no fixture holds an IP address (test_fixtures_cover_every_session_state_the_screen_shows)
+    att, web = {"ip": None, "port": 51514, "host": "lab-att"}, {"ip": None, "port": 80, "host": "lab-web"}
+    nmap = dict(description="FIXTURE · ET SCAN Nmap Scripting Engine User-Agent Detected", sensor_id="lab-web/suricata",
+                src=att, dst=web)
+    events = [range_event(0, t=RANGE_T0, **nmap), range_event(1, t=RANGE_T0 + 2, **nmap),
+              range_event(2, t=RANGE_T0 + 5, sensor="wazuh", event_type="W:5710", severity=5, severity_scale="wazuh_level",
+                          sensor_id="lab-mgr/wazuh", src=att, dst=None,
+                          description="FIXTURE · sshd: Attempt to login using a non-existent user"),
+              range_event(3, t=RANGE_T0 + 6, sensor="zeek", kind="observation", event_type="Z:conn", severity=None,
+                          severity_scale=None, sensor_id="lab-web/zeek", src=att, dst=dict(web, port=22),
+                          description="FIXTURE · Zeek conn: tcp ssh S0"),
+              range_event(4, t=RANGE_T0 + 8, sensor="suricata", kind="health", event_type="suricata:stats", severity=None,
+                          severity_scale=None, src=None, dst=None, host=None, sensor_id="lab-web/suricata",
+                          description="FIXTURE · Suricata statistics record (sensor alive)")]
+    body = json.dumps({"schema": "cyberstage.range.batch.v1", "sender": "fixture-sender", "events": events}).encode()
+    ts = str(int(time.time()))
+    c = TestClient(ingest, client=("127.0.0.2", 50000))
+    c.__enter__()                                                # lifespan: the heartbeat runs while recording
+    r = c.post(EVENTS_PATH, content=body, headers={"content-type": "application/json", auth.HEADER_TS: ts,
+                                                   auth.HEADER_SIG: auth.signature(key, ts, body)})
+    assert r.status_code == 200 and r.json()["accepted"] == len(events), r.text
+    path = d / "range.yaml"
+    path.write_text(json.dumps({"enabled": True, "ingest": {"bind_host": "127.0.0.1", "allowed_sources": ["127.0.0.2"]},
+                                "spool": {"dir": cfg.spool_dir}}))
+    return str(path), c
+
+
 def record(tmp_path_factory):
     """Every response the Sessions, Replay and Model screens read, in the states they must show. Keys are
     "GET <path>" or "POST <path> <body>" (fixture mode replays a POST only for the exact recorded body)."""
     root = tmp_path_factory.mktemp("data")
     make_root(root, bad_line_in=SC[6], labels=LABELS)              # the overlay test's synthetic reference steps
+    range_config, ingest = range_feed(tmp_path_factory)
     app = create_app(settings(tmp_path_factory.mktemp("audit"), max_sessions=64, max_queued_jobs=64,
                               evaluation_overlay=True),
-                     manifest_path=str(root / rm.MANIFEST_PATH), data_root=str(root))
+                     manifest_path=str(root / rm.MANIFEST_PATH), data_root=str(root), range_config=range_config)
     out = {}
     with client(app) as c:
         ready, _ = session(c, SC[0])                                   # held-out, ready
@@ -98,6 +146,11 @@ def record(tmp_path_factory):
         for sc in (SC[0], SC[1]):
             k, r = get(f"/reference/{sc}")
             out[k] = (r.status_code, r.json())
+        for p in RANGE_GETS:                                       # loopback stand-ins -> placeholders, not addresses
+            k, r = get(p)
+            text = json.dumps(r.json()).replace("127.0.0.1", "mac-lan-address").replace("127.0.0.2", "windows-laptop-address")
+            out[k] = (r.status_code, json.loads(text))
+        ingest.__exit__(None, None, None)
         inst = app.state.instance_id
     roles = {"ready": ready, "final": final, "failed": failed, "deleted": gone, "queued": queued, "timeline": timeline}
     ids = [(v["session_id"], f"session-{k}") for k, v in roles.items() if k != "timeline"] + \
@@ -111,6 +164,8 @@ FIXED = {  # stable, plausible values per field (null stays null, so key structu
     "last_used_utc": "2026-12-08T13:00:05.000+00:00", "expires_utc": "2026-12-08T14:00:05.000+00:00",
     "finished_utc": "2026-12-08T13:00:04.000+00:00", "request_id": "0f1c7e5a9b3d2c48",
     "seconds": 1.2, "load_seconds": 0.95,
+    "received_utc": "2026-12-08T13:00:26.000+00:00", "last_batch_utc": "2026-12-08T13:00:26.000+00:00",
+    "heartbeat_utc": "2026-12-08T13:00:28.000+00:00", "received_epoch": 1765198826.0, "age_s": 4.0,
     # the synthetic tree's zip embeds write times, so its manifest hash differs per recording
     "manifest_sha256": "5ee0" + "0" * 56 + "f1c7", "raw_data_manifest_sha256": "5ee0" + "0" * 56 + "f1c7",
 }
@@ -330,6 +385,10 @@ def record_states(tmp_path_factory):
     with client(mis) as c:
         put_state("overlay_integrity_mismatch", REPLAY, "recorded (labels.csv changed after the manifest)",
                   {f"GET /reference/{SC[0]}": (503, _norm(c.get(f"/api/v1/reference/{SC[0]}").json(), ids(mis)))})
+    off = app_for()                                                # the committed configs/range_ingest.yaml: disabled
+    with client(off) as c:
+        put_state("range_disabled", "#/range", "recorded (enabled: false, the default)",
+                  {f"GET {p}": (503, _norm(c.get(f"/api/v1{p}").json(), ids(off))) for p in RANGE_GETS})
     nomodels = tmp_path_factory.mktemp("no_models")
     nr = app_for(models_dir=str(nomodels))
     with client(nr) as c:

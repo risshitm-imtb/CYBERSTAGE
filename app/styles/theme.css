@@ -26,7 +26,9 @@
   --t-press: 120ms; --t-hover: 140ms; --t-ui: 200ms;
   --t-micro: 140ms; --t-std: 200ms; --t-panel: 260ms; --t-modal: 220ms; --t-nav: 180ms; --t-enter: var(--t-nav);
   --ease-out: cubic-bezier(0.2, 0, 0, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); --ease-std: cubic-bezier(0.2, 0, 0.2, 1);
-  --glass-blur: 12px; --glass-sat: 120%;   /* Phase 11 M1: subtler glass (was 18px, 150%) */
+  --glass-blur: 12px; --glass-sat: 120%;
+  --globe-opacity: 0.45;
+  --fs-hero: 34px; --fs-display: 28px; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;   /* expo: Live Attack type and spacing scale */   /* expo: the background globe recedes behind the content */   /* Phase 11 M1: subtler glass (was 18px, 150%) */
   /* Phase 8 signal colours: one meaning each, resolved per theme. system = navigation, selection, ordinary activity;
      suspicious = a rule match to look at; threat = a critical (simulated) rule match; model = ML output; healthy = verified */
   --sig-system: var(--accent); --sig-suspicious: var(--warning); --sig-threat: var(--negative); --sig-model: var(--violet); --sig-healthy: var(--positive);
@@ -65,11 +67,11 @@
   --ground: #050608; --ground-2: #090a0d; --surface: #0f1115; --raised: #16191e; --active: #1e2228;
   --border: rgb(214 222 232 / 0.09); --border-strong: rgb(214 222 232 / 0.17); --rule: rgb(214 222 232 / 0.06); --control: rgb(200 212 228 / 0.18);
   --text: #eef1f6; --muted: #a2abb8; --faint: #97a1ae;
-  --hue: #3cc8ee; --accent: #3cc8ee; --accent-hover: #6ad6f3; --accent-ink: #03141b; --cyan: #3cc8ee;
-  --ice: #b4dcff; --violet: #a993ff; --violet-soft: rgb(169 147 255 / 0.14); --accent-soft: rgb(60 200 238 / 0.12); --accent-line: rgb(60 200 238 / 0.42);
+  --hue: #8ab4f8; --accent: #8ab4f8; --accent-hover: #a8c7fa; --accent-ink: #08101f; --cyan: #8ab4f8;
+  --ice: #b4dcff; --violet: #a993ff; --violet-soft: rgb(169 147 255 / 0.14); --accent-soft: rgb(138 180 248 / 0.1); --accent-line: rgb(138 180 248 / 0.36);
   --primary: #eef1f6; --primary-ink: #07090d;
   --positive: #34c38f; --negative: #f0566b; --warning: #f2b34c;
-  --chart-1: #d9dee6; --chart-2: #6a7483; --chart-3: #3cc8ee; --chart-muted: #2d343f;
+  --chart-1: #d9dee6; --chart-2: #6a7483; --chart-3: #8ab4f8; --chart-muted: #2d343f;
   --grid: #1e242d; --chart-span: 0.12; --axis-ink: #a2abb8; --on-ink: #07090d;
   --series-wazuh: #4d8dff; --series-aminer: #d468b8; /* S3 detector series, validated (dataviz validate_palette) */
   --series-suricata: #8f9bad; /* S5, see light */
@@ -80,7 +82,7 @@
   --notice-border: #5c4a1c;
   --glass-tint: rgb(8 9 12 / 0.8); --glass-panel-tint: rgb(20 23 28 / 0.86);
   --glass-border: rgb(200 212 228 / 0.13); --glass-highlight: rgb(255 255 255 / 0.045);
-  --amb-1: rgb(var(--amb-cyan) / 0.07); --amb-2: rgb(var(--amb-violet) / 0.07); --amb-3: rgb(var(--amb-deep) / 0.09);
+  --amb-1: rgb(var(--amb-blue-lit) / 0.04); --amb-2: rgb(var(--amb-violet) / 0.03); --amb-3: rgb(var(--amb-deep) / 0.04);
   --control-strong: #6a7483; --skeleton: #2b323e;
   --scrim: rgb(3 6 10 / 0.6);
   --elev-panel: 0 1px 2px rgb(0 0 0 / 0.25); --elev-overlay: 0 16px 40px rgb(0 0 0 / 0.45); --elev-dialog: 0 24px 64px rgb(0 0 0 / 0.55);
@@ -93,11 +95,11 @@
     --ground: #050608; --ground-2: #090a0d; --surface: #0f1115; --raised: #16191e; --active: #1e2228;
     --border: rgb(214 222 232 / 0.09); --border-strong: rgb(214 222 232 / 0.17); --rule: rgb(214 222 232 / 0.06); --control: rgb(200 212 228 / 0.18);
     --text: #eef1f6; --muted: #a2abb8; --faint: #97a1ae;
-    --hue: #3cc8ee; --accent: #3cc8ee; --accent-hover: #6ad6f3; --accent-ink: #03141b; --cyan: #3cc8ee;
-    --ice: #b4dcff; --violet: #a993ff; --violet-soft: rgb(169 147 255 / 0.14); --accent-soft: rgb(60 200 238 / 0.12); --accent-line: rgb(60 200 238 / 0.42);
+    --hue: #8ab4f8; --accent: #8ab4f8; --accent-hover: #a8c7fa; --accent-ink: #08101f; --cyan: #8ab4f8;
+    --ice: #b4dcff; --violet: #a993ff; --violet-soft: rgb(169 147 255 / 0.14); --accent-soft: rgb(138 180 248 / 0.1); --accent-line: rgb(138 180 248 / 0.36);
     --primary: #eef1f6; --primary-ink: #07090d;
     --positive: #34c38f; --negative: #f0566b; --warning: #f2b34c;
-    --chart-1: #d9dee6; --chart-2: #6a7483; --chart-3: #3cc8ee; --chart-muted: #2d343f;
+    --chart-1: #d9dee6; --chart-2: #6a7483; --chart-3: #8ab4f8; --chart-muted: #2d343f;
     --grid: #1e242d; --chart-span: 0.12; --axis-ink: #a2abb8; --on-ink: #07090d;
     --series-wazuh: #4d8dff; --series-aminer: #d468b8; /* S3 detector series, validated (dataviz validate_palette) */
     --series-suricata: #8f9bad; /* S5, see light */
@@ -108,7 +110,7 @@
     --notice-border: #5c4a1c;
     --glass-tint: rgb(8 9 12 / 0.8); --glass-panel-tint: rgb(20 23 28 / 0.86);
     --glass-border: rgb(200 212 228 / 0.13); --glass-highlight: rgb(255 255 255 / 0.045);
-    --amb-1: rgb(var(--amb-cyan) / 0.07); --amb-2: rgb(var(--amb-violet) / 0.07); --amb-3: rgb(var(--amb-deep) / 0.09);
+    --amb-1: rgb(var(--amb-blue-lit) / 0.04); --amb-2: rgb(var(--amb-violet) / 0.03); --amb-3: rgb(var(--amb-deep) / 0.04);
     --control-strong: #6a7483; --skeleton: #2b323e;
     --scrim: rgb(3 6 10 / 0.6);
     --elev-panel: 0 1px 2px rgb(0 0 0 / 0.25); --elev-overlay: 0 16px 40px rgb(0 0 0 / 0.45); --elev-dialog: 0 24px 64px rgb(0 0 0 / 0.55);
@@ -277,3 +279,4 @@ details.tech[open] > summary .i { transform: rotate(-8deg) scale(1.06); }
 /* ---------- Phase 11 (M1): the user's Phase 11 decisions keep the dark premium direction and refine it: one ambient
    field, subtler glass, glow only on hover, focus or a live state. The one new effect is a scroll affordance. ---------- */
 .subnav.more ul { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }   /* taste-skill-ignore: Phase 11 approved (M1), phone tab row scroll affordance (a mask, not a fill) */
+
